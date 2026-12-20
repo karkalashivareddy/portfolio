@@ -5,6 +5,7 @@ import {
   computeSummary,
   cleanPath,
   analyticsThrottled,
+  normalizeVisitorId,
 } from "../../../lib/analytics";
 import { config } from "../../../lib/config";
 import { isAdminRequest } from "../../../lib/security";
@@ -15,13 +16,43 @@ export const runtime = "nodejs";
 const ALLOWED_TYPES = new Set(["pageview", "outbound"]);
 const MAX_BODY_BYTES = 4 * 1024;
 
+async function readBoundedBody(request: Request): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 export async function POST(raw: NextRequest) {
   if (!config.analytics.enabled) {
     return NextResponse.json({ ok: true, ignored: "analytics disabled" });
   }
 
-  const text = await raw.text();
-  if (text.length > MAX_BODY_BYTES) {
+  const text = await readBoundedBody(raw);
+  if (text === null) {
     return NextResponse.json({ ok: false, error: "bad request" }, { status: 400 });
   }
 
@@ -37,8 +68,7 @@ export async function POST(raw: NextRequest) {
     return NextResponse.json({ ok: false, error: "unknown type" }, { status: 400 });
   }
 
-  const visitorId =
-    typeof body.visitorId === "string" && body.visitorId.length > 0 ? body.visitorId : "anon";
+  const visitorId = normalizeVisitorId(body.visitorId);
 
   // In-memory throttles: per-IP cooldown, per-visitor cooldown, per-day/per-hour caps.
   const ip = clientIp(raw);

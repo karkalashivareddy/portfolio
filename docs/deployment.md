@@ -18,6 +18,7 @@ npm run dev                   # http://localhost:3000 (Turbopack)
 Without `ADMIN_TOKEN` the entire admin area is disabled (`/api/admin/*` returns 401, the gate reports `configured: false`).
 
 - With `ADMIN_TOKEN` set, production builds issue a **Secure** cookie. If you test the admin over plain `http://localhost` (no TLS), the browser refuses to send it — set `ADMIN_COOKIE_SECURE=false` for local runs only. Never ship that override to a public HTTPS deployment.
+- Production admin login also requires `TRUSTED_CLIENT_IP_HEADER` to name a header that the trusted reverse proxy removes from incoming traffic and overwrites with one client IP. Requests without one valid address fail closed with `503`; do not point it at a client-controlled forwarding header. Leave it unset for development.
 - Security headers (CSP, `X-Frame-Options: DENY`, `Referrer-Policy`, `X-Content-Type-Options: nosniff`, `Permissions-Policy`) are applied globally by `next.config.ts` in production.
 
 ## Self-host (Node)
@@ -71,7 +72,7 @@ Substitute real values for `ADMIN_TOKEN` etc. via environment, not the image.
 - A GitHub webhook (`/api/webhooks/github`) lets you invalidate the GitHub cache on push — configure the secret `GITHUB_WEBHOOK_SECRET` and add the URL as a repo webhook with the `push` event. Signatures are verified with HMAC-SHA256 (`X-Hub-Signature-256`), so the endpoint is safe to expose.
 - Login is rate-limited (5 attempts / 15 min / IP, in-memory). On serverless this is per-warm-instance — add an edge/Redis limiter for a hard global cap if desired.
 - Admin mutations additionally require a same-origin request, so cross-site requests are rejected even with a valid cookie.
-- `NEXT_PUBLIC_SITE_URL` feeds canonical/OG URLs; only necessary in production.
+- `NEXT_PUBLIC_SITE_URL` feeds canonical, sitemap, OG, and structured-data URLs. Leave it unset until the actual public host is verified; no fallback domain is fabricated.
 
 ## Health check
 

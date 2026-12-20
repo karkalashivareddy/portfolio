@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,7 +23,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": [
+        "./*"
+      ]
     }
   },
   "include": [
@@ -28,7 +34,79 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    ".next-antigravity/types/**/*.ts",
+    ".next-antigravity/dev/types/**/*.ts",
+    ".next-final-review/types/**/*.ts",
+    ".next-final-review/dev/types/**/*.ts",
+    ".next-final-production/types/**/*.ts",
+    ".next-final-production/dev/types/**/*.ts",
+    ".next-final-release/types/**/*.ts",
+    ".next-final-release/dev/types/**/*.ts",
+    ".next-final-v2/types/**/*.ts",
+    ".next-final-v2/dev/types/**/*.ts",
+    ".next-final-v3/types/**/*.ts",
+    ".next-final-v3/dev/types/**/*.ts",
+    ".next-final-v4/types/**/*.ts",
+    ".next-final-v4/dev/types/**/*.ts",
+    ".next-final-v5/types/**/*.ts",
+    ".next-final-v5/dev/types/**/*.ts",
+    ".next-final-v6/types/**/*.ts",
+    ".next-final-v6/dev/types/**/*.ts",
+    ".next-final-v7/types/**/*.ts",
+    ".next-final-v7/dev/types/**/*.ts",
+    ".next-final-v8/types/**/*.ts",
+    ".next-final-v8/dev/types/**/*.ts",
+    ".next-final-v9/types/**/*.ts",
+    ".next-final-v9/dev/types/**/*.ts",
+    ".next-final-v10/types/**/*.ts",
+    ".next-final-v10/dev/types/**/*.ts",
+    ".next-final-v11/types/**/*.ts",
+    ".next-final-v11/dev/types/**/*.ts",
+    ".next-final-v12/types/**/*.ts",
+    ".next-final-v12/dev/types/**/*.ts",
+    ".next-final-v13/types/**/*.ts",
+    ".next-final-v13/dev/types/**/*.ts",
+    ".next-rescue-v14/types/**/*.ts",
+    ".next-rescue-v14/dev/types/**/*.ts",
+    ".next-rescue-v15/types/**/*.ts",
+    ".next-rescue-v15/dev/types/**/*.ts",
+    ".next-rescue-v16/types/**/*.ts",
+    ".next-rescue-v16/dev/types/**/*.ts",
+    ".next-rescue-v17/types/**/*.ts",
+    ".next-rescue-v17/dev/types/**/*.ts",
+    ".next-review-final/types/**/*.ts",
+    ".next-review-final/dev/types/**/*.ts",
+    ".next-release-candidate/types/**/*.ts",
+    ".next-release-candidate/dev/types/**/*.ts",
+    ".next-release/types/**/*.ts",
+    ".next-release/dev/types/**/*.ts",
+    ".next-release-final/types/**/*.ts",
+    ".next-release-final/dev/types/**/*.ts",
+    ".next-release-ready/types/**/*.ts",
+    ".next-release-ready/dev/types/**/*.ts",
+    ".next-release-candidate-2/types/**/*.ts",
+    ".next-release-candidate-2/dev/types/**/*.ts",
+    ".next-owner-review/types/**/*.ts",
+    ".next-owner-review/dev/types/**/*.ts",
+    ".next-owner-review-final/types/**/*.ts",
+    ".next-owner-review-final/dev/types/**/*.ts",
+    ".next-owner-review-release/types/**/*.ts",
+    ".next-owner-review-release/dev/types/**/*.ts",
+    ".next-owner-review-release2/types/**/*.ts",
+    ".next-owner-review-release2/dev/types/**/*.ts",
+    ".next-owner-review-release3/types/**/*.ts",
+    ".next-owner-review-release3/dev/types/**/*.ts",
+    ".next-owner-review-hotfix/types/**/*.ts",
+    ".next-owner-review-hotfix/dev/types/**/*.ts",
+    ".next-owner-review-loop4/types/**/*.ts",
+    ".next-owner-review-loop4/dev/types/**/*.ts",
+    ".next-coding-visual-review/types/**/*.ts",
+    ".next-coding-visual-review/dev/types/**/*.ts",
+    ".next-owner-final/types/**/*.ts",
+    ".next-owner-final/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

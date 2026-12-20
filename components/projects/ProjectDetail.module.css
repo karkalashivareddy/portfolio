@@ -1,0 +1,647 @@
+.dossier:global(.case-study-page) {
+  --case-ink: #17191c;
+  --case-muted: #565a59;
+  --case-line: rgba(23, 25, 28, .2);
+  min-height: 100vh;
+  color: var(--case-ink);
+  background: #f2efe8 !important;
+}
+.dossier:global(.case-study-lifelink-blood-network) {
+  --project-accent: #a43b43;
+  --case-line: rgba(116, 37, 46, .22);
+}
+.dossier:global(.case-study-lifelink-blood-network) .heroVisual {
+  background: radial-gradient(ellipse at 70% 42%, rgba(164, 59, 67, .12), transparent 55%);
+}
+.dossier:global(.case-study-page)::before { opacity: .38; background: radial-gradient(52% 44% at 82% 3%, color-mix(in srgb, var(--project-accent, #ba7950) 15%, transparent), transparent 72%), linear-gradient(115deg, transparent 55%, rgba(23,25,28,.035)); }
+.shell { max-width: 1320px; }
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100vw;
+  max-width: none;
+  min-height: 0;
+  margin-inline: calc(50% - 50vw);
+  padding: 0 0 clamp(3.5rem, 7vw, 7rem);
+}
+.heroVisual {
+  position: relative;
+  order: -1;
+  width: 100%;
+  height: min(78svh, 860px);
+  min-height: 560px;
+  max-width: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #111211;
+  transform: none;
+  transition: none;
+}
+.heroVisual:hover { transform: none; }
+.heroVisual > :global(*) { width: 100%; height: 100%; }
+.heroCopy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+  grid-template-rows: auto auto auto auto auto auto;
+  align-items: end;
+  gap: 12px clamp(2rem, 8vw, 9rem);
+  padding: clamp(2.25rem, 5vw, 5rem) max(24px, calc((100vw - 1240px) / 2)) 0;
+}
+.heroCopy :global(.case-study-back) { grid-column:1/-1; grid-row:1; justify-self:start; margin:0 0 1.2rem; color:#676a66; }
+.heroCopy :global(.case-study-eyebrow) { grid-column:1/-1; grid-row:2; margin:0; color:#79533d; }
+.heroCopy h1 { grid-column:1; grid-row:3 / span 2; align-self:center; max-width:9ch; margin:0; color:#17191c; font-size:clamp(4.2rem,9vw,9rem); line-height:.82; letter-spacing:-.095em; white-space:pre-line; }
+.heroCopy :global(.case-study-tagline) { grid-column:2; grid-row:3; align-self:end; max-width:30rem; margin:0; color:#555954; font-size:clamp(1.25rem,2.2vw,2rem); line-height:1.35; }
+.heroCopy :global(.case-study-meta) { color:#666963; }
+.heroCopy :global(.case-study-meta) { grid-column:2; grid-row:4; align-self:start; display:grid; gap:8px; }
+.heroCopy :global(.case-study-meta span:first-child) { color:#765138; }
+.heroCopy :global(.case-study-truth) { grid-column:1/-1; grid-row:5; color:#75512e; }
+.heroCopy :global(.case-study-contribution) { grid-column:1; grid-row:6; color:#454946; }
+.heroCopy :global(.case-study-contribution strong) { color:#79533d; }
+.heroCopy :global(.case-study-actions) { grid-column:2; grid-row:6; align-self:end; }
+.heroCopy :global(.case-study-actions a) { color:#17191c!important; background:rgba(23,25,28,.035); border-color:rgba(23,25,28,.28); }
+.heroCopy :global(.case-study-actions a:hover) { color:#17191c!important; background:rgba(23,25,28,.075); border-color:#79533d; }
+.heading { color:#17191c; }
+.heading span { color:#8c5838; }
+.wideCopy { max-width:900px; }
+.wideCopy > p { max-width:65ch; color:#454946; font-size:clamp(1.25rem,2.1vw,1.8rem)!important; line-height:1.55!important; }
+.systemHeading { grid-template-columns:minmax(220px,.7fr) minmax(300px,1fr); gap:clamp(2rem,8vw,8rem); }
+.systemHeading > p { color:#454946!important; }
+.dossier:global(.case-study-page) :global(.case-study-stage-system) { position:relative; padding:clamp(3rem,7vw,7rem) 0; }
+.dossier:global(.case-study-page) :global(.case-study-stage-system)::before { content:"02 / SYSTEM MAP"; display:block; margin:0 0 1.4rem; color:#79533d; font:10px/1.5 var(--font-mono,monospace); letter-spacing:.14em; }
+.dossier:global(.case-study-page) :global(.case-study-stage-system) .systemHeading { align-items:start; padding-bottom:clamp(2rem,5vw,4.5rem); border-bottom:1px solid var(--case-line); }
+.dossier:global(.case-study-page) :global(.case-study-stage-system) .systemHeading > p { max-width:58ch; font-size:clamp(1.2rem,2vw,1.65rem)!important; line-height:1.55!important; }
+.stack { border-color:var(--case-line); }
+.stack > div { border-color:var(--project-accent,#ba7950); }
+.stack span,.detailGrid :global(.case-study-detail-aside > span) { color:#79533d; }
+.stack p { color:#565a59; }
+.detailGrid { grid-template-columns:minmax(0,1fr) minmax(260px,.58fr); gap:clamp(2rem,9vw,9rem); }
+.detailGrid > div:first-child > p { color:#454946; }
+.detailGrid :global(.case-study-detail-aside) { border-color:var(--case-line); }
+.list li { color:#454946; }
+.list li::before { color:#8c5838; }
+.learned { max-width:850px; }
+.learned :global(.case-study-settle) { color:#272a2b!important; }
+.dossier :global(.case-study-stage) { border-color:var(--case-line); }
+.dossier :global(.case-study-stage-label) { color:#79533d; }
+.dossier :global(.case-study-note) { color:#666963!important; }
+.dossier :global(.case-study-next) { border-color:var(--case-line); }
+.dossier :global(.case-study-next a) { color:#17191c; }
+.dossier :global(.case-study-next a:hover) { color:#79533d; }
+.dossier :global(.flow-diagram) { --case-line:rgba(23,25,28,.2); }
+@media(max-width:900px) {
+  .heroVisual { height:62svh; min-height:430px; }
+  .heroCopy { grid-template-columns:minmax(0,1fr) minmax(220px,.8fr); gap:12px 28px; }
+  .heroCopy h1 { max-width:10ch; }
+  .systemHeading { grid-template-columns:1fr; gap:1rem; }
+}
+@media(max-width:600px) {
+  .shell { width:calc(100% - 36px); }
+  .heroVisual { height:54svh; min-height:340px; }
+  .heroCopy { grid-template-columns:1fr; grid-template-rows:none; gap:12px; padding:2rem 18px 0; }
+  .heroCopy :global(.case-study-back), .heroCopy :global(.case-study-eyebrow), .heroCopy h1,
+  .heroCopy :global(.case-study-tagline), .heroCopy :global(.case-study-meta),
+  .heroCopy :global(.case-study-truth), .heroCopy :global(.case-study-contribution), .heroCopy :global(.case-study-actions) { grid-column:1; grid-row:auto; }
+  .heroCopy :global(.case-study-back) { margin:0 0 .7rem; }
+  .heroCopy h1 { max-width:9ch; font-size:clamp(3.2rem,13vw,5.4rem); overflow-wrap:anywhere; }
+  .heroCopy :global(.case-study-tagline) { max-width:28rem; }
+  .heroCopy :global(.case-study-actions) { margin-top:4px; }
+  .detailGrid { grid-template-columns:1fr; gap:2rem; }
+  .detailGrid :global(.case-study-detail-aside) { border-top:1px solid var(--case-line); border-left:0; padding:1.2rem 0 0; }
+  .wideCopy > p { font-size:1.15rem!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .heroVisual,.heroVisual:hover { transform:none; transition:none; }
+}
+
+/* Case studies open inside their exhibit; the artwork and editorial copy share one scene. */
+.hero {
+  height: 100svh;
+  min-height: 680px;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.heroVisual {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.heroVisual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(9, 11, 12, .72) 0%, rgba(9, 11, 12, .34) 42%, rgba(9, 11, 12, .10) 74%),
+    linear-gradient(0deg, rgba(9, 11, 12, .74) 0%, transparent 52%, rgba(9, 11, 12, .28) 100%);
+}
+.heroCopy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  padding: clamp(108px, 14vh, 150px) max(28px, calc((100vw - 1320px) / 2)) clamp(42px, 7vh, 84px);
+  color: #f2efe8;
+  pointer-events: none;
+}
+.heroCopy :global(a), .heroCopy :global(button) { pointer-events: auto; }
+.heroCopy :global(.case-study-back) {
+  position: absolute;
+  top: clamp(108px, 14vh, 150px);
+  left: max(28px, calc((100vw - 1320px) / 2));
+  margin: 0;
+  color: rgba(242, 239, 232, .78);
+}
+.heroCopy :global(.case-study-eyebrow) {
+  position: absolute;
+  top: clamp(108px, 14vh, 150px);
+  right: max(28px, calc((100vw - 1320px) / 2));
+  max-width: 26rem;
+  margin: 0;
+  color: #d7b18f;
+  text-align: right;
+}
+.heroCopy h1 {
+  position: absolute;
+  left: max(28px, calc((100vw - 1320px) / 2));
+  bottom: clamp(46px, 8vh, 92px);
+  width: min(60vw, 820px);
+  max-width: 8.5ch;
+  margin: 0;
+  color: #f2efe8;
+  font-size: clamp(4.5rem, 9.5vw, 9.6rem);
+  line-height: .79;
+  letter-spacing: -.09em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.heroCopy h1.dsaTitle {
+  max-width: 12ch;
+  font-size: clamp(3.8rem, 6.4vw, 6.2rem);
+  line-height: .86;
+  letter-spacing: -.075em;
+}
+.heroCopy :global(.case-study-tagline) {
+  position: absolute;
+  right: max(28px, calc((100vw - 1320px) / 2));
+  bottom: clamp(175px, 21vh, 230px);
+  max-width: 22rem;
+  margin: 0;
+  color: rgba(242, 239, 232, .94);
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  line-height: 1.3;
+}
+.heroCopy :global(.case-study-meta) {
+  position: absolute;
+  right: max(28px, calc((100vw - 1320px) / 2));
+  bottom: clamp(150px, 19vh, 210px);
+  display: grid;
+  gap: .5rem;
+  margin-top: .2rem;
+  color: rgba(242, 239, 232, .76);
+  font-size: .78rem;
+}
+.heroCopy :global(.case-study-meta span:first-child) { color: #d7b18f; }
+.heroCopy :global(.case-study-truth) {
+  position: absolute;
+  right: max(28px, calc((100vw - 1320px) / 2));
+  bottom: clamp(250px, 34vh, 330px);
+  max-width: 24rem;
+  margin: 0;
+  color: rgba(242, 239, 232, .72);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.heroCopy :global(.case-study-contribution) { display: none; }
+.heroCopy :global(.case-study-actions) {
+  position: absolute;
+  right: max(28px, calc((100vw - 1320px) / 2));
+  bottom: clamp(42px, 7vh, 76px);
+  margin: 0;
+}
+.heroCopy :global(.case-study-actions a) {
+  color: #f2efe8 !important;
+  background: rgba(9, 11, 12, .28);
+  border-color: rgba(242, 239, 232, .42);
+  backdrop-filter: blur(8px);
+}
+.heroCopy :global(.case-study-actions a:hover) { border-color: #ba7950; background: rgba(9, 11, 12, .56); }
+.heroVisual :global(.project-exhibit-caption) { display: none; }
+.heroVisual :global(.project-exhibit-controls) { left: auto; right: 1.25rem; bottom: 9rem; }
+.heroVisual :global(.project-exhibit-status) { right: 1.25rem; bottom: 1rem; }
+@media(max-width:900px) {
+  .hero { min-height: 620px; }
+  .heroCopy { padding-inline: 32px; }
+  .heroCopy :global(.case-study-back), .heroCopy h1 { left: 32px; }
+  .heroCopy :global(.case-study-eyebrow), .heroCopy :global(.case-study-tagline),
+  .heroCopy :global(.case-study-truth), .heroCopy :global(.case-study-meta),
+  .heroCopy :global(.case-study-actions) { right: 32px; }
+  .heroCopy h1 { font-size: clamp(4rem, 10vw, 7rem); }
+  .heroCopy h1.dsaTitle { max-width: 12ch; font-size: clamp(3.6rem, 8vw, 5.5rem); }
+}
+@media(max-width:600px) {
+  .hero { height: max(100svh, 720px); min-height: 720px; }
+  .heroVisual { height: 100%; min-height: 0; }
+  .heroCopy { padding: 0; }
+  .heroCopy :global(.case-study-back) { top: 100px; left: 22px; }
+  .heroCopy :global(.case-study-eyebrow) { top: 140px; left: 22px; right: 22px; text-align: left; }
+  .heroCopy h1 { left: 20px; right: 20px; bottom: 178px; width: auto; max-width: 9ch; font-size: clamp(3.7rem, 14vw, 5.6rem); }
+  .heroCopy h1.dsaTitle { max-width: 11ch; font-size: clamp(3.25rem, 10.5vw, 4.4rem); }
+  .heroCopy :global(.case-study-tagline) { left: 22px; right: 22px; bottom: auto; top: 25%; max-width: 21rem; font-size: 1.2rem; }
+  .heroCopy :global(.case-study-meta) { left: 22px; right: 22px; bottom: 116px; }
+  .heroCopy :global(.case-study-truth) { left: 22px; right: 22px; bottom: 92px; max-width: 25rem; font-size: .72rem; }
+  .heroCopy :global(.case-study-actions) { left: 22px; right: auto; bottom: 28px; }
+  .heroVisual :global(.project-exhibit-status) { width: 1px; height: 1px; max-width: 1px; overflow: hidden; padding: 0; border: 0; clip-path: inset(50%); white-space: nowrap; }
+}
+
+.contribution { margin-top: 2rem; max-width: 58ch; color: #454946; line-height: 1.65; }
+.contribution strong { display: block; margin-bottom: .5rem; color: #79533d; font: 11px/1.5 var(--font-mono, monospace); letter-spacing: .12em; }
+.projectMeta { position: static; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 2rem; color: #646761; font-size: .78rem; }
+.projectMeta span:first-child { color: #79533d; font: 11px/1.5 var(--font-mono, monospace); letter-spacing: .1em; text-transform: uppercase; }
+.projectTruth { position: static; max-width: 72ch; margin: .8rem 0 0; color: #656761; font-size: .86rem; line-height: 1.55; }
+@media(max-width:600px) {
+  .heroCopy h1 { bottom: 154px; }
+  .heroCopy :global(.case-study-truth) { display: none; }
+  .heroVisual :global(.case-visual-topline), .heroVisual :global(.case-visual-foot) { display: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .heroVisual::after { transition: none; }
+}
+
+/* A case study should read like one edited dossier, not a sequence of tall cards. */
+.dossier:global(.case-study-page) :global(.case-study-stage) {
+  padding-block: clamp(3.25rem, 6.2vw, 6.25rem);
+  scroll-margin-top: 5rem;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-label) {
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
+  font-size: .66rem;
+  letter-spacing: .16em;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy {
+  display: grid;
+  grid-template-columns: minmax(11rem, .55fr) minmax(0, 1.45fr);
+  column-gap: clamp(2rem, 8vw, 8rem);
+  align-items: start;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > .heading {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  position: sticky;
+  top: 7rem;
+  margin: 0;
+  font-size: clamp(2.75rem, 5vw, 5.25rem);
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > p {
+  grid-column: 2;
+  margin: 0;
+  max-width: 54ch;
+  font-size: clamp(1.35rem, 2.25vw, 2rem) !important;
+  line-height: 1.42 !important;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .projectMeta,
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .projectTruth {
+  grid-column: 2;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .projectMeta { margin-top: 1.4rem; }
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .projectTruth { margin-top: .7rem; }
+.dossier:global(.case-study-page) :global(.case-study-stage-detail) .detailGrid,
+.dossier:global(.case-study-page) :global(.case-study-stage-decisions) .detailGrid {
+  align-items: start;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+.dossier:global(.case-study-page) :global(.case-study-detail-aside) {
+  padding: clamp(1.25rem, 2.4vw, 2rem) 0 0 clamp(1.25rem, 2.4vw, 2rem);
+  border-top: 1px solid var(--case-line);
+  border-left: 0;
+}
+.dossier:global(.case-study-page) :global(.case-study-detail-aside > span) {
+  font-size: .65rem;
+  letter-spacing: .15em;
+}
+.dossier:global(.case-study-page) :global(.case-study-list) { margin-top: 1rem; }
+.dossier:global(.case-study-page) :global(.case-study-stage-learned) .learned { max-width: 1020px; }
+@media(max-width:900px) {
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy {
+    grid-template-columns: minmax(9rem, .45fr) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+}
+@media(max-width:600px) {
+  .dossier:global(.case-study-page) :global(.case-study-stage) { padding-block: 2.75rem; }
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy { display: block; }
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > .heading {
+    position: static;
+    margin-bottom: 1.1rem;
+    font-size: clamp(2.7rem, 12vw, 4rem);
+  }
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > p {
+    font-size: 1.25rem !important;
+    line-height: 1.5 !important;
+  }
+  .dossier:global(.case-study-page) :global(.case-study-detail-aside) { padding: 1.1rem 0 0; }
+}
+
+/* Keep the engineering sections paced evenly after the full-bleed opening. */
+.dossier:global(.case-study-page) :global(.case-study-stage-system) {
+  padding-block: clamp(3.5rem, 5.5vw, 5.5rem);
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-system) .systemHeading {
+  padding-bottom: clamp(1.75rem, 3.5vw, 3.25rem);
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-detail),
+.dossier:global(.case-study-page) :global(.case-study-stage-decisions),
+.dossier:global(.case-study-page) :global(.case-study-stage-learned) {
+  padding-block: clamp(3.75rem, 5vw, 5.5rem);
+}
+@media(max-width:600px) {
+  .dossier:global(.case-study-page) :global(.case-study-stage-system) {
+    padding-block: 3.25rem;
+  }
+  .dossier:global(.case-study-page) :global(.case-study-stage-detail),
+  .dossier:global(.case-study-page) :global(.case-study-stage-decisions),
+  .dossier:global(.case-study-page) :global(.case-study-stage-learned) {
+    padding-block: 3.5rem;
+  }
+}
+
+/* LifeLink opening: separate editorial copy from the exhibit controls. */
+.dossier:global(.case-study-lifelink-blood-network) .heroCopy :global(.case-study-tagline) {
+  top: clamp(230px, 28vh, 290px);
+  right: auto;
+  bottom: auto;
+  left: max(28px, calc((100vw - 1320px) / 2));
+  max-width: min(28rem, 34vw);
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+}
+.dossier:global(.case-study-lifelink-blood-network) .heroVisual :global(.project-exhibit-controls) {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 60px;
+  justify-content: flex-start;
+  padding: .55rem max(22px, calc((100vw - 1320px) / 2));
+  color: #f2efe8;
+  background: #090a0a;
+  border: 0;
+  border-top: 1px solid rgba(242, 239, 232, .36);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, .22);
+}
+.dossier:global(.case-study-lifelink-blood-network) .heroVisual :global(.project-exhibit-controls button) {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(242, 239, 232, .36);
+  border-radius: 999px;
+  color: #f2efe8 !important;
+  font: 600 13px/1.2 var(--font-sans, Arial, sans-serif);
+  background: rgba(242, 239, 232, .075);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .07);
+}
+.heroVisual :global(.project-exhibit-controls) {
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid rgba(242,239,232,.2);
+  border-radius: 13px;
+  background: rgba(12,15,16,.92);
+  box-shadow: 0 12px 30px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter: blur(14px) saturate(130%);
+}
+.heroVisual :global(.project-exhibit-controls button) {
+  min-height:44px;
+  padding:0 14px;
+  border:1px solid rgba(242,239,232,.32);
+  border-radius:10px;
+  color:#f4f0e8 !important;
+  background:rgba(242,239,232,.07);
+  font:600 12px/1.25 var(--font-sans,Arial,sans-serif);
+  transition:background-color 170ms ease,border-color 170ms ease,color 170ms ease,transform 170ms ease;
+}
+.heroVisual :global(.project-exhibit-controls button:hover),
+.heroVisual :global(.project-exhibit-controls button:focus-visible) {
+  border-color:#e1a17a;
+  background:rgba(225,161,122,.15);
+  color:#fff !important;
+}
+.dossier:global(.case-study-lifelink-blood-network) .heroVisual :global(.project-exhibit-status) {
+  right: auto;
+  height: auto !important;
+  min-height: 0;
+  max-height: 3rem;
+  overflow: hidden;
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  left: auto;
+  width: max-content;
+  max-width: min(420px, calc(100% - 24px));
+  font-size: 10px;
+  line-height: 1.4;
+  transform: none;
+  color: rgba(242, 239, 232, .82);
+  padding: 5px 10px;
+  background: #090a0a;
+  border: 1px solid rgba(242, 239, 232, .32);
+  text-align: center;
+}
+.dossier:global(.case-study-lifelink-blood-network) .heroCopy :global(.case-study-actions) {
+  right: max(28px, calc((100vw - 1320px) / 2));
+  bottom: clamp(30px, 4vh, 42px);
+}
+@media(max-width:600px) {
+  .dossier:global(.case-study-lifelink-blood-network) .heroCopy :global(.case-study-tagline) {
+    top: 25%;
+    right: 22px;
+    bottom: auto;
+    left: 22px;
+    max-width: 21rem;
+    font-size: 1.2rem;
+  }
+  .dossier:global(.case-study-lifelink-blood-network) .heroCopy :global(.case-study-actions) {
+    right: auto;
+    bottom: 28px;
+    left: 22px;
+  }
+}
+
+/* Case-study pass: connect the exhibit to its technical evidence and tighten the reading rhythm. */
+.heroVisual {
+  background-color: #111211;
+  background-image:
+    radial-gradient(ellipse at 72% 48%, color-mix(in srgb, var(--project-accent, #ba7950) 13%, transparent), transparent 48%),
+    linear-gradient(135deg, rgba(242, 239, 232, .035), transparent 38%);
+}
+.heroCopy h1 { text-shadow: 0 2px 28px rgba(0, 0, 0, .14); }
+.heroCopy :global(.case-study-tagline) {
+  max-width: min(27rem, 31vw);
+  text-wrap: pretty;
+}
+.heroVisual :global(.project-exhibit-controls) {
+  border-color: rgba(242, 239, 232, .3);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .18);
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) {
+  padding-top: clamp(2.5rem, 4.5vw, 4.5rem);
+  padding-bottom: clamp(3rem, 5vw, 5rem);
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-system) > :global(.flow-diagram),
+.dossier:global(.case-study-page) :global(.case-study-stage-system) > :global([aria-labelledby="lifelink-flow-exhibit-title"]) {
+  margin-block: clamp(1.5rem, 3vw, 2.75rem);
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-system) .stack {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--case-line);
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-detail),
+.dossier:global(.case-study-page) :global(.case-study-stage-decisions) {
+  background: linear-gradient(90deg, rgba(23, 25, 28, .025), transparent 68%);
+}
+.dossier:global(.case-study-page) :global(.case-study-detail-aside) {
+  border-top-color: color-mix(in srgb, var(--project-accent, #ba7950) 42%, transparent);
+}
+
+@media (max-width: 900px) {
+  .heroCopy :global(.case-study-tagline) { max-width: 24rem; }
+  .dossier:global(.case-study-page) :global(.case-study-stage-system) > :global(.flow-diagram),
+  .dossier:global(.case-study-page) :global(.case-study-stage-system) > :global([aria-labelledby="lifelink-flow-exhibit-title"]) {
+    margin-block: 1.5rem;
+  }
+}
+@media (max-width: 600px) {
+  .hero { min-height: max(100svh, 700px); }
+  .heroCopy h1 {
+    bottom: 164px;
+    max-width: 8ch;
+    font-size: clamp(3.45rem, 13.2vw, 5rem);
+    line-height: .84;
+  }
+  .heroCopy :global(.case-study-tagline) {
+    top: 24%;
+    max-width: 20rem;
+    font-size: 1.12rem;
+    line-height: 1.3;
+  }
+  .heroVisual :global(.project-exhibit-controls) {
+    right: 1rem;
+    bottom: 7.5rem;
+    transform: scale(.94);
+    transform-origin: right bottom;
+  }
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) {
+    padding-top: 2.25rem;
+    padding-bottom: 2.75rem;
+  }
+  .dossier:global(.case-study-page) :global(.case-study-stage-system) > :global(.flow-diagram),
+  .dossier:global(.case-study-page) :global(.case-study-stage-system) > :global([aria-labelledby="lifelink-flow-exhibit-title"]) {
+    margin-block: 1.25rem;
+  }
+  .dossier:global(.case-study-page) :global(.case-study-stage-detail),
+  .dossier:global(.case-study-page) :global(.case-study-stage-decisions) {
+    background: linear-gradient(90deg, rgba(23, 25, 28, .035), transparent 100%);
+  }
+}
+
+/* Keep case-study titles beside, rather than over, their project art. */
+.hero {
+  height: auto;
+  min-height: min(760px, calc(100svh - 72px));
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+  grid-template-areas: "copy art";
+  align-items: stretch;
+  gap: clamp(28px, 5vw, 76px);
+  padding: clamp(110px, 15vh, 148px) max(28px, calc((100vw - 1320px) / 2)) clamp(56px, 8vh, 84px);
+  background: #17191c;
+}
+.heroVisual {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  grid-area: art;
+  order: 0;
+  width: 100%;
+  height: min(62vh, 560px);
+  min-height: 400px;
+  overflow: hidden;
+  border: 1px solid rgba(242,239,232,.12);
+  border-radius: 2px;
+  background: #251d1c;
+}
+.heroVisual::after { background: linear-gradient(0deg, rgba(9,11,12,.62), transparent 30%); }
+.heroCopy {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  color: #f2efe8;
+  pointer-events: auto;
+}
+.heroCopy :global(.case-study-back), .heroCopy :global(.case-study-eyebrow), .heroCopy h1,
+.heroCopy :global(.case-study-tagline), .heroCopy :global(.case-study-truth),
+.heroCopy :global(.case-study-meta), .heroCopy :global(.case-study-actions) {
+  position: static; inset: auto; width: auto; max-width: 100%; margin: 0; text-align: left;
+}
+.heroCopy :global(.case-study-back) { margin-bottom: auto; }
+.heroCopy :global(.case-study-eyebrow) { margin: clamp(2rem, 7vh, 5rem) 0 1rem; color: #d7b18f; }
+.heroCopy h1 { width: auto; max-width: 9ch; margin: 0 0 1.1rem; color: #f2efe8; font-size: clamp(4rem, 7vw, 7.8rem); line-height: .82; }
+.dossier:global(.case-study-lifelink-blood-network) .heroCopy h1 {
+  max-width: 16ch;
+  font-size: clamp(3.5rem, 5vw, 4.5rem);
+  line-height: .92;
+  letter-spacing: -.06em;
+}
+.heroCopy :global(.case-study-tagline) { max-width: 30ch; color: rgba(242,239,232,.88); font-size: clamp(1.2rem, 1.8vw, 1.6rem); }
+.heroCopy :global(.case-study-truth) { margin-top: 1rem; color: rgba(242,239,232,.76); font-size: .88rem; }
+.heroCopy :global(.case-study-meta) { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1.2rem; font-size: .82rem; }
+.heroCopy :global(.case-study-actions) { margin-top: 1.5rem; }
+.heroVisual :global(.project-exhibit-controls) { right: 1rem; bottom: 1rem; }
+.heroVisual :global(.project-exhibit-status) { right: 1rem; bottom: auto; top: 1rem; }
+.dossier:global(.case-study-page) :global(.case-study-stage) { scroll-margin-top: 104px; }
+.dossier:global(.case-study-page) :global(.case-study-stage-label) { position: sticky; top: 76px; z-index: 2; width: fit-content; padding: .45rem .7rem; background: #f2efe8; }
+@media(max-width:900px) {
+  .hero { grid-template-columns: minmax(0,1fr) minmax(270px,.85fr); padding-inline: 32px; }
+  .heroVisual { height: 56svh; min-height: 360px; }
+  .heroCopy h1 { max-width: 9ch; font-size: clamp(3.7rem,8vw,6.2rem); }
+}
+@media(max-width:600px) {
+  .hero { min-height: 0; grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "art"; gap: 1.5rem; padding: 100px 18px 2.5rem; }
+  .heroVisual { height: clamp(300px,92vw,430px); min-height: 0; }
+  .heroCopy :global(.case-study-back) { margin-bottom: 0; }
+  .heroCopy :global(.case-study-eyebrow) { margin: 2.25rem 0 .85rem; }
+  .heroCopy h1 { max-width: 9ch; font-size: clamp(3.4rem,12vw,5rem); }
+  .heroCopy :global(.case-study-truth) { display: block; }
+  .heroVisual :global(.project-exhibit-status) { width: auto; height: auto; max-width: calc(100% - 2rem); overflow: visible; clip-path: none; white-space: normal; }
+}
+@media(max-width:600px) {
+  .dossier:global(.case-study-lifelink-blood-network) .heroCopy h1 {
+    max-width: 16ch;
+    font-size: clamp(3rem, 11vw, 4rem);
+    line-height: .96;
+  }
+}
+
+.dossier:global(.case-study-command-argument-passing-system) .heroCopy h1 {
+  max-width: 17ch;
+  font-size: clamp(3.2rem, 5vw, 5rem);
+  line-height: .92;
+  letter-spacing: -.065em;
+}
+@media(max-width:600px) {
+  .dossier:global(.case-study-command-argument-passing-system) .heroCopy h1 {
+    max-width: 17ch;
+    font-size: clamp(2.5rem, 9vw, 3.5rem);
+    line-height: .98;
+  }
+}

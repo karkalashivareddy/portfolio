@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
 import GitHubArchive from "../../components/github/GitHubArchive";
 import { getGithubSnapshot } from "../../lib/github";
+import { SITE_URL } from "../../lib/site";
 
-export const metadata: Metadata = { title: "GitHub engineering archive", description: "Inspect Karkala Shiva Reddy's public repositories, languages and recent engineering work.", alternates: { canonical: "/github" }, openGraph: { title: "GitHub engineering archive — Karkala Shiva Reddy", description: "Inspect the public repositories behind the portfolio.", type: "website" }, twitter: { card: "summary_large_image", title: "GitHub engineering archive — Karkala Shiva Reddy", description: "Inspect the public repositories behind the portfolio." } };
+export const metadata: Metadata = {
+  title: "GitHub engineering archive",
+  description: "Inspect Karkala Shiva Reddy's public repositories, language labels and source links.",
+  ...(SITE_URL ? { alternates: { canonical: `${SITE_URL}/github` } } : {}),
+  openGraph: { title: "GitHub engineering archive — Karkala Shiva Reddy", description: "Inspect the public repositories behind the portfolio.", type: "website" },
+  twitter: { card: "summary", title: "GitHub engineering archive — Karkala Shiva Reddy", description: "Inspect the public repositories behind the portfolio." },
+};
 
 /**
  * Rendered per request, so the freshness label describes this request rather
@@ -21,11 +28,5 @@ export const dynamic = "force-dynamic";
  */
 export default async function GitHubPage() {
   const snapshot = await getGithubSnapshot();
-  return (
-    <div className="world-route-page world-route-github-page">
-      <div className="world-shell">
-        <GitHubArchive snapshot={snapshot} />
-      </div>
-    </div>
-  );
+  return <GitHubArchive snapshot={snapshot} />;
 }

@@ -37,9 +37,36 @@ const PRESENTATION: Record<Freshness, { color: string; label: string }> = {
   unavailable: { color: "#f87171", label: "Not available" },
 };
 
-/** The value this component needs is a single clock read after hydration. */
-function subscribeNever(): () => void {
-  return () => {};
+/** A stable shared clock snapshot. useSyncExternalStore requires getSnapshot
+ * to return the same value until the store changes; Date.now() directly in
+ * getSnapshot caused an infinite React update loop on dynamic routes. */
+let clockSnapshot: number | null = null;
+let clockTimer: ReturnType<typeof setInterval> | undefined;
+const clockListeners = new Set<() => void>();
+
+function subscribeClock(listener: () => void): () => void {
+  clockListeners.add(listener);
+  if (clockSnapshot === null) {
+    clockSnapshot = Date.now();
+    queueMicrotask(() => clockListeners.forEach((notify) => notify()));
+  }
+  if (!clockTimer) {
+    clockTimer = setInterval(() => {
+      clockSnapshot = Date.now();
+      clockListeners.forEach((notify) => notify());
+    }, 30_000);
+  }
+  return () => {
+    clockListeners.delete(listener);
+    if (clockListeners.size === 0 && clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = undefined;
+    }
+  };
+}
+
+function getClockSnapshot(): number | null {
+  return clockSnapshot;
 }
 
 export interface SyncStatusProps {
@@ -61,12 +88,12 @@ export default function SyncStatus({
   label,
   className = "",
 }: SyncStatusProps) {
-  // `null` on the server and during hydration, the browser clock afterwards.
-  // useSyncExternalStore is what guarantees that ordering without a setState in
-  // an effect, and it keeps the relative label out of the server HTML entirely.
+  // `null` on the server and during hydration, a shared clock snapshot in the
+  // browser afterwards. The 30s clock cadence keeps relative time current
+  // without causing unstable snapshots or repeated per-component timers.
   const mountedAt = useSyncExternalStore(
-    subscribeNever,
-    () => Date.now(),
+    subscribeClock,
+    getClockSnapshot,
     () => null
   );
 
@@ -102,7 +129,7 @@ export default function SyncStatus({
         style={{ background: p.color, boxShadow: `0 0 8px ${p.color}` }}
         aria-hidden
       />
-      <span style={{ color: p.color }}>{p.label}</span>
+      <span style={{ color: state === "recent" ? "#13734e" : p.color }}>{p.label}</span>
       {label && <span aria-hidden>&middot;</span>}
       {isSnapshot && (
         <>

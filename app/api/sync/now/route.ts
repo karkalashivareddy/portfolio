@@ -3,6 +3,11 @@ import { requireAdminMutation } from "../../../../lib/security";
 import { forceGithubSync } from "../../../../lib/github";
 import { forceCodolioSync } from "../../../../lib/codolio";
 
+function logSyncFailure(source: string, error: unknown) {
+  const name = error instanceof Error ? error.name : "UnknownError";
+  console.error(`[admin-sync] ${source} failed (${name})`);
+}
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -25,7 +30,11 @@ export async function POST(raw: NextRequest) {
       const [k, v] = r.value as [string, { meta: { status: string } }];
       outcome[k] = { ok: true, status: v.meta.status };
     } else {
-      outcome[(r.reason as { _key?: string })._key ?? "unknown"] = { ok: false, error: String(r.reason) };
+      const source = typeof r.reason === "object" && r.reason !== null && "_key" in r.reason && typeof r.reason._key === "string"
+        ? r.reason._key
+        : "unknown";
+      logSyncFailure(source, r.reason);
+      outcome[source] = { ok: false, error: "sync failed" };
     }
   }
 

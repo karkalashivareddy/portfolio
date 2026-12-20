@@ -3,9 +3,9 @@ import type { Project } from "../lib/types";
 export type { ProjectClass } from "../lib/types";
 
 /**
- * Project order is deliberate and matches the GitHub profile: CAPS, ForgeSense,
- * LogInsight, PharmaStock. Those four are the flagship work; everything after
- * them is coursework kept for breadth.
+ * Flagship exhibition order is maintained through `exhibitionOrder` below:
+ * LifeLink, LogInsight, CloudResilience, LLMQ, PharmaStock, ForgeSense, CAPS.
+ * This groups the work by narrative progression, not by GitHub activity.
  *
  * Every description here is written against the repository as it actually is.
  * In particular CAPS is a complete, tested C engine (not an abstract or a plan)
@@ -15,6 +15,69 @@ export type { ProjectClass } from "../lib/types";
  * documentation-only.
  */
 export const projects: Project[] = [
+  {
+    slug: "lifelink-blood-network",
+    title: "LifeLink — Blood Donation Coordination",
+    tagline: "From donor screening to emergency delivery",
+    type: "Full-Stack",
+    rank: "S",
+    class: "flagship",
+    featured: true,
+    kind: "case-study",
+    status: "academic",
+    summary: "A role-scoped academic coordination platform for donors, blood banks, hospitals and platform administrators. Its documented lifecycle connects appointments, screening, inventory, emergency requests, reservations, dispatch and delivery.",
+    problem: "Blood coordination crosses separate organizations and operational steps. Sensitive donor, inventory and emergency-request workflows need explicit scope and traceable state changes.",
+    solution: "A Java/Spring Boot backend exposes REST and authenticated STOMP notifications to a React client. MongoDB is the active local Docker Compose persistence layer; authorization decisions remain server-side.",
+    stack: ["Java 21", "Spring Boot", "React 19", "TypeScript", "MongoDB replica set", "WebSocket / STOMP", "Docker Compose"],
+    github: "https://github.com/karkalashivareddy/Advanced-Object-Oriented-Programming-Project",
+    contribution: "The repository README identifies the project as prepared by Karkala Shiva Reddy for Advanced Object-Oriented Programming; it does not establish a solo-versus-team contribution split.",
+    statusNote: "Academic local demonstration. Allocation suggestions are advisory; this is not a clinically validated transfusion decision system or a production deployment. The README reports 177 backend tests, 59 frontend tests and a successful CI run; these are repository-reported, not rerun by this portfolio.",
+    exhibitNote: "Academic demo · advisory allocation · not clinically validated.",
+    accent: "#b74748",
+    tags: ["Java", "Spring Boot", "MongoDB", "Authorization", "WebSocket"],
+  },
+  {
+    slug: "cloudresilience-commerce",
+    title: "CloudResilience — Commerce Resilience",
+    tagline: "Transactional commerce with an honest recovery story",
+    type: "Full-Stack",
+    rank: "S",
+    class: "flagship",
+    featured: true,
+    kind: "case-study",
+    status: "local-demo",
+    summary: "A Cloud Infrastructure and Services team project with a React storefront, Spring Boot modular monolith, PostgreSQL, Redis sessions and RabbitMQ. The commerce flow uses database transactions and an outbox; payment is simulated.",
+    problem: "Commerce requests cross transactional data and asynchronous delivery. Database commit and message delivery are separate events, so retries, ownership checks and consumer idempotency matter.",
+    solution: "PostgreSQL remains the business source of truth; committed outbox records are published to RabbitMQ and consumers deduplicate deliveries. Docker Compose is local orchestration, not evidence of a cloud deployment.",
+    stack: ["Java 25", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Redis", "RabbitMQ", "Docker Compose"],
+    github: "https://github.com/karkalashivareddy/KLH_CSE_Y25_2026-27_CDIS_S3_Team-9",
+    contribution: "The README lists Shiva's documented initial focus as architecture, DevSecOps, CI/CD, disaster recovery and integration; it explicitly says focus areas are not exclusive ownership or proof that every listed task is complete.",
+    statusNote: "Team academic project. Payments are simulated, deployment is local and recovery objectives are unmeasured. README describes an isolated V15 release candidate while the primary local runtime remains V10; guest checkout and several browser/release checks remain open.",
+    exhibitNote: "Team build · simulated payment · local deployment · recovery unmeasured.",
+    accent: "#a8b9c9",
+    tags: ["Spring Boot", "PostgreSQL", "RabbitMQ", "Redis", "Outbox"],
+  },
+  {
+    slug: "llm-quality-monitoring-silent-regression",
+    title: "LLMQ — Quality Monitoring",
+    tagline: "Statistical gates for silent model regressions",
+    type: "Backend/Systems",
+    rank: "A",
+    class: "flagship",
+    featured: true,
+    kind: "case-study",
+    status: "local-demo",
+    summary: "A Java/Spring Boot evaluation platform for comparing LLM outputs with paired statistical tests, confidence intervals, power analysis, quality gates and in-app alerts. Deterministic mock-provider runs make local evaluation reproducible.",
+    problem: "Uptime can remain healthy while answer quality changes. A release decision needs paired comparisons, uncertainty and explicit handling of underpowered samples.",
+    solution: "The repository documents exact McNemar tests, paired bootstrap intervals, Wilson intervals, Holm-Bonferroni correction and power analysis. Project-scoped evaluations stream progress; provider keys are encrypted server-side.",
+    stack: ["Java 21", "Spring Boot", "React", "TypeScript", "MongoDB replica set", "SSE", "Docker Compose"],
+    github: "https://github.com/karkalashivareddy/LLM-Quality-Monitoring-for-Silent-Regression-Detection",
+    contribution: "The public README does not document a per-person contribution split; no solo ownership claim is made here.",
+    statusNote: "Repository release is v0.1.0. Its benchmark figures are repository-reported results from the stated Windows/Docker test environment, not independently reproduced portfolio measurements. In-app alerts exist; webhook delivery is not implemented.",
+    exhibitNote: "v0.1.0 · reported local benchmarks · webhook delivery not implemented.",
+    accent: "#a78bfa",
+    tags: ["Java", "Statistics", "Evaluation", "Security", "SSE"],
+  },
   {
     slug: "command-argument-passing-system",
     title: "CAPS — Command Argument Passing System",
@@ -44,6 +107,7 @@ export const projects: Project[] = [
     github: "https://github.com/karkalashivareddy/Command-Argument-Passing-System",
     statusNote:
       "Sampling follows one tracked child by design; descendants are not discovered. It is not a sandbox and not a production security boundary. Verified by 260 C assertions across 16 shell suites under gcc and again under ASan/UBSan, 450 gateway tests, 247 frontend tests, and a browser smoke suite against the production build.",
+    exhibitNote: "Academic build · observes one tracked child · not a sandbox.",
     accent: "#34d399",
     tags: ["C", "POSIX", "Systems", "Observability", "Security"],
   },
@@ -77,6 +141,7 @@ export const projects: Project[] = [
     github: "https://github.com/karkalashivareddy/forgesense-industrial-intelligence",
     statusNote:
       "Telemetry is synthetic and the ML metrics (anomaly AUC 0.8859, failure-risk AUC 0.9978, RUL RMSE 27.18 steps) are held-out synthetic-data metrics regenerated from the committed simulator, not real-plant results. RUL is measured in simulator degradation steps, not hours. Verified by 61 backend, 98 frontend, and 8 ML tests.",
+    exhibitNote: "Synthetic telemetry · not validated against live plant data.",
     accent: "#f5b759",
     tags: ["Java", "Python", "ML", "Kafka", "Docker"],
   },
@@ -108,6 +173,7 @@ export const projects: Project[] = [
     github: "https://github.com/karkalashivareddy/KLH_CSE_2026-27_DSA-3_S3_T17_Loginsight-Analyzer",
     statusNote:
       "A 42-entry catalogue (36 reachable, 35 dispatch keys, 13 trace-instrumented) whose published counts are pinned by a test. Dataset replay and the generated simulation are separate paths, and neither ingests external live telemetry. State is in-memory. Verified by 878 backend tests and 55 frontend tests.",
+    exhibitNote: "Academic build · in-memory state · no external live telemetry.",
     accent: "#a78bfa",
     tags: ["Java", "DSA", "Algorithms", "Spring Boot"],
   },
@@ -138,6 +204,7 @@ export const projects: Project[] = [
     github: "https://github.com/karkalashivareddy/DataBase-System-and-Distributed-Backend-Development",
     statusNote:
       "Academic course project (Database Systems and Distributed Backend). The backend is implemented and tested, not a placeholder awaiting one; it is a local system with no deployment and no production users. Verified by 25 backend tests including replica-set transaction and rollback suites, plus a 24-check browser E2E suite.",
+    exhibitNote: "Academic team project · local system · no production users.",
     accent: "#5b8def",
     tags: ["React", "MongoDB", "Transactions", "RBAC"],
   },
@@ -210,6 +277,18 @@ export const projects: Project[] = [
     tags: ["HTML", "CSS", "JavaScript", "Coursework"],
   },
 ];
+
+const exhibitionOrder = [
+  "lifelink-blood-network",
+  "loginsight-analyzer",
+  "cloudresilience-commerce",
+  "llm-quality-monitoring-silent-regression",
+  "pharmastock-medicine-stock-management",
+  "forgesense-industrial-intelligence",
+  "command-argument-passing-system",
+];
+const orderIndex = new Map(exhibitionOrder.map((slug, index) => [slug, index]));
+projects.sort((a, b) => (orderIndex.get(a.slug) ?? exhibitionOrder.length) - (orderIndex.get(b.slug) ?? exhibitionOrder.length));
 
 export const featuredProjects = projects.filter((p) => p.featured);
 export const secondaryProjects = projects.filter((p) => !p.featured);

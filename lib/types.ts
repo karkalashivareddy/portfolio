@@ -15,12 +15,16 @@ export interface Project {
   kind: "case-study" | "card";
   status: ProjectStatus;
   summary: string;
+  /** Evidence-qualified description of the owner's contribution, especially for team work. */
+  contribution?: string;
   problem: string;
   solution: string;
   stack: string[];
   github?: string;
   demo?: string;
   statusNote?: string;
+  /** Short, verified scope qualifier for the homepage exhibit. */
+  exhibitNote?: string;
   accent?: string; // hex for card accent
   tags: string[];
 }

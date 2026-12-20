@@ -24,16 +24,18 @@ export async function generateMetadata({
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       type: "article",
-      url: `${SITE_URL}/projects/${slug}`,
       title: project.title,
       description: project.tagline,
-      images: [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: project.title }],
+      ...(SITE_URL ? {
+        url: `${SITE_URL}/projects/${slug}`,
+        images: [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: project.title }],
+      } : {}),
     },
     twitter: {
-      card: "summary_large_image",
+      card: SITE_URL ? "summary_large_image" : "summary",
       title: project.title,
       description: project.tagline,
-      images: [`${SITE_URL}/og.png`],
+      ...(SITE_URL ? { images: [`${SITE_URL}/og.png`] } : {}),
     },
   };
 }

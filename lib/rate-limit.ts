@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { isIP } from "node:net";
 
 /**
  * Minimal fixed-window, in-memory rate limiting.
@@ -30,11 +31,17 @@ function sweep() {
 export function checkLoginRateLimit(ip: string): {
   allowed: boolean;
   retryAfterSeconds: number;
+  unavailable?: boolean;
 } {
   const now = Date.now();
   const b = buckets.get(ip);
   if (!b || now - b.windowStart >= WINDOW_MS) {
     sweep();
+    // Never bypass throttling when the bounded in-memory store is full. A
+    // caller can return a temporary service error and preserve the hard cap.
+    if (buckets.size >= MAX_BUCKETS) {
+      return { allowed: false, retryAfterSeconds: 0, unavailable: true };
+    }
     buckets.set(ip, { windowStart: now, count: 1 });
     return { allowed: true, retryAfterSeconds: 0 };
   }
@@ -51,9 +58,23 @@ export function resetLoginRateLimit(ip: string) {
   buckets.delete(ip);
 }
 
-/** Best-effort client identifier from proxy headers; truncated, memory-only. */
+/**
+ * Use only a header explicitly configured as overwritten by the trusted edge.
+ * Never trust arbitrary X-Forwarded-For values. Without a configured trusted
+ * header, login throttling shares one process-local bucket across all clients.
+ */
+export function trustedClientIp(raw: NextRequest): string | null {
+  const header = process.env.TRUSTED_CLIENT_IP_HEADER?.trim().toLowerCase();
+  if (!header || !/^[a-z0-9-]{1,64}$/.test(header)) return null;
+  const value = raw.headers.get(header)?.trim();
+  // The trusted edge must provide exactly one normalized IP address. Reject
+  // chains, ports, zones, whitespace and malformed values rather than letting
+  // them collapse unrelated clients into a shared bucket.
+  if (!value || value.length > 64 || /[,\s%]/.test(value) || !isIP(value)) return null;
+  return value.toLowerCase();
+}
+
+/** Backward-compatible fallback for non-auth analytics attribution only. */
 export function clientIp(raw: NextRequest): string {
-  const fwd = raw.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim().slice(0, 64);
-  return (raw.headers.get("x-real-ip") ?? "unknown").slice(0, 64);
+  return trustedClientIp(raw) ?? "unknown";
 }

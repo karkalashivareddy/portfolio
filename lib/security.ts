@@ -71,11 +71,11 @@ export function verifyAdminSession(value: string | undefined): boolean {
 
 /** Verify a GitHub webhook signature (sha256=...) for the configured secret. */
 export function verifyWebhook(secret: string, signature: string | null, payload: string): boolean {
-  if (!secret || !signature || !config.webhook.githubSecret) return false;
+  if (!secret || !signature || !config.webhook.githubSecret || !/^sha256=[a-f0-9]{64}$/i.test(signature)) return false;
   const expected = createHmac("sha256", config.webhook.githubSecret)
     .update(payload, "utf-8")
     .digest("hex");
-  return safeEqual(signature.replace(/^sha256=/, "").toLowerCase(), expected.toLowerCase());
+  return safeEqual(signature.slice(7).toLowerCase(), expected.toLowerCase());
 }
 
 /** Admin-guard for route handlers and layouts (server-only). */

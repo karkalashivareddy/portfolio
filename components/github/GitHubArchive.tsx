@@ -1,83 +1,159 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
-import SyncStatus from "../ui/SyncStatus";
-import { friendlyDate } from "../../lib/format";
+import { useMemo, useState } from "react";
+import { ArrowDownRight, ArrowUpRight, GitFork, Star } from "lucide-react";
+import { exactTimestamp, friendlyDate } from "../../lib/format";
 import type { GithubCounts, GithubRepo, GithubSnapshot } from "../../lib/types";
+import styles from "./GitHubArchive.module.css";
 
-/** Aggregate counters derived from the repository list. */
 export function githubCounts(repos: GithubRepo[]): GithubCounts {
-  return repos.reduce(
-    (acc, repo) => {
-      acc.stars += repo.stars;
-      acc.forks += repo.forks;
-      if (repo.language) acc.languages[repo.language] = (acc.languages[repo.language] ?? 0) + 1;
-      return acc;
-    },
-    { stars: 0, forks: 0, languages: {} as Record<string, number> }
-  );
-}
-
-const languageColors: Record<string, string> = { JavaScript: "#f5b759", TypeScript: "#7aa2ff", Java: "#ff896f", C: "#65dedb", Python: "#91d890", HTML: "#ed8fc8", CSS: "#a78bfa" };
-
-function projectHref(name: string) {
-  const value = name.toLowerCase();
-  if (value.includes("database") || value.includes("pharma")) return "/projects/pharmastock-medicine-stock-management";
-  if (value.includes("command-argument")) return "/projects/command-argument-passing-system";
-  if (value.includes("hospital-bed")) return "/projects/hospital-bed-management-system";
-  if (value === "fwd") return "/projects/fwd-coursework";
-  if (value.includes("dsa2")) return "/projects/dsa2-java-projects";
-  return null;
-}
-
-function isFeatured(name: string) {
-  return Boolean(projectHref(name));
-}
-
-/**
- * Repository archive, rendered from a snapshot the server already holds.
- *
- * This used to fetch `/api/github` in an effect, which meant the page painted a
- * spinner, made a second round trip for data the server could have read while
- * rendering, and could never show a freshness timestamp without JavaScript. The
- * interactive selection is still client-side, but the data arrives as props.
- *
- * There is deliberately no "error" branch any more: `getGithubSnapshot` never
- * rejects and always returns either API data or the dated committed snapshot, so
- * the honest thing to render is always available. The freshness component is what
- * tells the two apart.
- */
-export default function GitHubArchive({ snapshot }: { snapshot: GithubSnapshot }) {
-  const [selected, setSelected] = useState<string | null>(null);
-  const { profile, repos, meta } = snapshot;
-  const username = profile.login;
-  const counts = githubCounts(repos);
-
-  const languageLinks = repos.reduce<Record<string, string[]>>((acc, repo) => {
-    if (repo.language) (acc[repo.language] ??= []).push(repo.name);
+  return repos.reduce((acc, repo) => {
+    acc.stars += repo.stars;
+    acc.forks += repo.forks;
+    if (repo.language) acc.languages[repo.language] = (acc.languages[repo.language] ?? 0) + 1;
     return acc;
-  }, {});
+  }, { stars: 0, forks: 0, languages: {} as Record<string, number> });
+}
 
-  const featured = repos.filter((repo) => isFeatured(repo.name));
-  const languages = Object.entries(counts.languages).sort((a, b) => b[1] - a[1]);
-  const recent = [...repos].sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 5);
-  const selectedRepo = repos.find((repo) => repo.name === selected) ?? null;
-  const nodes = repos.map((repo, index) => ({ repo, left: `${12 + ((index * 29) % 77)}%`, top: `${22 + ((index * 43) % 58)}%` }));
+// Only exact repository-name matches are linked to a case study.
+const caseStudies: Record<string, string> = {
+  "DataBase-System-and-Distributed-Backend-Development": "/projects/pharmastock-medicine-stock-management",
+  "Command-Argument-Passing-System": "/projects/command-argument-passing-system",
+  "hospital-bed-dashboard": "/projects/hospital-bed-management-system",
+  FWD: "/projects/fwd-coursework",
+  "DSA2-Projects": "/projects/dsa2-java-projects",
+};
+const freshnessName: Record<string, string> = { live: "Live API", recent: "Recent API snapshot", synced: "Synchronized", stale: "Stale snapshot", "very-stale": "Very stale snapshot", unavailable: "Unavailable" };
 
-  return (
-    <div className="github-archive">
-      <div className="github-archive-hero"><div className="github-archive-hero-copy"><p className="world-kicker"><span>06</span> / GITHUB / ENGINEERING ARCHIVE</p><h1 id="github-archive-title">The work<br /><i>stays inspectable.</i></h1><p>Public repositories spanning systems coursework, full-stack builds, data structures and the tools around them.</p><div className="github-archive-actions"><a href={profile.html_url} target="_blank" rel="noopener noreferrer" data-cursor="OPEN PROFILE">@{username} <ExternalLink size={14} /></a><SyncStatus status={meta.status} fetchedAt={meta.fetchedAt} lastSuccessfulSync={meta.lastSuccessfulSync} origin={meta.origin} label="GitHub API" /></div></div><div className="github-archive-identity"><span className="github-archive-count">{profile.public_repos}</span><span>PUBLIC<br />REPOSITORIES</span><div className="github-archive-stats"><span>{counts.stars} stars</span><span>{counts.forks} forks</span><span>since {friendlyDate(profile.created_at)}</span></div></div></div>
+function LanguageIndex({ languages, counts, total }: { languages: string[]; counts: GithubCounts; total: number }) {
+  const max = Math.max(1, ...Object.values(counts.languages));
+  return <div className={styles.languageIndex}>
+    <div className={styles.languageAxis} aria-hidden="true"><span>LANGUAGE LABEL</span><span>REPOSITORIES IN SNAPSHOT</span></div>
+    {languages.map((name, index) => {
+      const count = counts.languages[name];
+      return <div className={styles.languageRow} key={name}>
+        <span className={styles.languageNumber}>{String(index + 1).padStart(2, "0")}</span>
+        <span className={styles.languageName}>{name}</span>
+        <span className={styles.barTrack} aria-hidden="true"><i style={{ width: `${(count / max) * 100}%` }}/></span>
+        <span className={styles.languageCount}>{count}<small> / {total}</small></span>
+      </div>;
+    })}
+    <p className={styles.visualNote}>A conceptual index of GitHub’s primary-language labels. Bar length compares repository counts; it does not describe project dependencies, code volume or proficiency.</p>
+  </div>;
+}
 
-      <section className="github-archive-chapter" aria-labelledby="constellation-title"><div className="github-archive-heading"><p className="world-kicker"><span>01</span> / CONSTELLATION / REAL REPOSITORIES</p><h2 id="constellation-title">A map of<br /><i>the work.</i></h2><p>Each node is a repository returned by GitHub. Size creates a visual hierarchy for featured portfolio work; labels and links remain the source of truth.</p></div><div className="github-constellation" aria-label="Interactive repository constellation">{nodes.map(({ repo, left, top }) => <a key={repo.name} href={repo.html_url} target="_blank" rel="noopener noreferrer" className={`github-repo-node ${selected === repo.name ? "is-selected" : ""} ${isFeatured(repo.name) ? "is-featured" : ""}`} style={{ left, top, "--repo-color": languageColors[repo.language ?? ""] ?? "#65dedb" } as React.CSSProperties} onMouseEnter={() => setSelected(repo.name)} onFocus={() => setSelected(repo.name)} onMouseLeave={() => setSelected(null)} onBlur={() => setSelected(null)} data-cursor="OPEN REPOSITORY" aria-label={`${repo.name}, ${repo.language ?? "language unavailable"}, open repository`}><i aria-hidden /><span>{repo.name}</span><small>{repo.language ?? "untyped"} · {friendlyDate(repo.updated_at)}</small></a>)}</div>{selectedRepo ? <div className="github-repo-inspector" aria-live="polite"><span>INSPECTING / {selectedRepo.language ?? "REPOSITORY"}</span><strong>{selectedRepo.name}</strong><p>{selectedRepo.description ?? "No repository description published."}</p><a href={selectedRepo.html_url} target="_blank" rel="noopener noreferrer" data-cursor="OPEN SOURCE">Open source <ArrowUpRight size={14} /></a></div> : null}<div className="github-archive-accessible-list"><p className="world-kicker">KEYBOARD ACCESS / REPOSITORY INDEX</p>{repos.map((repo) => <a key={repo.name} href={repo.html_url} target="_blank" rel="noopener noreferrer"><span>{repo.name}</span><small>{repo.language ?? "language unavailable"} · {repo.stars} stars · updated {friendlyDate(repo.updated_at)}</small><ArrowUpRight size={14} aria-hidden /></a>)}</div></section>
-
-      <section className="github-archive-chapter github-language-chapter" aria-labelledby="language-title"><div className="github-archive-heading"><p className="world-kicker"><span>02</span> / ENGINEERING STACK / ACTUAL LANGUAGES</p><h2 id="language-title">The tools<br /><i>leave traces.</i></h2><p>Language counts are calculated from the repositories in this snapshot. They describe the archive, not a claim of expertise.</p></div><div className="github-language-field">{languages.map(([language, count]) => <div key={language} className="github-language-row"><span className="github-language-dot" style={{ background: languageColors[language] ?? "#65dedb" }} /><b>{language}</b><i style={{ width: `${Math.max(8, (count / Math.max(...languages.map(([, value]) => value))) * 100)}%`, background: languageColors[language] ?? "#65dedb" }} /><small>{count} {count === 1 ? "repository" : "repositories"}</small></div>)}{languages.length === 0 ? <p className="github-muted">Language data unavailable for this snapshot.</p> : null}</div><div className="github-language-links">{Object.entries(languageLinks).map(([language, repos]) => <span key={language}><b>{language}</b>{repos.slice(0, 3).join(" · ")}</span>)}</div></section>
-
-      <section className="github-archive-chapter github-timeline-chapter" aria-labelledby="timeline-title"><div className="github-archive-heading github-archive-heading-split"><div><p className="world-kicker"><span>03</span> / ACTIVITY / RECENT REPOSITORY SIGNAL</p><h2 id="timeline-title">An archive<br /><i>in motion.</i></h2></div><p>Recent activity is represented using the repository update dates returned by GitHub. No contribution heatmap is invented when detailed contribution data is unavailable.</p></div><div className="github-timeline">{recent.map((repo, index) => <a key={repo.name} href={repo.html_url} target="_blank" rel="noopener noreferrer" className="github-timeline-item"><span>0{index + 1}</span><div><strong>{repo.name}</strong><small>{friendlyDate(repo.updated_at)} · {repo.language ?? "language unavailable"}</small></div><ArrowUpRight size={15} aria-hidden /></a>)}</div></section>
-
-      <section className="github-archive-chapter github-featured-chapter" aria-labelledby="featured-title"><div className="github-archive-heading"><p className="world-kicker"><span>04</span> / FEATURED WORK / PROJECT ↔ SOURCE</p><h2 id="featured-title">Follow the<br /><i>engineering trail.</i></h2><p>These are repository matches inferred from the portfolio’s project names. Open the case study for the visual story, then inspect the source when a public repository is present.</p></div><div className="github-featured-list">{featured.length ? featured.map((repo, index) => <div className="github-featured-line" key={repo.name}><span>0{index + 1}</span><div><strong>{repo.name}</strong><small>{repo.language ?? "language unavailable"} · {repo.description ?? "No description published."}</small></div><div className="github-featured-actions">{projectHref(repo.name) ? <a href={projectHref(repo.name)!}>CASE STUDY</a> : null}<a href={repo.html_url} target="_blank" rel="noopener noreferrer" data-cursor="OPEN SOURCE">SOURCE <ArrowUpRight size={14} /></a></div></div>) : <p className="github-muted">No featured project repository matches are available in the current GitHub snapshot.</p>}</div></section>
-
-      <a className="github-archive-next" href="/contact" data-cursor="NEXT">Return to the next move <ArrowUpRight size={20} aria-hidden /></a>
+function RepositoryConstellation({ repos, languages }: { repos: GithubRepo[]; languages: string[] }) {
+  // Keep repositories without a GitHub language label visible in the archive.
+  // This is a metadata grouping only; it does not imply a technical relationship.
+  const mapLanguages = [...languages, ...(repos.some((repo) => !repo.language) ? ["Unlabeled"] : [])];
+  const columns = mapLanguages.map((language) => ({
+    language,
+    repos: [...repos].filter((repo) => (repo.language ?? "Unlabeled") === language).sort((a, b) => b.updated_at.localeCompare(a.updated_at)),
+  }));
+  const rowStep = 56;
+  const height = Math.max(310, 132 + Math.max(1, ...columns.map(({ repos: group }) => group.length)) * rowStep);
+  const tones = ["#ba7950", "#69777c", "#8b604c", "#9c9b8f", "#52625d"];
+  const columnWidth = 960 / Math.max(1, columns.length);
+  return <div className={styles.constellationWrap} role="region" tabIndex={0} aria-label="Repository language map; scroll horizontally on narrow screens">
+    <svg className={styles.constellation} viewBox={`0 0 1000 ${height}`} role="group" aria-label="Public repositories grouped by GitHub primary language. Connectors show a shared language label, not a dependency relationship. Node size reflects stars in this snapshot.">
+      <title>Repository constellation by primary language</title>
+      <desc>Each column groups repositories by GitHub&apos;s language label. Connected nodes share a label; node size represents the snapshot star count.</desc>
+      {columns.map(({ language, repos: group }, columnIndex) => {
+        const x = 30 + columnWidth * (columnIndex + 0.5);
+        const tone = tones[columnIndex % tones.length];
+        return <g key={language} className={styles.constellationCluster} style={{ "--cluster-tone": tone } as React.CSSProperties}>
+          <text className={styles.clusterLabel} x={x} y="30" textAnchor="middle">{language.toUpperCase()}</text>
+          <text className={styles.clusterCount} x={x} y="48" textAnchor="middle">{String(group.length).padStart(2, "0")} REPOSITORIES</text>
+          {group.length > 1 ? <path className={styles.clusterSpine} d={`M${x} 76V${92 + (group.length - 1) * rowStep}`} /> : null}
+          {group.map((repo, index) => {
+            const y = 94 + index * rowStep;
+            const radius = 7 + Math.min(7, Math.sqrt(Math.max(0, repo.stars)));
+            const revealWidth = Math.min(920, Math.max(150, repo.name.length * 8 + 20));
+            const preferredRevealX = x < 500 ? x + 15 : x - revealWidth - 15;
+            const revealX = Math.max(8, Math.min(992 - revealWidth, preferredRevealX));
+            // Keep the map legible: short names label nodes directly; longer
+            // names remain available on hover/focus and in the full index below.
+            const showMapLabel = repo.name.length <= 16;
+            return <a key={repo.name} className={styles.constellationNode} href={repo.html_url} target="_blank" rel="noopener noreferrer" aria-label={`${repo.name}, ${language}, ${repo.stars} stars, open GitHub repository`}>
+              <title>{`${repo.name} · ${language ?? "Unlabeled"} · ${repo.stars} stars · ${friendlyDate(repo.updated_at)}`}</title>
+              <circle cx={x} cy={y} r={radius} />
+              {showMapLabel ? <text className={styles.nodeLabel} x={x} y={y + 21} textAnchor="middle">{repo.name}</text> : null}
+              <g className={styles.fullNameReveal} aria-hidden="true">
+                <rect x={revealX} y={y - 15} width={revealWidth} height="28" rx="2" />
+                <text x={revealX + 9} y={y + 4} textAnchor="start">{repo.name}</text>
+              </g>
+            </a>;
+          })}
+        </g>;
+      })}
+    </svg>
+    <div className={styles.desktopRepositoryKey} aria-label="Full repository names represented in the map">
+      {columns.flatMap(({ language, repos: group }) => group.map((repo) => <a key={repo.name} href={repo.html_url} target="_blank" rel="noopener noreferrer">
+        <span>{repo.name}</span><small>{language} · {repo.stars} {repo.stars === 1 ? "star" : "stars"}</small><ArrowUpRight size={13}/>
+      </a>))}
     </div>
-  );
+    <div className={styles.mobileConstellation} role="group" aria-label="Public repositories grouped by GitHub primary language">
+      {columns.map(({ language, repos: group }, index) => <section key={language}>
+        <h3><i style={{ backgroundColor: tones[index % tones.length] }}/>{language}<small>{group.length} {group.length === 1 ? "repository" : "repositories"}</small></h3>
+        <ul>{group.map((repo) => <li key={repo.name}><a href={repo.html_url} target="_blank" rel="noopener noreferrer" title={repo.name}><span>{repo.name}</span><small>{repo.stars} {repo.stars === 1 ? "star" : "stars"}</small><ArrowUpRight size={14}/></a></li>)}</ul>
+      </section>)}
+    </div>
+    <p className={styles.constellationNote}>SHORT NAMES LABEL THE MAP / FOCUS A NODE FOR ITS FULL NAME / FULL REPOSITORY INDEX FOLLOWS</p>
+  </div>;
+}
+
+export default function GitHubArchive({ snapshot }: { snapshot: GithubSnapshot }) {
+  const [language, setLanguage] = useState("All languages");
+  const { profile, repos, meta } = snapshot;
+  const counts = githubCounts(repos);
+  const languages = Object.keys(counts.languages).sort((a, b) => counts.languages[b] - counts.languages[a] || a.localeCompare(b));
+  const visible = useMemo(() => [...repos]
+    .filter((repo) => language === "All languages" || repo.language === language)
+    .sort((a, b) => b.updated_at.localeCompare(a.updated_at)), [repos, language]);
+  const featured = repos.filter((repo) => Boolean(caseStudies[repo.name]));
+  const freshness = freshnessName[meta.status] ?? "Unavailable";
+
+  return <div className={styles.archive}>
+    <header className={styles.hero}>
+      <div className={styles.masthead}><span>ENGINEERING ARCHIVE <b>/</b> {profile.login}</span><a href={profile.html_url} target="_blank" rel="noopener noreferrer">GitHub profile <ArrowUpRight size={14}/></a></div>
+      <div className={styles.heroBody}>
+        <div className={styles.heroCopy}>
+          <p className={styles.kicker}>A FIELD GUIDE TO PUBLIC SOURCE</p>
+          <h1>Systems<br/><i>in public.</i></h1>
+          <div className={styles.heroAside}><p>A small atlas of public work. Each point is a repository; placement groups GitHub’s primary-language labels, and size reflects its star count in this dated snapshot.</p><a className={styles.scrollCue} href="#source-trail">ENTER THE EXHIBIT <ArrowDownRight size={15}/></a></div>
+        </div>
+        <RepositoryConstellation repos={repos} languages={languages} />
+      </div>
+      <div className={styles.colophon}>
+        <span className={styles.freshness} data-status={meta.status} data-sync-status={meta.status} data-sync-origin={meta.origin} data-synced-at={meta.fetchedAt ?? meta.lastSuccessfulSync}><i aria-hidden="true"/>{freshness}{meta.origin === "snapshot" ? " · committed fallback" : ""} · {exactTimestamp(meta.fetchedAt ?? meta.lastSuccessfulSync)}</span>
+        <span>{repos.length} repositories in this snapshot</span><span>{friendlyDate(profile.created_at)} <small>ACCOUNT CREATED</small></span>
+      </div>
+    </header>
+
+    <section className={styles.sourceTrail} id="source-trail" aria-labelledby="trail-title">
+      <div className={styles.sectionHead}><p className={styles.kicker}>01 / SELECTED SOURCE RECORDS</p><h2 id="trail-title">A few paths<br/>into the <i>work.</i></h2><p>Each source link below is paired with a case study only when its repository name has an explicit match. The pairing is a navigation aid, not a claim about authorship or project status.</p></div>
+      <div className={styles.trailList}>{featured.length ? featured.map((repo, index) => <article className={styles.trailItem} key={repo.name}>
+        <span className={styles.trailNo}>{String(index + 1).padStart(2, "0")}</span>
+        <div className={styles.trailCopy}><p className={styles.trailMeta}>{repo.language ?? "Language unavailable"} <b>·</b> UPDATED {friendlyDate(repo.updated_at)}</p><h3>{repo.name}</h3><p>{repo.description ?? "No repository description published."}</p></div>
+        <div className={styles.trailLinks}><a href={repo.html_url} target="_blank" rel="noopener noreferrer">SOURCE <ArrowUpRight size={14}/></a><a href={caseStudies[repo.name]}>CASE STUDY <ArrowUpRight size={14}/></a></div>
+      </article>) : <p className={styles.empty}>There are no exact case-study matches in this snapshot.</p>}</div>
+    </section>
+
+    <section className={styles.indexSection} aria-labelledby="index-title">
+      <div className={styles.indexHeading}><div className={styles.sectionHead}><p className={styles.kicker}>02 / COMPLETE REPOSITORY INDEX</p><h2 id="index-title">Open<br/><i>shelf.</i></h2><p>Browse the full public snapshot by GitHub language label. Entries follow the repository update timestamps; descriptions and labels come from public metadata.</p></div>
+        <div className={styles.snapshotMark}><span>SNAPSHOT</span><strong className="github-archive-count">{repos.length}</strong><span>PUBLIC REPOSITORIES</span><div><b>{counts.stars}</b> stars <b>{counts.forks}</b> forks</div></div>
+      </div>
+      <div className={styles.filterBar} role="group" aria-label="Filter repositories by GitHub language label"><span>FILTER INDEX</span><button type="button" aria-pressed={language === "All languages"} onClick={() => setLanguage("All languages")}>All <i>{repos.length}</i></button>{languages.map((name) => <button type="button" key={name} aria-pressed={language === name} onClick={() => setLanguage(name)}>{name}<i>{counts.languages[name]}</i></button>)}</div>
+      <div className={styles.tableLabel}><span>NO.</span><span>REPOSITORY / DESCRIPTION</span><span>LANGUAGE</span><span>UPDATED</span><span>STARS · FORKS</span></div>
+      <ol className={styles.repoList} aria-label="Public GitHub repositories">{visible.map((repo, index) => <li key={repo.name}>
+        <span className={styles.rowIndex}>{String(index + 1).padStart(2, "0")}</span><div className={styles.repoIdentity}><a href={repo.html_url} target="_blank" rel="noopener noreferrer">{repo.name}<ArrowUpRight size={14}/></a><p>{repo.description ?? "No repository description published."}</p></div><span className={styles.language}>{repo.language ?? "Unlabeled"}</span><time className={styles.updated} dateTime={repo.updated_at}>{friendlyDate(repo.updated_at)}</time><span className={styles.repoStats}><span><Star size={13}/>{repo.stars}</span><span><GitFork size={13}/>{repo.forks}</span></span>
+      </li>)}</ol>
+      <ol className={styles.mobileRepoList} data-mobile-repository-list aria-label="Repository links for narrow screens">{visible.map((repo, index) => <li key={repo.name}><span>{String(index + 1).padStart(2, "0")}</span><a href={repo.html_url} target="_blank" rel="noopener noreferrer">{repo.name}<ArrowUpRight size={14}/><small>{repo.language ?? "Unlabeled"} · {friendlyDate(repo.updated_at)} · {repo.stars} stars · {repo.forks} forks</small><em>{repo.description ?? "No repository description published."}</em></a></li>)}</ol>
+      {visible.length === 0 ? <p className={styles.empty}>No repositories in this snapshot use that language label.</p> : null}
+      <p className={styles.indexFoot}>SHOWING {visible.length} OF {repos.length} REPOSITORIES <span>ORDERED BY UPDATED_AT · SOURCE: GITHUB METADATA</span></p>
+    </section>
+
+    <section className={styles.contextSection} aria-labelledby="language-title"><div className={styles.sectionHead}><p className={styles.kicker}>03 / SNAPSHOT COMPOSITION</p><h2 id="language-title">Language<br/><i>labels.</i></h2><p>GitHub assigns one primary-language label to each repository. Counts describe this snapshot only, not skill, code volume, time spent or project relationships.</p></div><LanguageIndex languages={languages} counts={counts} total={repos.length}/></section>
+    <footer className={styles.footer}><span>PUBLIC SOURCE INDEX · {profile.login}</span><a href={profile.html_url} target="_blank" rel="noopener noreferrer">Explore on GitHub <ArrowUpRight size={14}/></a></footer>
+  </div>;
 }

@@ -1,17 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
 import { config, hasAdminToken } from "../../../../lib/config";
 import { createAdminSession, verifySecret } from "../../../../lib/security";
-import { checkLoginRateLimit, clientIp, resetLoginRateLimit } from "../../../../lib/rate-limit";
+import { checkLoginRateLimit, trustedClientIp, resetLoginRateLimit } from "../../../../lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(raw: NextRequest) {
+  const trustedIp = trustedClientIp(raw);
+  if (!trustedIp && process.env.NODE_ENV === "production") {
+    return NextResponse.json({ ok: false, error: "login temporarily unavailable" }, { status: 503 });
+  }
   if (!hasAdminToken()) {
     return NextResponse.json({ ok: false, error: "admin not configured" }, { status: 503 });
   }
 
-  const ip = clientIp(raw);
+  // Preserve local development when no trusted proxy header is configured;
+  // production never uses this shared fallback.
+  const ip = trustedIp ?? "local-development";
   const limit = checkLoginRateLimit(ip);
+  if (limit.unavailable) {
+    return NextResponse.json({ ok: false, error: "login temporarily unavailable" }, { status: 503 });
+  }
   if (!limit.allowed) {
     return NextResponse.json(
       { ok: false, error: "too many attempts", retryAfter: limit.retryAfterSeconds },

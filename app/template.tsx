@@ -1,18 +1,5 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
-/** Root route transition — remounts on navigation (template.js), so the
- *  enter animation runs per route change. Reduced-motion is instant via CSS. */
+﻿/** Keep route content in a server component boundary. A transform/opacity
+ * entrance wrapper breaks the fixed immersive canvas and delays the hero LCP. */
 export default function Template({ children }: { children: React.ReactNode }) {
-  const [entering, setEntering] = useState(true);
-
-  useEffect(() => {
-    const r = requestAnimationFrame(() => {
-      requestAnimationFrame(() => setEntering(false));
-    });
-    return () => cancelAnimationFrame(r);
-  }, []);
-
-  return <div className={entering ? "pagefx in" : "pagefx"}>{children}</div>;
+  return <div className="pagefx">{children}</div>;
 }

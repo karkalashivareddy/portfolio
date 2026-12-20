@@ -54,25 +54,34 @@ const VISITOR_COOLDOWN_MS = 1_000;
 const MAX_PER_VISITOR_PER_DAY = 500;
 const MAX_PER_IP_PER_HOUR = 240;
 const MAX_ENTRIES = 20_000;
+const MAX_VISITOR_ID_LENGTH = 64;
 
 const lastByIp = new Map<string, number>();
 const lastByVisitor = new Map<string, number>();
 const dayCountByVisitor = new Map<string, { dateKey: string; count: number }>();
 const hourCountByIp = new Map<string, { hourKey: string; count: number }>();
 
-function sweepMaps() {
-  if (
-    lastByIp.size < MAX_ENTRIES &&
-    lastByVisitor.size < MAX_ENTRIES &&
-    dayCountByVisitor.size < MAX_ENTRIES &&
-    hourCountByIp.size < MAX_ENTRIES
-  ) {
-    return;
+export function normalizeVisitorId(value: unknown): string {
+  if (typeof value !== "string") return "anon";
+  const normalized = value.replace(CONTROL_CHARS, "").trim().slice(0, MAX_VISITOR_ID_LENGTH);
+  return /^[\w-]{1,64}$/.test(normalized) ? normalized : "anon";
+}
+
+function sweepMaps(now: number) {
+  const day = new Date(now).toISOString().slice(0, 10);
+  const hour = hourKey(now);
+  for (const [key, timestamp] of lastByIp) if (now - timestamp >= 3_600_000) lastByIp.delete(key);
+  for (const [key, timestamp] of lastByVisitor) if (now - timestamp >= 30 * 60_000) lastByVisitor.delete(key);
+  for (const [key, value] of dayCountByVisitor) if (value.dateKey !== day) dayCountByVisitor.delete(key);
+  for (const [key, value] of hourCountByIp) if (value.hourKey !== hour) hourCountByIp.delete(key);
+  // Bounded oldest-entry eviction; preserve active throttles instead of clearing all.
+  for (const map of [lastByIp, lastByVisitor, dayCountByVisitor, hourCountByIp] as const) {
+    while (map.size >= MAX_ENTRIES) {
+      const oldest = map.keys().next().value;
+      if (oldest === undefined) break;
+      map.delete(oldest);
+    }
   }
-  lastByIp.clear();
-  lastByVisitor.clear();
-  dayCountByVisitor.clear();
-  hourCountByIp.clear();
 }
 
 function hourKey(now: number): string {
@@ -82,6 +91,9 @@ function hourKey(now: number): string {
 /** Returns true when this visitor/IP combination may emit another event. */
 export function analyticsThrottled(visitorId: string, ip: string): boolean {
   const now = Date.now();
+  sweepMaps(now);
+  visitorId = normalizeVisitorId(visitorId);
+  ip = ip.slice(0, 64) || "unknown";
   const prevIp = lastByIp.get(ip) ?? 0;
   if (now - prevIp < IP_COOLDOWN_MS) return false;
   const prevVis = lastByVisitor.get(visitorId) ?? 0;
@@ -99,7 +111,6 @@ export function analyticsThrottled(visitorId: string, ip: string): boolean {
   lastByVisitor.set(visitorId, now);
   dayCountByVisitor.set(visitorId, d && d.dateKey === dateKey ? { dateKey, count: d.count + 1 } : { dateKey, count: 1 });
   hourCountByIp.set(ip, h && h.hourKey === hk ? { hourKey: hk, count: h.count + 1 } : { hourKey: hk, count: 1 });
-  sweepMaps();
   return true;
 }
 
@@ -139,7 +150,7 @@ export async function ingestAnalyticsEvent(input: {
     type: input.type === "outbound" ? "outbound" : "pageview",
     path: cleanPath(input.path),
     label: cleanLabel(input.label),
-    visitorId: (input.visitorId || "anon").replace(CONTROL_CHARS, "").slice(0, 64) || "anon",
+    visitorId: normalizeVisitorId(input.visitorId),
     referrer: input.referrer,
     device: classifyDevice(input.ua || ""),
     country: input.country || null,

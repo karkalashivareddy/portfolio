@@ -23,6 +23,8 @@
 
 # next.js
 /.next/
+/.next-*/
+/.next-review*/
 /out/
 
 # production
@@ -57,3 +59,4 @@ next-env.d.ts
 
 # temporary visual testing artifacts
 /tmp
+/.local-review

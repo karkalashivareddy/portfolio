@@ -3,7 +3,8 @@ import { SITE_URL } from "../lib/site";
 import { projects } from "../data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-09-06");
+  if (!SITE_URL) return [];
+  const now = new Date();
   const routes: MetadataRoute.Sitemap = [
     { url: SITE_URL, changeFrequency: "weekly", priority: 1, lastModified: now },
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8, lastModified: now },

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { codechefRatingHistory } from "../../data/coding";
 import CodingRouteLive from "../../components/coding/CodingRouteLive";
 import { getCodolioSnapshot } from "../../lib/codolio";
 
@@ -26,14 +25,5 @@ export const dynamic = "force-dynamic";
  */
 export default async function CodingPage() {
   const snapshot = await getCodolioSnapshot();
-  const points = codechefRatingHistory
-    .map((item, index) => `${(index / (codechefRatingHistory.length - 1)) * 100},${100 - ((item.rating - 600) / 900) * 78 - 8}`)
-    .join(" ");
-  return (
-    <div className="world-route-page world-route-coding-page">
-      <div className="world-shell">
-        <CodingRouteLive points={points} snapshot={snapshot} />
-      </div>
-    </div>
-  );
+  return <CodingRouteLive snapshot={snapshot} />;
 }

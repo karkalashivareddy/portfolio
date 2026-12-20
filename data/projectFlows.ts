@@ -5,6 +5,9 @@
  * fabricated.
  */
 export const projectFlows: Record<string, string[]> = {
+  "lifelink-blood-network": ["Donor + consent", "Screening", "Scoped inventory", "Advisory allocation", "Reservation + dispatch"],
+  "cloudresilience-commerce": ["Spring API", "PostgreSQL transaction", "Outbox record", "Publisher", "RabbitMQ consumer"],
+  "llm-quality-monitoring-silent-regression": ["Project dataset", "Paired evaluations", "Statistical comparison", "Power + CI", "Quality gate"],
   "pharmastock-medicine-stock-management": [
     "Auth",
     "API",

@@ -1,7 +1,7 @@
 import type { CodingPlatform, CodingAggregate } from "../lib/types";
 
 /**
- * Committed snapshot of the Codolio profile, synchronized 2026-10-06.
+ * Committed fallback snapshot of the Codolio profile, dated 2026-10-06.
  *
  * WHAT THIS IS FOR
  * ----------------
@@ -103,9 +103,8 @@ export const codingPlatformsFallback: CodingPlatform[] = [
 ];
 
 /**
- * Totals are the sum of the per-platform values above, matching how
- * `lib/codolio.ts` aggregates a live response. 2034 + 295 + 279 + 79 + 58 =
- * 2745 solved; 40 + 19 + 1 + 1 + 0 = 61 rated contests; longest streak 119.
+ * Aggregate fields mirror Codolio's cross-platform arithmetic only. They are
+ * not unique solved problems or a comparable rating/contest unit.
  */
 export const codingAggregate: CodingAggregate = {
   totalSolved: 2745,

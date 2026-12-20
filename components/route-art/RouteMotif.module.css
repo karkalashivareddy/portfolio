@@ -1,0 +1,71 @@
+.motif{--ink:#17191c;--stone:#a7adb5;--copper:#ba7950;--mineral:#d8d5ce;--paper:#f2efe8;position:relative;width:min(100%,520px);aspect-ratio:520/360;margin:0 auto;isolation:isolate;color:var(--ink)}
+.motif:before{content:"";position:absolute;inset:12% 10%;z-index:-1;pointer-events:none;opacity:.8;filter:blur(26px)}
+.motif svg{display:block;width:100%;height:100%;overflow:visible}
+.motif span{position:absolute;right:2%;bottom:1%;max-width:70%;font:10px/1.4 var(--font-mono,monospace);letter-spacing:.13em;text-align:right;text-transform:uppercase;color:#777873}
+
+/* About: a cutaway of the shared layered architectural character. */
+.about:before{background:radial-gradient(ellipse,#ba79501d,transparent 68%)}
+.aboutShadow{fill:#17191c;fill-opacity:.09}
+.aboutBody{fill:var(--paper);stroke:#777873;stroke-opacity:.5;stroke-width:1.4}
+.aboutSide{fill:#d8d5ce;fill-opacity:.8;stroke:#777873;stroke-opacity:.55;stroke-width:1.2}
+.aboutSeam{stroke:#a7adb5;stroke-width:1.4;stroke-linejoin:round}
+.copper{fill:#ba795026;stroke:var(--copper);stroke-width:1.6;stroke-linejoin:round}
+.armJoint{fill:#a7adb5;stroke:#777873;stroke-width:1.2}
+.gripper{fill:#ba7950;stroke:#777873;stroke-width:1.4;stroke-linejoin:round}
+.counterline{stroke:#a7adb5;stroke-width:2}
+.counterweight{fill:#34383a;stroke:#777873;stroke-width:1.5;stroke-linejoin:round}
+.counterband{fill:#ba7950;stroke:#a7adb5;stroke-width:1}
+.aboutSpine{fill:#34383a;stroke:#777873;stroke-width:1.3}
+.fine{stroke:#a7adb5;stroke-width:1}
+.pin{fill:#ba7950}
+
+/* Journey: one traversable route, with milestones and branching experiments. */
+.journey:before{background:radial-gradient(ellipse,#ba79501c,transparent 70%)}
+.routeTrack{stroke:#a7adb55c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.routeFlow{stroke:#ba7950;stroke-width:2;stroke-linecap:round;stroke-dasharray:8 10;animation:path-drift 14s linear infinite}
+.routeBranch,.routeBranchFine{stroke:#a7adb5;stroke-width:1.4;stroke-linecap:round}
+.routeBranchFine{stroke:#ba7950;stroke-width:1}
+.milestone circle:first-child{fill:#f2efe8;stroke:#17191c;stroke-width:1.5}
+.milestone circle:last-child{fill:#ba7950}
+.milestone{transform-box:fill-box;transform-origin:center;animation:milestone-breathe 4s ease-in-out infinite}
+.milestoneTwo{animation-delay:-1.3s}.milestoneThree{animation-delay:-2.6s}
+.routeTick{stroke:#777873;stroke-width:1.3;stroke-linecap:round}
+
+/* Learning: an isometric assembly of distinct, stackable knowledge modules. */
+.learning:before{background:radial-gradient(ellipse,#a7adb523,transparent 70%)}
+.moduleBase{fill:#17191c0b;stroke:#777873;stroke-width:1.1}
+.moduleTop{fill:#f2efe8;stroke:#777873;stroke-width:1.2;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;animation:module-lift 5s ease-in-out infinite}
+.moduleSide{fill:#d8d5ce;stroke:#a7adb5;stroke-width:1.1;stroke-linejoin:round}
+.moduleTop:nth-of-type(4){animation-delay:-1.5s}.moduleTop:nth-of-type(6){animation-delay:-3s}
+.moduleConnector{stroke:#ba7950;stroke-width:1.5;stroke-dasharray:3 5;animation:path-drift 18s linear infinite}
+.modulePoint{fill:#ba7950;stroke:#f2efe8;stroke-width:2}
+.moduleGrid{stroke:#777873;stroke-opacity:.35;stroke-width:1}
+
+/* Systems: a topology map with explicit nodes, links, and signal flow. */
+.systems:before{background:radial-gradient(ellipse,#ba795018,transparent 70%)}
+.systemLink{stroke:#a7adb5;stroke-width:1.2;stroke-dasharray:4 5}
+.systemLinkInner{stroke:#a7adb5;stroke-opacity:.85;stroke-width:1.4;stroke-linecap:round}
+.systemFlow{stroke:#ba7950;stroke-width:2;stroke-dasharray:2 11;stroke-linecap:round;animation:path-drift 10s linear infinite}
+.systemBox{fill:#f2efe8;stroke:#777873;stroke-width:1.3;stroke-linejoin:round}
+.systemBoxAlt{fill:#d8d5ce;stroke:#777873;stroke-width:1.3;stroke-linejoin:round}
+.systemNode{fill:#ba7950;stroke:#f2efe8;stroke-width:3}
+
+/* Contact: a directional transmission leaving a precise point of origin. */
+.contact:before{background:radial-gradient(ellipse,#ba795021,transparent 70%)}
+.signalOrigin,.signalBody{stroke:#17191c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.signalBody{stroke:#ba7950;stroke-width:2.5;stroke-dasharray:9 7;animation:path-drift 9s linear infinite}
+.signalOuter,.signalOuterTwo{stroke:#a7adb5;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:2 6;animation:signal-expand 4.8s ease-in-out infinite;transform-origin:302px 181px}
+.signalOuterTwo{stroke:#ba7950;stroke-width:1.5;animation-delay:-2.4s}
+.signalSource{fill:#17191c;stroke:#ba7950;stroke-width:3}
+.signalEcho{fill:#ba7950;animation:echo 2.4s ease-in-out infinite}.signalEcho:last-of-type{animation-delay:-1.2s}
+.signalLabel{stroke:#777873;stroke-width:1.3;stroke-linecap:round}
+
+@keyframes dial-turn{to{transform:rotate(360deg)}}
+@keyframes path-drift{to{stroke-dashoffset:-120}}
+@keyframes milestone-breathe{50%{transform:scale(1.12)}}
+@keyframes module-lift{50%{transform:translateY(-3px)}}
+@keyframes signal-expand{50%{opacity:.3;stroke-dashoffset:-18}}
+@keyframes echo{50%{opacity:.35;transform:scale(.75)}}
+
+@media(max-width:700px){.motif{width:min(100%,390px);margin-block:1.25rem}.motif span{font-size:8px;max-width:75%}}
+@media(prefers-reduced-motion:reduce){.motif *{animation:none!important;scroll-behavior:auto!important}}

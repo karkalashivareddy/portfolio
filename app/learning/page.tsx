@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { profile } from "../../data/profile";
+import styles from "./learning.module.css";
 
 const notes: Record<string, string> = {
-  "Spring Boot": "Next backend framework",
-  Docker: "Containers and development environments",
-  "Distributed systems": "Consistency and reliability",
-  "System design": "Scaling patterns and trade-offs",
-  Cloud: "Deployment fundamentals",
+  "Spring Boot": "Service boundaries, REST APIs and persistence.",
+  Docker: "Repeatable builds and local container workflows.",
+  "Distributed systems": "How queues, retries, state and failure interact.",
+  "System design": "Trade-offs around load, state and reliability.",
+  Cloud: "Deployment, configuration and operations fundamentals.",
 };
 
 export const metadata: Metadata = {
@@ -18,5 +18,51 @@ export const metadata: Metadata = {
 };
 
 export default function LearningPage() {
-  return <div className="world-route-page world-route-learning-page"><div className="world-shell"><div className="world-route-intro"><p className="world-kicker"><span>08</span> / LEARNING / CURRENT HORIZON</p><h1>Still becoming<br /><i>more useful.</i></h1><p>These are active goals, not claimed skills. Each stays here until a project, course or public artifact gives it enough evidence to move into the engineering map.</p></div><section className="world-learning-route">{profile.goals.map((goal, index) => <article key={goal} className="world-learning-route-node"><span>0{index + 1}</span><i /><h2>{goal}</h2><p>{notes[goal] ?? "On the roadmap — shipped work lands here."}</p></article>)}</section><Link href="/" className="world-text-action">Return to the world <ArrowUpRight size={16} /></Link></div></div>;
+  return (
+    <main className={styles.page}>
+      <header className={styles.head}>
+        <p className={styles.kicker}>08 / Learning · current horizon</p>
+        <div className={styles.intro}>
+          <h1 className={styles.title}>
+            Still <em>becoming.</em>
+          </h1>
+          <div className={styles.summary}>
+            <p className={styles.dek}>
+              The next questions on the workbench. Each is an active direction,
+              not a claimed skill; evidence from a project, course or public
+              artifact is what moves it into the engineering map.
+            </p>
+            <p className={styles.status}>
+              <span className={styles.statusMark} aria-hidden="true" />
+              {profile.goals.length} active directions
+            </p>
+          </div>
+        </div>
+        <div className={styles.rule} aria-hidden="true">
+          <span>Learning ledger</span>
+          <span>In progress / evidence pending</span>
+        </div>
+      </header>
+
+      <ol className={styles.ledger} aria-label="Current learning goals">
+        {profile.goals.map((goal, index) => (
+          <li className={styles.entry} key={goal}>
+            <span className={styles.index} aria-label={`Direction ${index + 1}`}>
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h2 className={styles.goal}>{goal}</h2>
+            <p className={styles.note}>
+              {notes[goal] ?? "On the roadmap — shipped work lands here."}
+            </p>
+            <span className={styles.entryState}>Active study</span>
+          </li>
+        ))}
+      </ol>
+
+      <footer className={styles.foot}>
+        <p>Goals stay distinct from verified skills.</p>
+        <Link href="/systems">Explore the engineering map <span aria-hidden="true">↗</span></Link>
+      </footer>
+    </main>
+  );
 }

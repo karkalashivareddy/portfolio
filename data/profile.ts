@@ -3,9 +3,9 @@ import { codingAggregate, codingPlatformsFallback } from "./coding";
 export const profile = {
   name: "Karkala Shiva Reddy",
   displayName: "Shiva Reddy",
-  role: "Computer Science Engineer",
+  role: "Computer Science undergraduate",
   headline:
-    "Computer Science Engineer building reliable software across algorithms, backend systems and full-stack applications.",
+    "Computer Science undergraduate building software across algorithms, backend systems, databases and full-stack applications.",
   shortBio:
     "B.Tech Computer Science student at KL University working in Java and C across competitive programming, systems programming and full-stack product builds. Publishing my engineering work as I grow from academic projects toward production-grade software.",
   university: "KL University",

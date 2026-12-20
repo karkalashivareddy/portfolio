@@ -3,13 +3,12 @@ import "./globals.css";
 import SiteShell from "../components/layout/SiteShell";
 import Footer from "../components/layout/Footer";
 import { profile, socials } from "../data/profile";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.shivareddy.dev";
+import { SITE_URL } from "../lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
   title: {
-    default: `${profile.displayName} — Computer Science Engineer`,
+    default: `${profile.displayName} — Computer Science undergraduate`,
     template: `%s · ${profile.displayName}`,
   },
   description: profile.headline,
@@ -29,26 +28,27 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: SITE_URL,
+    ...(SITE_URL ? { url: SITE_URL } : {}),
     siteName: `${profile.displayName} — Portfolio`,
-    title: `${profile.displayName} — Computer Science Engineer`,
+    title: `${profile.displayName} — Computer Science undergraduate`,
     description: profile.headline,
-    images: [
+    ...(SITE_URL ? { images: [
       {
         url: `${SITE_URL}/og.png`,
         width: 1200,
         height: 630,
         alt: profile.headline,
       },
-    ],
+    ] } : {}),
   },
   twitter: {
-    card: "summary_large_image",
-    title: `${profile.displayName} — Computer Science Engineer`,
+    card: SITE_URL ? "summary_large_image" : "summary",
+    title: `${profile.displayName} — Computer Science undergraduate`,
     description: profile.headline,
+    ...(SITE_URL ? { images: [`${SITE_URL}/og.png`] } : {}),
   },
   robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL },
+  ...(SITE_URL ? { alternates: { canonical: SITE_URL } } : {}),
 };
 
 export default function RootLayout({
@@ -67,7 +67,7 @@ export default function RootLayout({
           name: profile.universityLong,
         },
         alumniOf: { "@type": "CollegeOrUniversity", name: profile.universityLong },
-        url: SITE_URL,
+        ...(SITE_URL ? { url: SITE_URL } : {}),
         sameAs: [socials.github.url, socials.linkedin.url, socials.codolio.url],
         knowsAbout: [
           "Software Engineering",
@@ -82,7 +82,7 @@ export default function RootLayout({
       {
         "@type": "WebSite",
         name: `${profile.displayName} — Portfolio`,
-        url: SITE_URL,
+        ...(SITE_URL ? { url: SITE_URL } : {}),
       },
     ],
   };

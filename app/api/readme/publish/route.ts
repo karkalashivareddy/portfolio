@@ -28,10 +28,9 @@ export async function POST(raw: NextRequest) {
     await fs.mkdir(path.dirname(target), { recursive: true });
     await fs.writeFile(target, content, "utf-8");
   } catch (err) {
-    return NextResponse.json(
-      { ok: false, error: `could not write file: ${String(err)}` },
-      { status: 500 }
-    );
+    const name = err instanceof Error ? err.name : "UnknownError";
+    console.error(`[admin-readme-publish] write failed (${name})`);
+    return NextResponse.json({ ok: false, error: "could not publish README" }, { status: 500 });
   }
 
   return NextResponse.json({

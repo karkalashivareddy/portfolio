@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+﻿import { expect, test } from "@playwright/test";
 import { useCodolioState, useGithubState, watchForErrors } from "./fixtures";
 
 /**
@@ -20,36 +20,87 @@ test.beforeEach(async () => {
 });
 
 test.describe("home", () => {
-  test("renders one main landmark, an h1 and the flagship work", async ({ page }) => {
+  test("renders the identity, eight chapters and source-linked flagship work", async ({ page }) => {
     const errors = watchForErrors(page);
     await page.goto("/");
 
     await expect(page.getByRole("main")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
-    await expect(page.locator("#work")).toBeVisible();
+    await expect(page.locator("#exhibition")).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
 
-    // The first chapter the visitor meets is the one the nav calls "01 / ORIGIN".
-    const chapters = page.locator("#origin, #signal, #work, #systems, #github, #about");
-    await expect(chapters.first()).toBeVisible();
+    // The chapter index reserves 00 for the immediate, ungated awakening.
+    for (const id of ["awakening", "origin", "logic", "invisible-world", "forge", "exhibition", "evolution", "beyond"]) {
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
 
     expect(errors, `unexpected browser errors:\n${errors.join("\n")}`).toEqual([]);
   });
 
-  test("the signal section renders one row per synchronized platform", async ({ page }) => {
+  test("the evolution chapter shows the source snapshot and freshness", async ({ page }) => {
     await page.goto("/");
-    const signal = page.locator("#signal");
-    await expect(signal).toBeVisible();
-    await expect(signal.locator(".x2-stream")).toHaveCount(5);
-    await expect(signal.locator("[data-sync-status]").first()).toBeVisible();
-    // The displayed total matches the snapshot the page was rendered from.
-    await expect(page.locator(".x2-signal-total")).toHaveText("2,745");
+    const evolution = page.locator("#evolution");
+    await expect(evolution).toBeVisible();
+    await expect(evolution.locator(".ie-coding-proof strong")).toContainText("Oct 6, 2026");
+    await expect(evolution.locator(".ie-coding-proof")).toContainText("Codolio snapshot");
+    await expect(evolution.locator(".ie-coding-proof small")).toContainText("stale");
+    await expect(evolution.locator(".ie-coding-proof")).not.toContainText("2,745");
   });
 
-  test("the flagship section links to the canonical case study", async ({ page }) => {
+  test("the exhibition links the flagship to its canonical case study and repository", async ({ page }) => {
     await page.goto("/");
-    const work = page.locator("#work");
-    await expect(work.getByRole("link", { name: /command argument passing system/i }).first()).toBeVisible();
+    const work = page.locator("#exhibition");
+    const first = work.locator("article").first();
+    await expect(first.getByRole("heading", { name: /LifeLink/i })).toBeVisible();
+    await expect(first.getByRole("link", { name: /Case study/i })).toHaveAttribute("href", "/projects/lifelink-blood-network");
+    await expect(first.getByRole("link", { name: /Source code/i })).toHaveAttribute("href", "https://github.com/karkalashivareddy/Advanced-Object-Oriented-Programming-Project");
+  });
+
+  test("the BFS and forge interactions produce readable, resettable states", async ({ page }) => {
+    await page.goto("/");
+    const next = page.getByRole("button", { name: /visit next node/i });
+    const arrow = String.fromCodePoint(0x2192);
+    for (const expected of ["A", `A  ${arrow}  B`, `A  ${arrow}  B  ${arrow}  C`, `A  ${arrow}  B  ${arrow}  C  ${arrow}  D`, `A  ${arrow}  B  ${arrow}  C  ${arrow}  D  ${arrow}  E`, `A  ${arrow}  B  ${arrow}  C  ${arrow}  D  ${arrow}  E  ${arrow}  F`]) {
+      await next.click();
+      await expect(page.locator(".ie-trace b")).toHaveText(expected);
+    }
+    await page.getByRole("button", { name: "Reset graph traversal" }).click();
+    await expect(page.locator(".ie-trace b")).toHaveText("Ready at A");
+    await page.getByRole("button", { name: "Run concurrent requests" }).click();
+    await expect(page.locator(".ie-stock-state")).toContainText(`rejected ${String.fromCodePoint(0x00b7)} no stock`);
+    await page.getByRole("button", { name: "Retry request A" }).click();
+    await expect(page.getByText(/Same request key returns the stored response/)).toBeVisible();
+    await page.getByRole("button", { name: "Reset stock simulation" }).click();
+    await expect(page.locator(".ie-stock-state")).toContainText("waiting");
+  });
+  test("chapter links support direct hashes, history and reduced motion", async ({ page }) => {
+    await page.goto("/");
+    const index = page.getByRole("navigation", { name: "Chapter index" });
+    await index.getByRole("link", { name: "02 Logic" }).click();
+    await expect(page).toHaveURL(/#logic$/);
+    await expect(page.locator("#logic")).toBeInViewport();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".ie-hero-image")).toHaveCSS("transform", "none");
+    await page.locator("#forge").scrollIntoViewIfNeeded();
+    await expect(page.locator(".invisible-engineer")).toHaveAttribute("data-active-chapter", "forge");
+    const chapterIndex = page.getByRole("navigation", { name: "Chapter index" });
+    await page.evaluate(() => window.scrollBy({ top: 320, behavior: "instant" }));
+    await expect(chapterIndex).toHaveAttribute("data-visible", "false");
+    const reopenIndex = page.getByRole("button", { name: "CHAPTERS" });
+    await expect(reopenIndex).toBeVisible();
+    await reopenIndex.click();
+    await expect(chapterIndex).toHaveAttribute("data-visible", "true");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileIndex = page.getByRole("navigation", { name: "Chapter index" });
+    await page.getByRole("button", { name: "CHAPTERS" }).click();
+    await expect(mobileIndex.getByRole("link", { name: "02 Logic" })).toBeVisible();
+    await mobileIndex.getByRole("link", { name: "02 Logic" }).click();
+    await expect(page).toHaveURL(/#logic$/);
   });
 });
 
@@ -92,10 +143,8 @@ test.describe("navigation", () => {
   test("the mobile menu exposes the same routes", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    await page.getByRole("button", { name: "Open menu" }).click();
-    // The desktop nav stays in the DOM but is display:none, so the menu is
-    // addressed directly rather than by a role query that would match both.
-    const menu = page.locator(".world-mobile-menu");
+    await page.getByRole("button", { name: "Open site menu" }).click();
+    const menu = page.getByRole("navigation", { name: "Site destinations" });
     await expect(menu.getByRole("link", { name: "Projects", exact: true })).toBeVisible();
     await menu.getByRole("link", { name: "Projects", exact: true }).click();
     await expect(page).toHaveURL(/\/projects$/);
@@ -104,23 +153,23 @@ test.describe("navigation", () => {
 
 test.describe("projects", () => {
   const FLAGSHIPS = [
-    { slug: "command-argument-passing-system", name: /CAPS|Command Argument Passing System/i },
-    { slug: "forgesense-industrial-intelligence", name: /ForgeSense/i },
+    { slug: "lifelink-blood-network", name: /LifeLink/i },
     { slug: "loginsight-analyzer", name: /LogInsight/i },
+    { slug: "cloudresilience-commerce", name: /CloudResilience/i },
+    { slug: "llm-quality-monitoring-silent-regression", name: /LLMQ|LLM Quality Monitoring/i },
     { slug: "pharmastock-medicine-stock-management", name: /PharmaStock/i },
+    { slug: "forgesense-industrial-intelligence", name: /ForgeSense/i },
+    { slug: "command-argument-passing-system", name: /CAPS|Command Argument Passing System/i },
   ];
 
   test("the index advertises the flagship it actually opens", async ({ page }) => {
     await page.goto("/projects");
 
-    // The featured block is derived from projects[0]; the link and the heading
-    // must describe the same system rather than a hand-typed name.
-    const featured = page.locator(".case-index-feature");
-    await expect(featured.getByRole("link", { name: /Open the .* case study/i })).toHaveAttribute(
-      "href",
-      "/projects/command-argument-passing-system"
-    );
-    await expect(featured).toContainText("Command Argument");
+    // The archive opening, exhibit artwork, case study and source must all
+    // identify the same verified flagship project.
+    await expect(page.getByRole("heading", { level: 1, name: /LifeLink/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Open case study/i })).toHaveAttribute("href", "/projects/lifelink-blood-network");
+    await expect(page.getByRole("link", { name: /Source repository/i }).first()).toHaveAttribute("href", "https://github.com/karkalashivareddy/Advanced-Object-Oriented-Programming-Project");
 
     for (const project of FLAGSHIPS) {
       await expect(page.getByRole("link", { name: project.name }).first()).toBeVisible();
@@ -154,46 +203,89 @@ test.describe("projects", () => {
 });
 
 test.describe("content routes", () => {
-  test("coding page shows the snapshot total and its provenance", async ({ page }) => {
+  test("coding page shows dated individual platform records without a combined headline", async ({ page }) => {
     await page.goto("/coding");
-    await expect(page.locator(".coding-hero-number")).toHaveText("2,745");
-    const status = page.locator("[data-sync-status]").first();
-    await expect(status).toHaveAttribute("data-sync-origin", "api");
-    // The fixture is five minutes old, so it is inside the TTL: never stale.
-    await expect(status).toHaveAttribute("data-sync-status", /^(live|recent|synced)$/);
-    await expect(status).toHaveAttribute("data-synced-at", /.*Z/);
+    await expect(page.getByRole("heading", { name: "Practice, recorded." })).toBeVisible();
+    await expect(page.locator("[data-record-status]")).toHaveAttribute("data-retrieved-day", /2026-12-20/);
+    await expect(page.locator("[data-record-status]")).toHaveAttribute("data-source-as-of", "2026-10-06");
+    await expect(page.locator(".coding-hero-number")).toHaveCount(0);
+    await expect(page.getByText(/Counts may overlap across platforms/)).toBeVisible();
   });
 
   test("github archive renders repositories from its snapshot", async ({ page }) => {
     const errors = watchForErrors(page);
     await page.goto("/github");
 
-    await expect(page.getByRole("heading", { name: /inspectable/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Systems\s+in public/i })).toBeVisible();
     await expect(page.locator("[data-sync-status]").first()).toBeVisible();
-    // The constellation is the desktop presentation and is keyboard reachable.
-    await expect(
-      page.getByRole("link", { name: /Command-Argument-Passing-System, TypeScript/ })
-    ).toBeVisible();
+    // The visual map is data-derived and links directly to each source repository.
+    const constellation = page.getByRole("group", { name: /Public repositories grouped by GitHub primary language/i });
+    await expect(constellation).toBeVisible();
+    await expect(constellation.getByRole("link", { name: /Command-Argument-Passing-System/ })).toBeVisible();
+    const caps = page.getByRole("list", { name: "Public GitHub repositories" })
+      .getByRole("listitem")
+      .filter({ has: page.getByRole("link", { name: /Command-Argument-Passing-System/ }) });
+    await expect(caps).toContainText("TypeScript");
+    await expect(caps.getByRole("link", { name: /Command-Argument-Passing-System/ })).toBeVisible();
     // Counts are derived from the snapshot, not stored separately.
-    await expect(page.locator(".github-archive-count")).toHaveText("11");
+      await expect(page.locator(".github-archive-count")).toHaveText("3");
     expect(errors, `unexpected browser errors:\n${errors.join("\n")}`).toEqual([]);
   });
 
-  test("mobile replaces the constellation with a repository list", async ({ page }) => {
+  test("mobile keeps the repository map and exposes the readable source list", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/github");
 
-    // `.github-archive-accessible-list` is display:none above 600px, so on a
-    // phone the absolutely positioned constellation is replaced by a list.
-    const list = page.locator(".github-archive-accessible-list");
+    // Narrow screens expose a dedicated, readable source list.
+    const list = page.locator("[data-mobile-repository-list]");
     await expect(list).toBeVisible();
+    await expect(page.getByRole("group", { name: /Public repositories grouped by GitHub primary language/i })).toBeVisible();
     await expect(list.getByRole("link", { name: /Command-Argument-Passing-System/ })).toBeVisible();
+    const heroBody = page.locator('[class*="heroBody"]');
+    const layout = await heroBody.evaluate((element) => ({
+      columns: getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length,
+      copy: element.children[0]?.getBoundingClientRect().toJSON(),
+    }));
+    expect(layout.columns).toBe(1);
+    expect(layout.copy?.x).toBeLessThan(24);
+    expect(layout.copy?.width).toBeGreaterThan(330);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expect(page.getByRole("heading", { level: 1, name: /Systems/ })).toBeVisible();
+    await expect(heroBody).toHaveCSS("grid-template-columns", /320px|284px/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+
+  test("mobile coding records stay readable without a chart or horizontal overflow", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/coding");
+    await expect(page.getByRole("heading", { name: "CodeChef", exact: true })).toBeVisible();
+    await expect(page.locator("svg[viewBox='0 0 1000 245']")).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   });
 
   test("about page renders", async ({ page }) => {
     await page.goto("/about");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("main")).toHaveCount(1);
+  });
+
+  test("quick review exposes the profile, source links and honest print state", async ({ page }) => {
+    const response = await page.goto("/quick-review");
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { name: /Karkala\s+Shiva Reddy\.?/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Print / Save as PDF" })).toBeVisible();
+    await expect(page.getByText(/Use Print \/ Save to export this verified profile\./i)).toBeVisible();
+    await expect(page.getByRole("link", { name: "View source" }).first()).toHaveAttribute("href", /^https:\/\/github\.com\/karkalashivareddy\//);
+  });
+
+  test("robots and sitemap do not publish an unverified host", async ({ request }) => {
+    const robots = await request.get("/robots.txt");
+    expect(robots.ok()).toBeTruthy();
+    expect(await robots.text()).not.toContain("Host:");
+    expect(await robots.text()).not.toContain("sitemap.xml");
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.ok()).toBeTruthy();
+    expect(await sitemap.text()).not.toContain("shivareddy.dev");
   });
 
   test("contact page exposes the email and social links", async ({ page }) => {
@@ -217,11 +309,26 @@ test.describe("content routes", () => {
   });
 });
 
+test("CodeChef history labels its rating scale and draws when its chart enters view", async ({ page }) => {
+  await page.goto("/coding");
+  const chart = page.locator("section[aria-labelledby='trajectory-title'] figure");
+  await expect(chart).toHaveAttribute("data-motion-ready", "true");
+  await chart.scrollIntoViewIfNeeded();
+  await expect(chart).toHaveAttribute("data-motion-active", "true");
+  await expect(chart.locator("[aria-hidden='true'] span").nth(0)).toHaveText("1,500");
+  await expect(chart.locator("[aria-hidden='true'] span").nth(3)).toHaveText("600");
+  await expect(chart.locator("figcaption")).toContainText("CodeChef contest rating · points");
+  await expect(chart.locator("svg polyline")).toHaveAttribute("pathLength", "1");
+});
+
 test.describe("responsive layout", () => {
   const VIEWPORTS = [
-    { name: "mobile", width: 375, height: 812 },
+    { name: "narrow mobile", width: 320, height: 740 },
+    { name: "mobile", width: 390, height: 844 },
     { name: "tablet", width: 768, height: 1024 },
+    { name: "small desktop", width: 1024, height: 900 },
     { name: "desktop", width: 1440, height: 900 },
+    { name: "wide desktop", width: 1920, height: 1080 },
   ];
 
   /**
@@ -255,11 +362,13 @@ test.describe("responsive layout", () => {
     expect(result.document, "horizontal overflow on mobile case study").toBeLessThanOrEqual(1);
   });
 
-  test("coding and home pages stay readable on mobile", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-    for (const path of ["/coding", "/"]) {
+  test("coding, home and quick review stay readable at mobile widths", async ({ page }) => {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const path of ["/coding", "/", "/quick-review"]) {
       const result = await horizontalOverflow(page, path);
-      expect(result.document, `horizontal overflow on mobile ${path}`).toBeLessThanOrEqual(1);
+        expect(result.document, `horizontal overflow at ${width}px on ${path}`).toBeLessThanOrEqual(1);
+      }
     }
   });
 });
@@ -274,6 +383,7 @@ test.describe("accessibility basics", () => {
       "/github",
       "/about",
       "/contact",
+      "/quick-review",
     ]) {
       await page.goto(path);
       await expect(page.getByRole("main"), `${path} needs one main landmark`).toHaveCount(1);
@@ -289,6 +399,15 @@ test.describe("accessibility basics", () => {
         .map((image) => image.getAttribute("src") ?? "(no src)")
     );
     expect(missing, "images without an alt attribute").toEqual([]);
+  });
+
+  test("mobile Forge copy contrasts with its light panel and the brand name matches its visible text", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const note = page.locator("#forge .ie-forge-note");
+    await expect(note).toHaveCSS("background-color", "rgb(237, 232, 222)");
+    await expect(note.locator("p").first()).toHaveCSS("color", "rgb(52, 51, 47)");
+    await expect(page.getByRole("link", { name: "Shiva Reddy B.TECH CS home" })).toHaveCount(1);
   });
 
   test("the skip link is the first thing keyboard focus reaches", async ({ page }) => {

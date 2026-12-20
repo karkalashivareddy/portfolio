@@ -6,15 +6,15 @@ import { socials } from "../../data/profile";
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-[rgba(255,255,255,0.06)] mt-24">
+    <footer className="site-footer border-t border-[rgba(255,255,255,0.06)] mt-24">
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 py-12 flex flex-col md:flex-row items-start justify-between gap-8">
         <div>
           <div className="font-display font-semibold text-fg-0">
             Karkala Shiva Reddy
           </div>
           <p className="mt-2 text-[13px] text-fg-2 max-w-xs leading-relaxed">
-            Computer Science Engineer — building software across algorithms,
-            backend systems and full-stack applications.
+            Computer Science undergraduate building software across algorithms,
+            backend systems, databases and full-stack applications.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <a
@@ -77,7 +77,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-2 text-[12px] text-fg-2 font-mono">
           <span className="inline-flex items-center gap-2">
-            <span className="status-dot live" aria-hidden /> portfolio live
+            <span className="status-dot" aria-hidden /> source-linked profile
           </span>
           <span>© {year} Shiva Reddy</span>
           <span>every number links to a verifiable source</span>

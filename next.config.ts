@@ -13,7 +13,7 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https://avatars.githubusercontent.com https://*.githubusercontent.com",
       "font-src 'self' data:",
@@ -36,7 +36,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Permit a review build to run beside the long-lived local preview without
+  // deleting or replacing its .next output. Normal development and production
+  // still use the standard directory unless an isolated review asks otherwise.
+  distDir: process.env.PORTFOLIO_NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  devIndicators: false,
   async headers() {
     return [
       {

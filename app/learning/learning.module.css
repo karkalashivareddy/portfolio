@@ -1,0 +1,252 @@
+.page {
+  --ink: #17191c;
+  --muted: #686b65;
+  --rule: rgb(23 25 28 / 18%);
+  --accent: #477a68;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(7.25rem, 11vw, 10rem) max(1.25rem, calc((100vw - 1240px) / 2)) 5rem;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 86% 13%, rgb(216 213 206 / 72%), transparent 36rem),
+    #f2efe8;
+}
+
+.page::before {
+  position: absolute;
+  inset: 0 auto 0 6.5%;
+  width: 1px;
+  background: linear-gradient(transparent, var(--rule) 12%, var(--rule) 87%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.page > * {
+  position: relative;
+}
+
+.head {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.kicker,
+.rule,
+.status,
+.index,
+.entryState,
+.foot {
+  font-family: var(--font-mono, monospace);
+  text-transform: uppercase;
+}
+
+.kicker {
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(17rem, 0.7fr);
+  align-items: end;
+  gap: clamp(2rem, 8vw, 8rem);
+  padding: 2.5rem 0 3.5rem;
+}
+
+.title {
+  max-width: 9ch;
+  font-size: clamp(4.25rem, 10vw, 9rem);
+  font-weight: 500;
+  letter-spacing: -0.09em;
+  line-height: 0.84;
+}
+
+.title em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.summary {
+  max-width: 30rem;
+  padding-bottom: 0.4rem;
+}
+
+.dek {
+  max-width: 39ch;
+  color: #51544f;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.75;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.55rem;
+  color: var(--accent);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+}
+
+.statusMark {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0.28rem rgb(71 122 104 / 11%);
+}
+
+.rule {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.61rem;
+  letter-spacing: 0.12em;
+}
+
+.ledger {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(3.5rem, 0.16fr) minmax(15rem, 1fr) minmax(12rem, 0.62fr) minmax(8rem, 0.42fr);
+  align-items: baseline;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: clamp(1.65rem, 3vw, 2.6rem) 0;
+  border-bottom: 1px solid var(--rule);
+  transition: padding 220ms ease, color 220ms ease;
+}
+
+.entry:first-child {
+  border-top: 1px solid var(--rule);
+}
+
+.entry:hover {
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+}
+
+.index {
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.goal {
+  font-size: clamp(1.8rem, 4vw, 3.8rem);
+  font-weight: 450;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+.note {
+  max-width: 28ch;
+  color: #5b5e58;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.entryState {
+  justify-self: end;
+  color: #777a72;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1240px;
+  margin: 1.5rem auto 0;
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.foot a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.foot a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: 6.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .page::before {
+    left: 1rem;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+    padding: 2.2rem 0 2.5rem;
+  }
+
+  .title {
+    max-width: 8ch;
+    font-size: clamp(4rem, 16vw, 6.5rem);
+  }
+
+  .summary {
+    max-width: 43rem;
+  }
+
+  .entry {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.65rem 1rem;
+    padding: 1.35rem 0;
+  }
+
+  .goal {
+    font-size: clamp(1.8rem, 8vw, 2.7rem);
+  }
+
+  .note {
+    grid-column: 2;
+  }
+
+  .entryState {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0.15rem;
+  }
+
+  .foot {
+    flex-direction: column;
+    gap: 0.85rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 380px) {
+  .rule {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry {
+    transition: none;
+  }
+}
