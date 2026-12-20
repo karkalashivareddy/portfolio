@@ -7,7 +7,6 @@
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createArchitectRigV20 } from "../experience/avatar/architect-design-v20";
 import { createArchitectGalleryV2 } from "../experience/world/architect-gallery-v2";
-import { createArchitectWorld } from "../experience/world/architect-world";
 
 export type StudioSceneState = { progress: number; reducedMotion: boolean; timeline?: "prototype" | "journey" };
 export type StudioSceneHandle = {
@@ -108,10 +107,6 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
   const environment=createArchitectGalleryV2();
   scene.add(environment.group);
   report({environmentBuildMs:Number((performance.now()-environmentStarted).toFixed(1))});
-  const worldStarted=performance.now();
-  const world=createArchitectWorld();
-  scene.add(world.group);
-  report({worldBuildMs:Number((performance.now()-worldStarted).toFixed(1))});
   const avatarStarted=performance.now();
   const architect=createArchitectRigV20();
   scene.add(architect.group);
@@ -131,10 +126,11 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
   const shardGeometry=new TetrahedronGeometry(.32,0);
   for(let i=0;i<9;i++){const material=new MeshPhysicalMaterial({color:i%2?0x363332:0x9d6546,metalness:.58,roughness:.42,emissive:0x481d0a,emissiveIntensity:0});fractureMaterials.push(material);const shard=new Mesh(shardGeometry,material);shard.name=`forge-rebuild-shard-${i}`;const angle=(i/9)*Math.PI*2;shard.position.set(Math.cos(angle)*.32,Math.sin(angle)*.48,-.45-Math.abs(i-4)*.045);shard.scale.set(.7+(i%3)*.18,1+(i%2)*.3,.7+(i%4)*.1);shard.rotation.set(angle*.3,angle*.5,(i-4)*.07);shard.castShadow=true;fractureGroup.add(shard);}
   const avatarMaterial=architect.group;
-  let progress=0,reduced=false,timeline:"prototype"|"journey"="journey",active=true,disposed=false,sceneReady=false,experiment=0,experimentKind:"logic"|"forge"="logic",renderVerified=false,renderFailed=false;
+  let progress=0,reduced=false,timeline:"prototype"|"journey"="journey",active=true,disposed=false,sceneReady=false,experiment=0,experimentKind:"logic"|"forge"="logic",spread=0,renderVerified=false,renderFailed=false;
   const resize=()=>{const w=Math.max(1,canvas.clientWidth||innerWidth),h=Math.max(1,canvas.clientHeight||innerHeight),mobile=w/h<.78;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=mobile?Math.max(49,interpolate(timeline==="journey"?JOURNEY:PROTOTYPE,progress).fov):interpolate(timeline==="journey"?JOURNEY:PROTOTYPE,progress).fov;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,w<720?1.05:1.45));if(sceneReady)render();};
   const updateScene=()=>{
     const p=reduced?0:progress;const f=interpolate(timeline==="journey"?JOURNEY:PROTOTYPE,p);const mobile=innerWidth<720||innerWidth/Math.max(1,innerHeight)<.78;
+    spread=f.spread;
     // Resolve camera and scene values from the same eased chapter segment.
     // getPointAt() uses arc-length parameterization, which previously caused
     // the camera to miss authored chapter poses while materials and geometry
@@ -192,7 +188,6 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
     // systems and forge chapters. Their job is now carried by the aligned,
     // accessible layer and contention diagrams in the DOM; keep the authored
     // articulated instrument as the only moving physical object.
-    world.group.visible=false;world.group.position.set(mobile?.12:.34+1.1*smooth((p-.12)/.2),mobile?-.7:.18,0);world.group.scale.setScalar(mobile?.31:1.02);world.setProgress(p,0);
     const logicWindow=timeline==="journey"?clamp((p-.24)/.12):clamp((p-.2)/.25);
     const traversal=experimentKind==="logic"?Math.max(logicWindow,experiment):logicWindow;
     // The 3D traversal uses the same six-node topology as the accessible SVG
@@ -229,7 +224,7 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
     renderer.render(scene,camera);
     const renderDuration=Number((performance.now()-firstRenderStarted).toFixed(1));
     if(!renderVerified){renderVerified=true;const gl=renderer.getContext(),glError=gl.getError();renderFailed=glError!==gl.NO_ERROR;report(renderFailed?{render:"error",glError,firstRenderMs:renderDuration}:{render:"verified",firstRenderMs:renderDuration});}
-    canvas.dataset.progress=p.toFixed(3);canvas.dataset.camera=`${camera.position.x.toFixed(2)},${camera.position.y.toFixed(2)},${camera.position.z.toFixed(2)}`;canvas.dataset.object=`${architect.group.position.x.toFixed(2)},${architect.group.position.y.toFixed(2)},${architect.group.position.z.toFixed(2)}`;canvas.dataset.rotation=`${architect.group.rotation.x.toFixed(2)},${architect.group.rotation.y.toFixed(2)},${architect.group.rotation.z.toFixed(2)}`;canvas.dataset.spread=world.getSpread().toFixed(3);canvas.dataset.shellSeparation=architect.getShellSeparation().toFixed(3);canvas.dataset.experiment=`${experimentKind}:${experiment.toFixed(3)}`;canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.quality=mobile?"mobile":renderer.getPixelRatio()<1?"reduced":"desktop";
+    canvas.dataset.progress=p.toFixed(3);canvas.dataset.camera=`${camera.position.x.toFixed(2)},${camera.position.y.toFixed(2)},${camera.position.z.toFixed(2)}`;canvas.dataset.object=`${architect.group.position.x.toFixed(2)},${architect.group.position.y.toFixed(2)},${architect.group.position.z.toFixed(2)}`;canvas.dataset.rotation=`${architect.group.rotation.x.toFixed(2)},${architect.group.rotation.y.toFixed(2)},${architect.group.rotation.z.toFixed(2)}`;canvas.dataset.spread=spread.toFixed(3);canvas.dataset.shellSeparation=architect.getShellSeparation().toFixed(3);canvas.dataset.experiment=`${experimentKind}:${experiment.toFixed(3)}`;canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.quality=mobile?"mobile":renderer.getPixelRatio()<1?"reduced":"desktop";
   };
   const render=()=>{if(sceneReady&&active)updateScene();};
   // The scene is scroll/state driven. Render only when native scroll, a demo
@@ -240,5 +235,5 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
   const contextLost=(event:Event)=>{event.preventDefault();active=false;sceneReady=false;canvas.dataset.context="lost";report({context:"lost"});};
   const contextRestored=()=>{active=true;renderVerified=false;canvas.dataset.context="restored";prepareScene();report({context:"restored"});};
   const observer=new ResizeObserver(resize);observer.observe(canvas);document.addEventListener("visibilitychange",visibility);canvas.addEventListener("webglcontextlost",contextLost);canvas.addEventListener("webglcontextrestored",contextRestored);canvas.dataset.renderer="three-webgl";canvas.dataset.context="ready";prepareScene();
-  return {update(next){progress=clamp(next.progress);reduced=next.reducedMotion;timeline=next.timeline??"journey";render();},setExperiment(kind,value){experimentKind=kind;experiment=clamp(value);render();},getState(){const v=(x:Vector3)=>`${x.x.toFixed(2)},${x.y.toFixed(2)},${x.z.toFixed(2)}`;return {camera:v(camera.position),cameraQuaternion:`${camera.quaternion.x.toFixed(3)},${camera.quaternion.y.toFixed(3)},${camera.quaternion.z.toFixed(3)},${camera.quaternion.w.toFixed(3)}`,fov:camera.fov,objectPosition:v(avatarMaterial.position),objectRotation:`${avatarMaterial.rotation.x.toFixed(2)},${avatarMaterial.rotation.y.toFixed(2)},${avatarMaterial.rotation.z.toFixed(2)}`,spread:world.getSpread(),shellSeparation:architect.getShellSeparation(),geometryGroups:[avatarMaterial.name,world.group.name,environment.group.name,...logicNodes.map(n=>n.name),fractureGroup.name],drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},dispose(){disposed=true;active=false;sceneReady=false;observer.disconnect();document.removeEventListener("visibilitychange",visibility);canvas.removeEventListener("webglcontextlost",contextLost);canvas.removeEventListener("webglcontextrestored",contextRestored);const geometrySet=new Set<BufferGeometry>(),materialSet=new Set<Material>();scene.traverse(o=>{if(o instanceof Mesh){geometrySet.add(o.geometry);if(Array.isArray(o.material))o.material.forEach(m=>materialSet.add(m));else materialSet.add(o.material);}});geometrySet.forEach(g=>g.dispose());materialSet.forEach(m=>m.dispose());renderer.dispose();}};
+  return {update(next){progress=clamp(next.progress);reduced=next.reducedMotion;timeline=next.timeline??"journey";render();},setExperiment(kind,value){experimentKind=kind;experiment=clamp(value);render();},getState(){const v=(x:Vector3)=>`${x.x.toFixed(2)},${x.y.toFixed(2)},${x.z.toFixed(2)}`;return {camera:v(camera.position),cameraQuaternion:`${camera.quaternion.x.toFixed(3)},${camera.quaternion.y.toFixed(3)},${camera.quaternion.z.toFixed(3)},${camera.quaternion.w.toFixed(3)}`,fov:camera.fov,objectPosition:v(avatarMaterial.position),objectRotation:`${avatarMaterial.rotation.x.toFixed(2)},${avatarMaterial.rotation.y.toFixed(2)},${avatarMaterial.rotation.z.toFixed(2)}`,spread,shellSeparation:architect.getShellSeparation(),geometryGroups:[avatarMaterial.name,environment.group.name,...logicNodes.map(n=>n.name),fractureGroup.name],drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},dispose(){disposed=true;active=false;sceneReady=false;observer.disconnect();document.removeEventListener("visibilitychange",visibility);canvas.removeEventListener("webglcontextlost",contextLost);canvas.removeEventListener("webglcontextrestored",contextRestored);const geometrySet=new Set<BufferGeometry>(),materialSet=new Set<Material>();scene.traverse(o=>{if(o instanceof Mesh){geometrySet.add(o.geometry);if(Array.isArray(o.material))o.material.forEach(m=>materialSet.add(m));else materialSet.add(o.material);}});geometrySet.forEach(g=>g.dispose());materialSet.forEach(m=>m.dispose());renderer.dispose();}};
 }
