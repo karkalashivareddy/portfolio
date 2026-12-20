@@ -69,10 +69,11 @@ function interpolate(frames:Frame[],p:number):Frame{
 
 export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record<string,string|number>)=>void):StudioSceneHandle{
   const initializeStarted=performance.now();
+  const compact=innerWidth<720||innerWidth/Math.max(1,innerHeight)<.78;
   const rendererStarted=performance.now();
-  const renderer=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance",preserveDrawingBuffer:false});
+  const renderer=new WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:compact?"low-power":"high-performance",preserveDrawingBuffer:false});
   report({rendererInitMs:Number((performance.now()-rendererStarted).toFixed(1))});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<720?1.1:1.45));renderer.setSize(canvas.clientWidth||innerWidth,canvas.clientHeight||innerHeight,false);renderer.outputColorSpace=SRGBColorSpace;renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;renderer.shadowMap.enabled=true;renderer.shadowMap.type=VSMShadowMap;
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,compact?1.15:1.45));renderer.setSize(canvas.clientWidth||innerWidth,canvas.clientHeight||innerHeight,false);renderer.outputColorSpace=SRGBColorSpace;renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;renderer.shadowMap.enabled=!compact;renderer.shadowMap.type=VSMShadowMap;
   const scene=new Scene();const background=new Color(0x242322);scene.background=background;scene.fog=new FogExp2(background,0.026);
   const camera=new PerspectiveCamera(39,1,.1,80);camera.position.set(0,.15,9.8);
   const skyPalette=SKY_PALETTE.map(([top,horizon,nadir])=>({top:new Color(top),horizon:new Color(horizon),nadir:new Color(nadir)}));
@@ -86,10 +87,10 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
   });
   const sky=new Mesh(new SphereGeometry(64,24,16),skyMaterial);sky.name="continuous-gradient-sky-dome";sky.renderOrder=-100;scene.add(sky);
   const pathCameraPosition=new Vector3(),pathCameraTarget=new Vector3();
-  const pmremStarted=performance.now();const pmrem=new PMREMGenerator(renderer);const room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,0).texture;scene.environmentIntensity=.55;room.dispose();pmrem.dispose();
-  report({environmentBakeMs:Number((performance.now()-pmremStarted).toFixed(1))});
+  const pmremStarted=performance.now();
+  const pmrem=new PMREMGenerator(renderer);const room=new RoomEnvironment();scene.environment=pmrem.fromScene(room,0).texture;scene.environmentIntensity=compact?.42:.55;room.dispose();pmrem.dispose();report({environmentBakeMs:Number((performance.now()-pmremStarted).toFixed(1))});
   const hemi=new HemisphereLight(0xf6efe3,0x2f2d2a,.72);scene.add(hemi);
-  const key=new DirectionalLight(0xffe6c2,2.15);key.position.set(-4.5,7.5,5.2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;key.shadow.blurSamples=18;key.shadow.camera.near=.5;key.shadow.camera.far=28;key.shadow.bias=-.00018;scene.add(key);
+  const key=new DirectionalLight(0xffe6c2,2.15);key.position.set(-4.5,7.5,5.2);key.castShadow=!compact;key.shadow.mapSize.set(compact?512:2048,compact?512:2048);key.shadow.radius=compact?2:6;key.shadow.blurSamples=compact?4:18;key.shadow.camera.near=.5;key.shadow.camera.far=28;key.shadow.bias=-.00018;scene.add(key);
   const fill=new DirectionalLight(0xcfd9e6,.55);fill.position.set(6.5,2.5,-4.5);scene.add(fill);
   // A chapter-only softbox reveals the graphite cassette and hinge faces in
   // the close systems inspection without changing the model's authored finish.
@@ -130,9 +131,9 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
   const shardGeometry=new TetrahedronGeometry(.32,0);
   for(let i=0;i<9;i++){const material=new MeshPhysicalMaterial({color:i%2?0x363332:0x9d6546,metalness:.58,roughness:.42,emissive:0x481d0a,emissiveIntensity:0});fractureMaterials.push(material);const shard=new Mesh(shardGeometry,material);shard.name=`forge-rebuild-shard-${i}`;const angle=(i/9)*Math.PI*2;shard.position.set(Math.cos(angle)*.32,Math.sin(angle)*.48,-.45-Math.abs(i-4)*.045);shard.scale.set(.7+(i%3)*.18,1+(i%2)*.3,.7+(i%4)*.1);shard.rotation.set(angle*.3,angle*.5,(i-4)*.07);shard.castShadow=true;fractureGroup.add(shard);}
   const avatarMaterial=architect.group;
-  let progress=0,reduced=false,timeline:"prototype"|"journey"="journey",active=true,disposed=false,sceneReady=false,experiment=0,experimentKind:"logic"|"forge"="logic",lastFrame=0,slow=0,frames=0,renderVerified=false,renderFailed=false;
+  let progress=0,reduced=false,timeline:"prototype"|"journey"="journey",active=true,disposed=false,sceneReady=false,experiment=0,experimentKind:"logic"|"forge"="logic",renderVerified=false,renderFailed=false;
   const resize=()=>{const w=Math.max(1,canvas.clientWidth||innerWidth),h=Math.max(1,canvas.clientHeight||innerHeight),mobile=w/h<.78;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=mobile?Math.max(49,interpolate(timeline==="journey"?JOURNEY:PROTOTYPE,progress).fov):interpolate(timeline==="journey"?JOURNEY:PROTOTYPE,progress).fov;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,w<720?1.05:1.45));if(sceneReady)render();};
-  const updateScene=(seconds:number,publishDiagnostics=false)=>{
+  const updateScene=()=>{
     const p=reduced?0:progress;const f=interpolate(timeline==="journey"?JOURNEY:PROTOTYPE,p);const mobile=innerWidth<720||innerWidth/Math.max(1,innerHeight)<.78;
     // Resolve camera and scene values from the same eased chapter segment.
     // getPointAt() uses arc-length parameterization, which previously caused
@@ -161,9 +162,9 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
     const mobileReadingChapters = p > .39 && p < .88;
     architect.group.visible=!(mobile&&(logicFocus>.08||mobileReadingChapters));
     const heroEmphasis=(1-desktopEntry)*(1-originFocus);
-    architect.group.position.set(mobile?MathUtils.lerp(.65,.04,mobileEnter)+mobileLogicDrift+.45*originFocus:MathUtils.lerp(2.25+.03*heroEmphasis,MathUtils.clamp(f.avatar[0]*.42+.46+.72*originFocus+.85*logicFocus+.35*evolutionClearance-.28*exhibitionFocus+.2*originFocus,-.7,3.25),desktopEntry),mobile?MathUtils.lerp(-.12,-3.2,originFocus)+Math.sin(seconds*.45)*.01:-0.02+.1*originFocus-.04*logicFocus+Math.sin(seconds*.45)*.01,mobile?-.75:f.avatar[2]-.45*originFocus-.9*logicFocus);
+    architect.group.position.set(mobile?MathUtils.lerp(.65,.04,mobileEnter)+mobileLogicDrift+.45*originFocus:MathUtils.lerp(2.25+.03*heroEmphasis,MathUtils.clamp(f.avatar[0]*.42+.46+.72*originFocus+.85*logicFocus+.35*evolutionClearance-.28*exhibitionFocus+.2*originFocus,-.7,3.25),desktopEntry),mobile?MathUtils.lerp(-.12,-3.2,originFocus):-0.02+.1*originFocus-.04*logicFocus,mobile?-.75:f.avatar[2]-.45*originFocus-.9*logicFocus);
     const originYaw=MathUtils.lerp(f.rotation[1]+(mobile?0:.24),mobile?.2:.12,originFocus);
-    architect.group.rotation.set(f.rotation[0],MathUtils.lerp(originYaw,mobile?f.rotation[1]:.52,logicFocus)+Math.sin(seconds*.4)*.025,f.rotation[2]);
+    architect.group.rotation.set(f.rotation[0],MathUtils.lerp(originYaw,mobile?f.rotation[1]:.52,logicFocus),f.rotation[2]);
     // Keep a dedicated text-safe lane below the mobile identity. The previous
     // opening scale let the shoulder and foundation collide with the academic
     // line and signature statement at 390x844. The object grows back to its
@@ -179,9 +180,9 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
     architect.group.position.y=-.985+1.16*actorScale-(mobile?.025*originFocus:0);
     // V19 is a grounded inspection instrument; keep its base planted on the datum.
     // plant feet on the floor. The y value above includes a restrained drift.
-    architect.setState(p,seconds);
+    architect.setState(p,0);
     architect.setInspectionLighting(mobile ? 0 : invisibleWorldFocus);
-    environment.setProgress(p,seconds,mobile);
+    environment.setProgress(p,0,mobile);
     // Keep one architectural language in the opening. The second, denser
     // environment is staged into the software-architecture and Forge chapters
     // instead of stacking its large cutaway panels over the gallery world.
@@ -191,7 +192,7 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
     // systems and forge chapters. Their job is now carried by the aligned,
     // accessible layer and contention diagrams in the DOM; keep the authored
     // articulated instrument as the only moving physical object.
-    world.group.visible=false;world.group.position.set(mobile?.12:.34+1.1*smooth((p-.12)/.2),mobile?-.7:.18,0);world.group.scale.setScalar(mobile?.31:1.02);world.setProgress(p,seconds);
+    world.group.visible=false;world.group.position.set(mobile?.12:.34+1.1*smooth((p-.12)/.2),mobile?-.7:.18,0);world.group.scale.setScalar(mobile?.31:1.02);world.setProgress(p,0);
     const logicWindow=timeline==="journey"?clamp((p-.24)/.12):clamp((p-.2)/.25);
     const traversal=experimentKind==="logic"?Math.max(logicWindow,experiment):logicWindow;
     // The 3D traversal uses the same six-node topology as the accessible SVG
@@ -208,7 +209,7 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
     // progress drives the Architect's inspection vane instead of duplicating
     // the graph as a second floating object in the same frame.
     logicGroup.visible=false;
-    logicNodes.forEach((node,i)=>{const phase=traversal*5;const visited=i<=phase;node.visible=logicWindow>.025&&logicWindow<.99;node.scale.setScalar(node===logicNodes[0]?1:visited?1.18:.72);node.position.z=nodePositions[i][2]+Math.sin(seconds*.7+i)*.035;});logicEdges.forEach((edge,i)=>{edge.visible=logicWindow>.025&&logicWindow<.99;edge.material=pathMaterial;edge.scale.setScalar(i<traversal*5?1:.76);});
+    logicNodes.forEach((node,i)=>{const phase=traversal*5;const visited=i<=phase;node.visible=logicWindow>.025&&logicWindow<.99;node.scale.setScalar(node===logicNodes[0]?1:visited?1.18:.72);node.position.z=nodePositions[i][2];});logicEdges.forEach((edge,i)=>{edge.visible=logicWindow>.025&&logicWindow<.99;edge.material=pathMaterial;edge.scale.setScalar(i<traversal*5?1:.76);});
     const forgeBase=timeline==="journey"?clamp((p-.49)/.13):clamp((p-.55)/.22);const forge=Math.max(forgeBase,experimentKind==="forge"?experiment:0);fractureGroup.position.set(mobile?1.65:2.05,mobile?-.65:0,mobile?-2.1:-2.35);fractureGroup.scale.setScalar(mobile?.42:.72);fractureGroup.visible=!mobile&&forge>.025&&forge<.99;
     fractureGroup.children.forEach((obj,i)=>{obj.position.y=Math.sin(i*2.1)*.35+forge*Math.sin(i*3.7)*.9;obj.position.x=(i-4)*.38+(forge-.5)*Math.sign(i-4)*.18;obj.rotation.z=(i-4)*.07+forge*(i%2?-.6:.6);});
     fractureMaterials.forEach((m)=>m.emissiveIntensity=.05+Math.sin(Math.PI*forge)*.9);
@@ -228,15 +229,16 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
     renderer.render(scene,camera);
     const renderDuration=Number((performance.now()-firstRenderStarted).toFixed(1));
     if(!renderVerified){renderVerified=true;const gl=renderer.getContext(),glError=gl.getError();renderFailed=glError!==gl.NO_ERROR;report(renderFailed?{render:"error",glError,firstRenderMs:renderDuration}:{render:"verified",firstRenderMs:renderDuration});}
-    if(publishDiagnostics){canvas.dataset.progress=p.toFixed(3);canvas.dataset.camera=`${camera.position.x.toFixed(2)},${camera.position.y.toFixed(2)},${camera.position.z.toFixed(2)}`;canvas.dataset.object=`${architect.group.position.x.toFixed(2)},${architect.group.position.y.toFixed(2)},${architect.group.position.z.toFixed(2)}`;canvas.dataset.rotation=`${architect.group.rotation.x.toFixed(2)},${architect.group.rotation.y.toFixed(2)},${architect.group.rotation.z.toFixed(2)}`;canvas.dataset.spread=world.getSpread().toFixed(3);canvas.dataset.shellSeparation=architect.getShellSeparation().toFixed(3);canvas.dataset.experiment=`${experimentKind}:${experiment.toFixed(3)}`;canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.quality=mobile?"mobile":renderer.getPixelRatio()<1?"reduced":"desktop";}
+    canvas.dataset.progress=p.toFixed(3);canvas.dataset.camera=`${camera.position.x.toFixed(2)},${camera.position.y.toFixed(2)},${camera.position.z.toFixed(2)}`;canvas.dataset.object=`${architect.group.position.x.toFixed(2)},${architect.group.position.y.toFixed(2)},${architect.group.position.z.toFixed(2)}`;canvas.dataset.rotation=`${architect.group.rotation.x.toFixed(2)},${architect.group.rotation.y.toFixed(2)},${architect.group.rotation.z.toFixed(2)}`;canvas.dataset.spread=world.getSpread().toFixed(3);canvas.dataset.shellSeparation=architect.getShellSeparation().toFixed(3);canvas.dataset.experiment=`${experimentKind}:${experiment.toFixed(3)}`;canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);canvas.dataset.quality=mobile?"mobile":renderer.getPixelRatio()<1?"reduced":"desktop";
   };
-  const render=()=>{if(sceneReady)updateScene(performance.now()/1000,true);};
-  const onFrame=(ms:number)=>{if(!active||disposed)return;frames++;const delta=lastFrame?(ms-lastFrame)/1000:0;lastFrame=ms;if(delta>.035)slow++;if(frames%90===0&&slow>38&&renderer.getPixelRatio()>1){renderer.setPixelRatio(Math.max(1,renderer.getPixelRatio()-.15));renderer.setSize(canvas.clientWidth||innerWidth,canvas.clientHeight||innerHeight,false);slow=0;}const publish=frames%90===0;updateScene(ms/1000,publish);if(publish)report({progress:Number(progress.toFixed(3)),camera:canvas.dataset.camera??"",object:canvas.dataset.object??"",drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,quality:canvas.dataset.quality??""});};
-  const shouldAnimate=()=>sceneReady&&active&&!reduced&&timeline==="journey"&&progress<.65;
-  const visibility=()=>{active=document.visibilityState==="visible";renderer.setAnimationLoop(shouldAnimate()?onFrame:null);if(active)render();};
-  const prepareScene=()=>{sceneReady=false;renderer.setAnimationLoop(null);void renderer.compileAsync(scene,camera).then(()=>{if(disposed)return;sceneReady=true;render();renderer.setAnimationLoop(shouldAnimate()?onFrame:null);report(renderFailed?{assets:"error",environment:"authored-three-dimensional"}:{assets:"ready",environment:"authored-three-dimensional"});}).catch((error:unknown)=>{if(disposed)return;console.error("Architect material precompile failed; rendering fallback pass",error);sceneReady=true;render();renderer.setAnimationLoop(shouldAnimate()?onFrame:null);report(renderFailed?{assets:"error",environment:"authored-three-dimensional"}:{assets:"ready",environment:"authored-three-dimensional",compile:"fallback"});});};
-  const contextLost=(event:Event)=>{event.preventDefault();active=false;sceneReady=false;renderer.setAnimationLoop(null);canvas.dataset.context="lost";report({context:"lost"});};
+  const render=()=>{if(sceneReady&&active)updateScene();};
+  // The scene is scroll/state driven. Render only when native scroll, a demo
+  // control, resize, visibility, or context restoration changes the view; an
+  // idle RAF loop wastes battery and heats the laptop without adding meaning.
+  const visibility=()=>{active=document.visibilityState==="visible";if(active)render();};
+  const prepareScene=()=>{sceneReady=false;void renderer.compileAsync(scene,camera).then(()=>{if(disposed)return;sceneReady=true;render();report(renderFailed?{assets:"error",environment:"authored-three-dimensional"}:{assets:"ready",environment:"authored-three-dimensional"});}).catch((error:unknown)=>{if(disposed)return;console.error("Architect material precompile failed; rendering fallback pass",error);sceneReady=true;render();report(renderFailed?{assets:"error",environment:"authored-three-dimensional"}:{assets:"ready",environment:"authored-three-dimensional",compile:"fallback"});});};
+  const contextLost=(event:Event)=>{event.preventDefault();active=false;sceneReady=false;canvas.dataset.context="lost";report({context:"lost"});};
   const contextRestored=()=>{active=true;renderVerified=false;canvas.dataset.context="restored";prepareScene();report({context:"restored"});};
   const observer=new ResizeObserver(resize);observer.observe(canvas);document.addEventListener("visibilitychange",visibility);canvas.addEventListener("webglcontextlost",contextLost);canvas.addEventListener("webglcontextrestored",contextRestored);canvas.dataset.renderer="three-webgl";canvas.dataset.context="ready";prepareScene();
-  return {update(next){progress=clamp(next.progress);reduced=next.reducedMotion;timeline=next.timeline??"journey";if(sceneReady){const shouldAnimate=!reduced&&active&&timeline==="journey"&&progress<.65;renderer.setAnimationLoop(shouldAnimate?onFrame:null);}render();},setExperiment(kind,value){experimentKind=kind;experiment=clamp(value);render();},getState(){const v=(x:Vector3)=>`${x.x.toFixed(2)},${x.y.toFixed(2)},${x.z.toFixed(2)}`;return {camera:v(camera.position),cameraQuaternion:`${camera.quaternion.x.toFixed(3)},${camera.quaternion.y.toFixed(3)},${camera.quaternion.z.toFixed(3)},${camera.quaternion.w.toFixed(3)}`,fov:camera.fov,objectPosition:v(avatarMaterial.position),objectRotation:`${avatarMaterial.rotation.x.toFixed(2)},${avatarMaterial.rotation.y.toFixed(2)},${avatarMaterial.rotation.z.toFixed(2)}`,spread:world.getSpread(),shellSeparation:architect.getShellSeparation(),geometryGroups:[avatarMaterial.name,world.group.name,environment.group.name,...logicNodes.map(n=>n.name),fractureGroup.name],drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},dispose(){disposed=true;active=false;sceneReady=false;renderer.setAnimationLoop(null);observer.disconnect();document.removeEventListener("visibilitychange",visibility);canvas.removeEventListener("webglcontextlost",contextLost);canvas.removeEventListener("webglcontextrestored",contextRestored);const geometrySet=new Set<BufferGeometry>(),materialSet=new Set<Material>();scene.traverse(o=>{if(o instanceof Mesh){geometrySet.add(o.geometry);if(Array.isArray(o.material))o.material.forEach(m=>materialSet.add(m));else materialSet.add(o.material);}});geometrySet.forEach(g=>g.dispose());materialSet.forEach(m=>m.dispose());renderer.dispose();}};
+  return {update(next){progress=clamp(next.progress);reduced=next.reducedMotion;timeline=next.timeline??"journey";render();},setExperiment(kind,value){experimentKind=kind;experiment=clamp(value);render();},getState(){const v=(x:Vector3)=>`${x.x.toFixed(2)},${x.y.toFixed(2)},${x.z.toFixed(2)}`;return {camera:v(camera.position),cameraQuaternion:`${camera.quaternion.x.toFixed(3)},${camera.quaternion.y.toFixed(3)},${camera.quaternion.z.toFixed(3)},${camera.quaternion.w.toFixed(3)}`,fov:camera.fov,objectPosition:v(avatarMaterial.position),objectRotation:`${avatarMaterial.rotation.x.toFixed(2)},${avatarMaterial.rotation.y.toFixed(2)},${avatarMaterial.rotation.z.toFixed(2)}`,spread:world.getSpread(),shellSeparation:architect.getShellSeparation(),geometryGroups:[avatarMaterial.name,world.group.name,environment.group.name,...logicNodes.map(n=>n.name),fractureGroup.name],drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},dispose(){disposed=true;active=false;sceneReady=false;observer.disconnect();document.removeEventListener("visibilitychange",visibility);canvas.removeEventListener("webglcontextlost",contextLost);canvas.removeEventListener("webglcontextrestored",contextRestored);const geometrySet=new Set<BufferGeometry>(),materialSet=new Set<Material>();scene.traverse(o=>{if(o instanceof Mesh){geometrySet.add(o.geometry);if(Array.isArray(o.material))o.material.forEach(m=>materialSet.add(m));else materialSet.add(o.material);}});geometrySet.forEach(g=>g.dispose());materialSet.forEach(m=>m.dispose());renderer.dispose();}};
 }

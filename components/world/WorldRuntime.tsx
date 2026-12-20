@@ -74,6 +74,9 @@ export default function WorldRuntime({ children }: { children: ReactNode }) {
         try {
           const scene = createStudioScene(canvas, (detail) => {
             if (cancelled) return;
+            Object.entries(detail).forEach(([key, value]) => {
+              if (key.endsWith("Ms")) canvas.dataset[key] = String(value);
+            });
             if (detail.context === "lost") setFallback("context-lost");
             if (detail.context === "restored") setSceneStatus("loading");
             if (detail.assets === "error") setFallback("render-failed");
