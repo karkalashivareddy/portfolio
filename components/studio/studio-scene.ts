@@ -2,7 +2,7 @@
   ACESFilmicToneMapping, BackSide, BufferGeometry, CatmullRomCurve3, Color, DirectionalLight, FogExp2, Group,
   HemisphereLight, MathUtils, Mesh, MeshPhysicalMaterial, PointLight, VSMShadowMap,
   Material, PerspectiveCamera, PMREMGenerator, Scene, ShadowMaterial, SRGBColorSpace, Vector3,
-  PlaneGeometry, ShaderMaterial, SphereGeometry, TetrahedronGeometry, TubeGeometry, WebGLRenderer,
+  PlaneGeometry, ShaderMaterial, SphereGeometry, TetrahedronGeometry, WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createArchitectRigV20 } from "../experience/avatar/architect-design-v20";
@@ -111,16 +111,6 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
   const architect=createArchitectRigV20();
   scene.add(architect.group);
   report({avatarBuildMs:Number((performance.now()-avatarStarted).toFixed(1)),initializeMs:Number((performance.now()-initializeStarted).toFixed(1))});
-  const logicGroup=new Group();logicGroup.name="logic-traversal-graph";scene.add(logicGroup);
-  const glow=new MeshPhysicalMaterial({color:0xe59a5f,emissive:0xb95b23,emissiveIntensity:1.5,roughness:.35});
-  const logicNodes:Mesh[]=[];
-  const nodeGeo=new SphereGeometry(0.095,12,10);
-  const nodePositions:[[number,number,number],...Array<[number,number,number]>]=[[-.25,.55,-.6],[-1,.2,-.9],[.55,.2,-1],[.95,-.55,-1.2],[-.8,-.55,-.9],[.15,-.55,-1.3]];
-  const logicPaths:[number,number][]=[[0,1],[0,2],[1,3],[1,4],[2,5]];
-  const pathMaterial=new MeshPhysicalMaterial({color:0xb97950,metalness:.62,roughness:.3,emissive:0x5a2812,emissiveIntensity:.45});
-  const logicEdges:Mesh[]=[];
-  logicPaths.forEach(([a,b],index)=>{const points=[new Vector3(...nodePositions[a]),new Vector3(...nodePositions[b])];const curve=new CatmullRomCurve3(points);const path=new Mesh(new TubeGeometry(curve,20,.016,5,false),pathMaterial);path.name=`logic-edge-${index}`;path.renderOrder=5;path.material.depthTest=false;logicGroup.add(path);logicEdges.push(path);});
-  nodePositions.forEach((pos,i)=>{const surface=i===0?glow:new MeshPhysicalMaterial({color:i%2?0xd7d1c6:0x7d858a,metalness:.48,roughness:.32,emissive:i===0?0x683314:0x000000,emissiveIntensity:.5});surface.depthTest=false;const m=new Mesh(nodeGeo,surface);m.position.set(...pos);m.castShadow=true;m.renderOrder=6;m.name=`logic-state-node-${i}`;logicGroup.add(m);logicNodes.push(m);});
   const fractureMaterials:MeshPhysicalMaterial[]=[];
   const fractureGroup=new Group();fractureGroup.name="forge-fracture-structure";scene.add(fractureGroup);
   const shardGeometry=new TetrahedronGeometry(.32,0);
@@ -189,22 +179,8 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
     // accessible layer and contention diagrams in the DOM; keep the authored
     // articulated instrument as the only moving physical object.
     const logicWindow=timeline==="journey"?clamp((p-.24)/.12):clamp((p-.2)/.25);
-    const traversal=experimentKind==="logic"?Math.max(logicWindow,experiment):logicWindow;
-    // The 3D traversal uses the same six-node topology as the accessible SVG
-    // trace. Place it behind that editorial graph so the algorithm reads as
-    // one layered scene instead of a second, unrelated object beside it.
-    // Place the spatial traversal behind the visible BFS diagram. The former
-    // right-side placement made it read as a second, unrelated exhibit.
-    // Keep the interactive graph behind and beyond the Architect's inspecting
-    // arm. At the former position its copper paths crossed the silhouette and
-    // made the character look like a loose prop attached to a dashboard.
-    logicGroup.position.set(mobile?0:4.15,mobile?-1.35:.18,-3.75);
-    logicGroup.scale.set(.82,.82,.82);
-    // The semantic BFS instrument is the single algorithm graphic; its
-    // progress drives the Architect's inspection vane instead of duplicating
-    // the graph as a second floating object in the same frame.
-    logicGroup.visible=false;
-    logicNodes.forEach((node,i)=>{const phase=traversal*5;const visited=i<=phase;node.visible=logicWindow>.025&&logicWindow<.99;node.scale.setScalar(node===logicNodes[0]?1:visited?1.18:.72);node.position.z=nodePositions[i][2];});logicEdges.forEach((edge,i)=>{edge.visible=logicWindow>.025&&logicWindow<.99;edge.material=pathMaterial;edge.scale.setScalar(i<traversal*5?1:.76);});
+    // The BFS exhibit is the measured, accessible DOM graph. Three.js follows
+    // its progress by articulating the Architect's inspection arm.
     const forgeBase=timeline==="journey"?clamp((p-.49)/.13):clamp((p-.55)/.22);const forge=Math.max(forgeBase,experimentKind==="forge"?experiment:0);fractureGroup.position.set(mobile?1.65:2.05,mobile?-.65:0,mobile?-2.1:-2.35);fractureGroup.scale.setScalar(mobile?.42:.72);fractureGroup.visible=!mobile&&forge>.025&&forge<.99;
     fractureGroup.children.forEach((obj,i)=>{obj.position.y=Math.sin(i*2.1)*.35+forge*Math.sin(i*3.7)*.9;obj.position.x=(i-4)*.38+(forge-.5)*Math.sign(i-4)*.18;obj.rotation.z=(i-4)*.07+forge*(i%2?-.6:.6);});
     fractureMaterials.forEach((m)=>m.emissiveIntensity=.05+Math.sin(Math.PI*forge)*.9);
@@ -235,5 +211,6 @@ export function createStudioScene(canvas:HTMLCanvasElement,report:(detail:Record
   const contextLost=(event:Event)=>{event.preventDefault();active=false;sceneReady=false;canvas.dataset.context="lost";report({context:"lost"});};
   const contextRestored=()=>{active=true;renderVerified=false;canvas.dataset.context="restored";prepareScene();report({context:"restored"});};
   const observer=new ResizeObserver(resize);observer.observe(canvas);document.addEventListener("visibilitychange",visibility);canvas.addEventListener("webglcontextlost",contextLost);canvas.addEventListener("webglcontextrestored",contextRestored);canvas.dataset.renderer="three-webgl";canvas.dataset.context="ready";prepareScene();
-  return {update(next){progress=clamp(next.progress);reduced=next.reducedMotion;timeline=next.timeline??"journey";render();},setExperiment(kind,value){experimentKind=kind;experiment=clamp(value);render();},getState(){const v=(x:Vector3)=>`${x.x.toFixed(2)},${x.y.toFixed(2)},${x.z.toFixed(2)}`;return {camera:v(camera.position),cameraQuaternion:`${camera.quaternion.x.toFixed(3)},${camera.quaternion.y.toFixed(3)},${camera.quaternion.z.toFixed(3)},${camera.quaternion.w.toFixed(3)}`,fov:camera.fov,objectPosition:v(avatarMaterial.position),objectRotation:`${avatarMaterial.rotation.x.toFixed(2)},${avatarMaterial.rotation.y.toFixed(2)},${avatarMaterial.rotation.z.toFixed(2)}`,spread,shellSeparation:architect.getShellSeparation(),geometryGroups:[avatarMaterial.name,environment.group.name,...logicNodes.map(n=>n.name),fractureGroup.name],drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},dispose(){disposed=true;active=false;sceneReady=false;observer.disconnect();document.removeEventListener("visibilitychange",visibility);canvas.removeEventListener("webglcontextlost",contextLost);canvas.removeEventListener("webglcontextrestored",contextRestored);const geometrySet=new Set<BufferGeometry>(),materialSet=new Set<Material>();scene.traverse(o=>{if(o instanceof Mesh){geometrySet.add(o.geometry);if(Array.isArray(o.material))o.material.forEach(m=>materialSet.add(m));else materialSet.add(o.material);}});geometrySet.forEach(g=>g.dispose());materialSet.forEach(m=>m.dispose());renderer.dispose();}};
+  return {update(next){progress=clamp(next.progress);reduced=next.reducedMotion;timeline=next.timeline??"journey";render();},setExperiment(kind,value){experimentKind=kind;experiment=clamp(value);render();},getState(){const v=(x:Vector3)=>`${x.x.toFixed(2)},${x.y.toFixed(2)},${x.z.toFixed(2)}`;return {camera:v(camera.position),cameraQuaternion:`${camera.quaternion.x.toFixed(3)},${camera.quaternion.y.toFixed(3)},${camera.quaternion.z.toFixed(3)},${camera.quaternion.w.toFixed(3)}`,fov:camera.fov,objectPosition:v(avatarMaterial.position),objectRotation:`${avatarMaterial.rotation.x.toFixed(2)},${avatarMaterial.rotation.y.toFixed(2)},${avatarMaterial.rotation.z.toFixed(2)}`,spread,shellSeparation:architect.getShellSeparation(),geometryGroups:[avatarMaterial.name,environment.group.name,fractureGroup.name],drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};},dispose(){disposed=true;active=false;sceneReady=false;observer.disconnect();document.removeEventListener("visibilitychange",visibility);canvas.removeEventListener("webglcontextlost",contextLost);canvas.removeEventListener("webglcontextrestored",contextRestored);const geometrySet=new Set<BufferGeometry>(),materialSet=new Set<Material>();scene.traverse(o=>{if(o instanceof Mesh){geometrySet.add(o.geometry);if(Array.isArray(o.material))o.material.forEach(m=>materialSet.add(m));else materialSet.add(o.material);}});geometrySet.forEach(g=>g.dispose());materialSet.forEach(m=>m.dispose());renderer.dispose();}};
 }
+
