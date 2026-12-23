@@ -1,0 +1,15 @@
+{
+  "capture": "local production build / Chromium / 2026-12-17",
+  "viewports": { "desktop": "1440x900", "mobile": "390x844" },
+  "renderer": "three-webgl",
+  "drawCalls": 23,
+  "triangles": 30080,
+  "states": [
+    { "progress": 0, "camera": [0.20,0.15,8.15], "quaternion": [-0.009,0.006,0,1], "objectPosition": [2.10,-0.03,0], "objectRotation": [0.08,-0.28,0.04], "chapter": "awakening" },
+    { "progress": 0.25, "camera": [1.22,0.24,7.59], "quaternion": [-0.012,0.079,0.001,0.997], "objectPosition": [1.68,-0.05,0], "objectRotation": [0.17,0.55,-0.05], "chapter": "origin" },
+    { "progress": 0.5, "camera": [-0.54,0.33,6.67], "quaternion": [-0.024,-0.041,-0.001,0.999], "objectPosition": [0.90,-0.01,0], "objectRotation": [0.05,1.81,0.05], "chapter": "origin" },
+    { "progress": 0.75, "camera": [-0.73,0.28,6.16], "quaternion": [-0.021,-0.058,-0.001,0.998], "objectPosition": [0.72,0,0], "objectRotation": [0.06,2.91,0.06], "chapter": "architecture" },
+    { "progress": 1, "camera": [-0.25,0.15,5.65], "quaternion": [-0.009,-0.022,0,1], "objectPosition": [0.72,0,0], "objectRotation": [0.12,4.35,0.03], "chapter": "architecture" }
+  ],
+  "consoleErrors": []
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Printer } from "lucide-react";
+import { ArrowUpRight, Printer, Sprout } from "lucide-react";
 import PrintButton from "./print-button";
 import styles from "./quick-review.module.css";
 import { profile, socials } from "../../data/profile";
@@ -34,7 +34,7 @@ export default function QuickReviewPage() {
     <div className={`${styles.page} quick-review`}>
       <div className={styles.sheet}>
         <section className={styles.intro} aria-labelledby="profile-name">
-          <p className={styles.eyebrow}><span>ENGINEERING PORTFOLIO</span><span>QUICK REVIEW / 2026</span></p>
+          <p className={styles.eyebrow}><span>ENGINEERING PORTFOLIO</span><span>QUICK REVIEW / 2026</span><span className={styles.saplingMark} aria-hidden="true"><Sprout size={17} strokeWidth={1.5} /></span></p>
           <h1 id="profile-name">Karkala<br />Shiva Reddy<span className={styles.period}>.</span></h1>
           <div className={styles.introDetails}>
             <p className={styles.role}>{profile.role} <span aria-hidden="true">/</span> {profile.university} <span aria-hidden="true">/</span> Class of {profile.graduationYear}</p>
@@ -73,13 +73,13 @@ export default function QuickReviewPage() {
 
           <section className={styles.work} aria-labelledby="selected-work">
             <div className={styles.sectionHeading}>
-              <div><p className={styles.sectionIndex}>01 / SELECTED WORK</p><h2 id="selected-work">Built to be examined.</h2></div>
+              <div><p className={styles.sectionIndex}>01 / SELECTED WORK</p><h2 id="selected-work">Selected work.</h2></div>
               <Link className={styles.allWork} href="/projects">Explore all work <ArrowUpRight aria-hidden="true" size={15} /></Link>
             </div>
             <ol className={styles.projectList}>
               {selectedProjects.map((project, index) => (
                 <li className={styles.project} key={project.slug}>
-                  <span className={styles.projectIndex}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={`${styles.projectIndex} ${index === 0 ? styles.projectIndexLead : ""}`}>{String(index + 1).padStart(2, "0")}</span>
                   <div className={styles.projectMain}>
                     <p className={styles.projectType}>{project.type} <span aria-hidden="true">/</span> {project.status.replaceAll("-", " ")}</p>
                     <h3>{project.title}</h3>

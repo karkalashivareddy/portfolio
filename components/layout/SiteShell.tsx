@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import Nav from "./Nav";
 import { attachOutboundTracking, trackPageview } from "../../lib/client-analytics";
+import MotionProvider from "../living/MotionProvider";
 
 const CommandPalette = dynamic(() => import("./CommandPalette"), { ssr: false });
 
@@ -79,9 +80,11 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <Nav onOpenPalette={openPalette} />
-      {paletteOpen && <CommandPalette open onClose={closePalette} />}
-      <div className="relative z-[1]">{children}</div>
+      <MotionProvider>
+        <Nav onOpenPalette={openPalette} />
+        {paletteOpen && <CommandPalette open onClose={closePalette} />}
+        <div className="relative z-[1]">{children}</div>
+      </MotionProvider>
     </>
   );
 }

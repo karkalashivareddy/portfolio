@@ -1,0 +1,12 @@
+/* The stage always has the painting's exact ratio and behaves like object-fit: cover,
+   so poster and both canvases can never drift apart. Parent must give .viewport a size. */
+.viewport { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; }
+.stage { position: absolute; right: 0; width: max(100cqw, 150cqh); aspect-ratio: 3 / 2;
+  /* like object-position: right 10% - keeps the tree crown in frame on short, wide screens */
+  top: calc((100cqh - max(100cqw, 150cqh) / 1.5) * 0.1); }
+.stage picture, .stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage canvas { opacity: 0; pointer-events: none; transition: opacity 600ms ease; }
+.stage canvas[data-ready="true"] { opacity: 1; }
+@media (max-width: 700px) {
+  .stage { width: max(100cqw, 130cqh); aspect-ratio: 13 / 10; top: 0; }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>The Invisible Engineer — local production review</title>
+  <style>
+    :root{color-scheme:dark;background:#101112;color:#f1ede4;font:15px/1.55 system-ui,sans-serif}body{max-width:1120px;margin:2.5rem auto;padding:0 1.25rem}h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:.92;letter-spacing:-.07em;max-width:12ch}h2{margin-top:3rem;color:#d6a477;font:11px/1.5 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}a{color:#e9b98f}li{margin:.35rem 0}.quiet{color:#aaa69d;font-size:.9rem}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}.gallery a{display:block;border:1px solid #393734;padding:.65rem}.gallery img{display:block;width:100%;height:auto;margin-bottom:.5rem}code{color:#e5b88f}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}video{width:100%;height:auto;background:#050505}
+  </style>
+</head>
+<body>
+  <p>PRIVATE LOCAL REVIEW / 18 DECEMBER 2026</p>
+  <h1>The Invisible Engineer</h1>
+  <p>This index points to the actual production build and private browser evidence. The localhost preview is reachable only from the machine running it; no public deployment is verified.</p>
+
+  <h2>Run the production preview</h2>
+  <ol><li><code>npm ci</code></li><li><code>npm run build</code></li><li><code>npm run start -- --hostname 127.0.0.1 --port 3211</code></li><li>Open <a href="http://localhost:3211/">http://localhost:3211/</a></li></ol>
+
+  <h2>Working routes</h2>
+  <div class="cols"><ul>
+    <li><a href="http://localhost:3211/">Eight-chapter home</a></li><li><a href="http://localhost:3211/studio-preview">Three-moment scene study</a></li><li><a href="http://localhost:3211/quick-review">Quick Review</a></li><li><a href="http://localhost:3211/projects">Project exhibition</a></li><li><a href="http://localhost:3211/coding">Coding profiles</a></li><li><a href="http://localhost:3211/github">GitHub archive</a></li><li><a href="http://localhost:3211/about">About</a></li><li><a href="http://localhost:3211/journey">Journey</a></li><li><a href="http://localhost:3211/learning">Learning</a></li><li><a href="http://localhost:3211/systems">Systems</a></li><li><a href="http://localhost:3211/contact">Contact</a></li>
+  </ul><ul>
+    <li><a href="http://localhost:3211/projects/lifelink-blood-network">LifeLink</a></li><li><a href="http://localhost:3211/projects/loginsight-analyzer">LogInsight</a></li><li><a href="http://localhost:3211/projects/cloudresilience-commerce">CloudResilience</a></li><li><a href="http://localhost:3211/projects/llm-quality-monitoring-silent-regression">LLM Quality Monitoring</a></li><li><a href="http://localhost:3211/projects/pharmastock-medicine-stock-management">PharmaStock</a></li><li><a href="http://localhost:3211/projects/forgesense-industrial-intelligence">ForgeSense</a></li><li><a href="http://localhost:3211/projects/command-argument-passing-system">CAPS</a></li><li><a href="http://localhost:3211/projects/hospital-bed-management-system">Hospital Bed Management</a></li><li><a href="http://localhost:3211/projects/dsa2-java-projects">DSA Java work</a></li><li><a href="http://localhost:3211/projects/fwd-coursework">FWD coursework</a></li>
+  </ul></div>
+
+  <h2>Actual production screenshots</h2>
+  <p class="quiet">These are local Chrome captures of the running production build, not concept mockups or generated project screenshots. Route captures use desktop 1440×900 and mobile 390×844; inspect the scene-specific state data for the nine progress checkpoints.</p>
+  <div class="gallery">
+    <a href="../../../.local-review/architect-recovery/desktop-0.png"><img src="../../../.local-review/architect-recovery/desktop-0.png" alt="Production desktop opening at zero journey progress">Home · desktop opening</a>
+    <a href="../../../.local-review/architect-recovery/mobile-hero.png"><img src="../../../.local-review/architect-recovery/mobile-hero.png" alt="Production mobile opening composition">Home · mobile opening</a>
+    <a href="../../../.local-review/architect-recovery/desktop-24.png"><img src="../../../.local-review/architect-recovery/desktop-24.png" alt="Production scene near the logic chapter">Scene · Logic transition</a>
+    <a href="../../../.local-review/architect-recovery/chapter-invisible-world.png"><img src="../../../.local-review/architect-recovery/chapter-invisible-world.png" alt="Production scene at the invisible architecture chapter">Chapter · Invisible World</a>
+    <a href="../../../.local-review/architect-recovery/chapter-forge.png"><img src="../../../.local-review/architect-recovery/chapter-forge.png" alt="Production scene at the Forge chapter">Chapter · Forge</a>
+    <a href="../../../.local-review/architect-recovery/chapter-exhibition.png"><img src="../../../.local-review/architect-recovery/chapter-exhibition.png" alt="Production scene at the project exhibition">Chapter · Exhibition</a>
+    <a href="../../../.local-review/architect-recovery/desktop-100.png"><img src="../../../.local-review/architect-recovery/desktop-100.png" alt="Production closing scene at full progress">Home · closing</a>
+    <a href="../../../.local-review/final-pass/routes/1440-projects.png"><img src="../../../.local-review/final-pass/routes/1440-projects.png" alt="Production project index at desktop width">Projects · desktop</a>
+    <a href="../../../.local-review/final-pass/routes/1440-coding.png"><img src="../../../.local-review/final-pass/routes/1440-coding.png" alt="Production coding page at desktop width">Coding · desktop</a>
+    <a href="../../../.local-review/final-pass/routes/1440-github.png"><img src="../../../.local-review/final-pass/routes/1440-github.png" alt="Production GitHub archive at desktop width">GitHub · desktop</a>
+    <a href="../../../.local-review/final-pass/routes/1440-contact.png"><img src="../../../.local-review/final-pass/routes/1440-contact.png" alt="Production contact page at desktop width">Contact · desktop</a>
+    <a href="../../../.local-review/final-pass/routes/390-contact.png"><img src="../../../.local-review/final-pass/routes/390-contact.png" alt="Production contact page at mobile width">Contact · mobile</a>
+  </div>
+
+  <h2>Continuous forward and reverse motion</h2>
+  <video controls preload="metadata" src="../../../.local-review/architect-recovery/walkthrough-forward-reverse.webm">Continuous scroll walkthrough (WebM)</video>
+  <p><a href="../../../.local-review/architect-recovery/states.json">Scene diagnostics at nine progress states</a> · <a href="../../../.local-review/architect-recovery/walkthrough-result.json">Walkthrough run details</a></p>
+
+  <h2>Reference captures and inspection limits</h2>
+  <p>Primary references were opened and captured with Chromium. Some stayed at their entry/loading screen. Ashish Tewari returned HTTP 403 and was not bypassed. Captures are private review material.</p>
+  <div class="gallery">
+    <a href="../../../.local-review/reference-browser/andrey-sol-desktop-entry.png"><img src="../../../.local-review/reference-browser/andrey-sol-desktop-entry.png" alt="Andrey Solin reference opening capture">Andrey Solin</a>
+    <a href="../../../.local-review/reference-browser/yogi-suria-desktop-entry.png"><img src="../../../.local-review/reference-browser/yogi-suria-desktop-entry.png" alt="Yogi Suria reference entry capture">Yogi Suria</a>
+    <a href="../../../.local-review/reference-browser/string-tune-desktop-scroll.png"><img src="../../../.local-review/reference-browser/string-tune-desktop-scroll.png" alt="StringTune reference capture">StringTune</a>
+    <a href="../../../.local-review/reference-browser/fiddle-work-desktop-entry.png"><img src="../../../.local-review/reference-browser/fiddle-work-desktop-entry.png" alt="Fiddle work index reference capture">Fiddle Digital · work</a>
+    <a href="../../../.local-review/reference-browser/ashish-tewari-desktop-entry.png"><img src="../../../.local-review/reference-browser/ashish-tewari-desktop-entry.png" alt="Partial Ashish Tewari capture after HTTP 403">Ashish Tewari · access restricted</a>
+  </div>
+
+  <h2>Review sequence</h2>
+  <ol><li>Open the home journey and inspect the 3D scene at desktop, then mobile.</li><li>Scroll through all eight chapters in both directions; try pause/restart and chapter links.</li><li>Run and reset the BFS and Forge demonstrations.</li><li>Open a project exhibit, case study and source link.</li><li>Check Quick Review, contact, reduced motion and keyboard navigation.</li><li>Check the actual preview logged out if a public deployment is later configured.</li></ol>
+
+  <p class="quiet">Current status: local review candidate, not a completed or publicly deployed release. The performance target, full visual acceptance, several manual accessibility/security checks and some physical-device/browser coverage remain open. See <code>docs/design/ACCEPTANCE_MATRIX.md</code>, <code>docs/portfolio/STATE.md</code> and <code>docs/portfolio/PERFORMANCE.md</code>.</p>
+</body>
+</html>

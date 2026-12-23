@@ -1,0 +1,102 @@
+.footer:global(.site-footer) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: #171922;
+  background: #f8f9fc;
+  border: 0;
+}
+
+.artFrame { position: relative; width: 100%; }
+.ridgeScene { width: 100%; height: clamp(138px, 15vw, 190px); margin: 0; background: #f8f9fc; }
+.ridge { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+.farRidge { fill: #eceef5; }
+.mistBand { fill: #eff0f7; opacity: .78; }
+.midRidge { fill: #e3e6f1; opacity: .86; }
+.ridgeLine { fill: none; stroke: #2345e8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1700; stroke-dashoffset: 0; }
+.ridgeEcho { fill: none; stroke: #6878c7; stroke-width: .7; stroke-linecap: round; stroke-linejoin: round; opacity: .42; transform: translateY(4px); }
+.ridgeTufts { fill: none; stroke: #596588; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .5; }
+.trailInk { fill: none; stroke: #7b88d6; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.saplingStem,.rootInk { fill: none; stroke: #343b55; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.saplingLeaf { fill: #2345e8; stroke: #27304d; stroke-width: .8; stroke-linejoin: round; }
+.leafVein { fill: none; stroke: #f8f9fc; stroke-width: .8; stroke-linecap: round; opacity: .8; }
+.saplingCrown { transform-box: fill-box; transform-origin: 50% 100%; }
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(22px, 4vw, 56px);
+  width: min(1200px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 27px 0 34px;
+  border-top: 1px solid #dfe2ec;
+}
+.identity,.routes,.profiles { min-width: 0; }
+.identity { grid-column: span 5; }
+.routes { grid-column: span 4; }
+.profiles { grid-column: span 3; }
+.name { margin: 0; color: #171922; font: 400 1.7rem/1.15 var(--font-serif, Georgia, serif); letter-spacing: -.02em; }
+.summary { max-width: 42ch; margin: 10px 0 0; color: #4b5363; font-size: 14px; line-height: 1.6; }
+.availability { margin: 12px 0 0; color: #1936bd; font-size: 13px; line-height: 1.5; }
+.routes,.profiles { display: grid; align-content: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 16px; }
+.routes > p,.profiles > p { grid-column: 1 / -1; margin: 0 0 5px; color: #4b5363; font-size: 13px; font-weight: 650; }
+.routes a,.profiles a { display: inline-flex; align-items: center; justify-content: space-between; gap: 7px; min-width: 0; min-height: 44px; color: #303544; text-decoration: none; text-underline-offset: 4px; font-size: 14px; transition: color 160ms ease, text-decoration-color 160ms ease; }
+.routes a:hover,.profiles a:hover { color: #1936bd; text-decoration: underline; }
+.profiles > a { min-height: 44px; }
+.emailButton { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 8px; justify-self: start; min-height: 44px; padding: 0 11px; color: #303544; border: 1px solid #c5cada; background: transparent; font-size: 13px; transition: color 160ms ease, border-color 160ms ease, background 160ms ease, transform 160ms ease; }
+.emailButton:hover { color: #1936bd; border-color: #2345e8; background: #fff; }
+.emailButton:active { transform: scale(.98); }
+.bottom { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 14px; width: min(1200px, calc(100% - 64px)); min-height: 58px; margin-inline: auto; border-top: 1px solid #dfe2ec; color: #555d70; font-size: 12px; }
+.toTop { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: #1936bd; text-decoration: none; }
+.risingLeaf { width: 17px; height: 19px; overflow: visible; fill: #2345e8; stroke: #2345e8; stroke-width: 1.25; stroke-linecap: round; transform-origin: 50% 100%; }
+.risingLeaf path:last-child { fill: none; stroke: #f8f9fc; stroke-width: 1; }
+.footer :focus-visible { outline: 2px solid #2345e8; outline-offset: 4px; }
+
+@supports (animation-timeline: view()) {
+  html[data-motion="playing"] .ridgeLine { animation: ridge-draw 1ms linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+}
+@keyframes ridge-draw { from { stroke-dashoffset: 1700; } to { stroke-dashoffset: 0; } }
+@keyframes leaf-rise { 0% { transform: translateY(0) rotate(0); opacity: .65; } 65% { transform: translateY(-10px) rotate(-13deg); opacity: 1; } 100% { transform: translateY(-16px) rotate(-18deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="playing"] .toTop:hover .risingLeaf,
+  html[data-motion="playing"] .toTop:focus-visible .risingLeaf { animation: leaf-rise 760ms cubic-bezier(.22,1,.36,1) 1; }
+}
+
+@media (max-width: 900px) {
+  .content { gap: 22px 28px; }
+  .identity { grid-column: span 6; }
+  .routes { grid-column: span 6; }
+  .profiles { grid-column: 7 / span 6; }
+  .bottom { grid-template-columns: 1fr auto; }
+  .bottom > span:nth-child(2) { grid-column: 1; }
+}
+
+@media (max-width: 700px) {
+  .ridgeScene { height: 122px; }
+  .content,.bottom { width: calc(100% - 40px); }
+  .content { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 22px 0 26px; }
+  .identity,.routes,.profiles { grid-column: 1; }
+  .routes,.profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px 12px; }
+  .summary { max-width: 48ch; font-size: 14px; }
+  .bottom { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; padding: 5px 0; }
+  .bottom > span:nth-child(2) { grid-column: 1; }
+  .toTop { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+@media (max-width: 380px) {
+  .content,.bottom { width: calc(100% - 32px); }
+  .bottom { grid-template-columns: 1fr; gap: 3px; padding: 9px 0; }
+  .bottom > span:nth-child(2),.toTop { grid-column: 1; grid-row: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routes a,.profiles a,.emailButton,.toTop .risingLeaf { transition: none; animation: none !important; }
+  .ridgeLine { animation: none !important; stroke-dashoffset: 0; }
+}
+
+@media print {
+  .artFrame { display: none; }
+  .footer { background: #fff; }
+  .content,.bottom { width: 100%; }
+}

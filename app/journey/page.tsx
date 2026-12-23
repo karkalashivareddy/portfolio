@@ -1,46 +1,55 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import styles from "./journey.module.css";
+import Scene from "../../components/living/Scene";
 import { timeline } from "../../data/timeline";
+import styles from "./journey.module.css";
 
 export const metadata: Metadata = {
   title: "Journey",
-  description: "A factual trajectory through Karkala Shiva Reddy's public projects, coursework and coding practice.",
+  description: "A dated trail through Karkala Shiva Reddy’s public projects, coursework, and coding practice.",
   alternates: { canonical: "/journey" },
 };
 
-// Dated milestones form this route's evidence trail. Undated platform
-// snapshots belong on /coding, where their source and as-of date are visible.
-const datedTimeline = timeline.filter((entry) => entry.date !== "Ongoing");
+const entries = timeline.filter((entry) => entry.date !== "Ongoing" && entry.title !== "GitHub account created");
 
 export default function JourneyPage() {
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <div>
-          <p className={styles.kicker}>07 / Journey · dated work and learning</p>
-          <h1 className={styles.title}>The path<br /><i>leaves traces.</i></h1>
+        <div className={styles.headCopy}>
+          <p className={styles.kicker}>A dated record of learning and building</p>
+          <h1 className={styles.title}>The work<br /><em>so far.</em></h1>
+          <p className={styles.dek}>Coursework and personal projects, with dates and sources. These milestones describe public artifacts, not professional employment.</p>
         </div>
-        <div>
-          <div className={styles.count} aria-hidden="true">{String(datedTimeline.length).padStart(2, "0")}</div>
-          <p className={styles.dek}>A factual trajectory through public repositories and coursework. These dates describe what was built or learned, not professional employment. Coding figures have their own source and as-of date.</p>
-        </div>
+        <Scene className={styles.heroScene}>
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/assets/scenes/journey/journey-mobile.webp" />
+            <Image src="/assets/scenes/journey/journey-desktop.webp" alt="A winding mountain trail seen from above, marked by small stones" fill sizes="(max-width: 700px) 100vw, 48vw" priority />
+          </picture>
+          <span className={`${styles.mist} amb drift`} aria-hidden="true" />
+        </Scene>
       </header>
-      <section className={styles.rail} aria-label="Dated engineering and learning milestones">
-        {datedTimeline.map((entry, index) => (
-          <article
-            className={`${styles.entry} ${index === 0 ? styles.origin : ""} ${index === datedTimeline.length - 1 ? styles.latest : ""}`}
-            key={`${entry.date}-${entry.title}`}
-          >
-            <span className={styles.date}>{entry.date}<span aria-hidden="true"> / {String(index + 1).padStart(2, "0")}</span></span>
-            <div><h2>{entry.title}</h2><p>{entry.detail}</p></div>
-            <small className={styles.meta}>{entry.kind}<br />{entry.source}</small>
-          </article>
-        ))}
-      </section>
+
+      <Scene className={styles.trailScene}>
+        <section className={styles.rail} aria-label="Dated engineering and learning milestones">
+          <svg className={styles.trail} viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M12 0 C18 8 6 12 12 20 S18 32 12 40 S6 52 12 60 S18 72 12 80 S6 92 12 100" pathLength="100" />
+          </svg>
+          {entries.map((entry) => (
+            <article className={styles.entry} key={`${entry.date}-${entry.title}`}>
+              <span className={styles.marker} aria-hidden="true" />
+              <time className={styles.date}>{entry.date}</time>
+              <div className={styles.entryBody}><h2>{entry.title}</h2><p>{entry.detail}</p></div>
+              <p className={styles.meta}><span>{entry.kind}</span><span>{entry.source}</span></p>
+            </article>
+          ))}
+        </section>
+      </Scene>
+
       <footer className={styles.end}>
-        <span>Academic work · public artifacts · ongoing practice</span>
-        <Link href="/projects">Explore the projects ↗</Link>
+        <p>Next: connect the trail of work to the projects themselves.</p>
+        <Link href="/projects">Explore projects <span aria-hidden="true">↗</span></Link>
       </footer>
     </div>
   );

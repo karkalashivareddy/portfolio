@@ -1,0 +1,112 @@
+{
+  "title": "Hybrid 09 + 10 site-wide original concept artwork",
+  "artwork_disclosure": "All images in this manifest are original concept artwork generated for visual atmosphere. They are not screenshots, demonstrations, proof of implemented functionality, or evidence of real project interfaces.",
+  "generation_tool": "OpenAI ImageGen",
+  "assets": [
+    {
+      "id": "contact-horizon-desktop",
+      "role": "Home Contact horizon and /contact route desktop landscape",
+      "concept_only": true,
+      "source": {
+        "path": "docs/design/hybrid-09-10/artwork-source/contact-horizon-desktop.png",
+        "tool_output_file": "exec-ce259740-e9cc-4fa5-9391-8fbfbcf34166.png",
+        "dimensions_px": [
+          1586,
+          992
+        ],
+        "bytes": 2490812
+      },
+      "optimized": {
+        "path": "public/assets/portfolio/hybrid-09-10/contact-horizon-desktop.webp",
+        "format": "WebP",
+        "dimensions_px": [
+          1400,
+          875
+        ],
+        "bytes": 97816,
+        "crop_guidance": "Use as a 16:10 cover image. Keep the right-side path and cobalt tree visible; preserve the broad pale left and upper field for live contact copy. Center crop is safe at the supplied 16:10 ratio."
+      },
+      "exact_prompt": "Wide 16:10 original editorial landscape artwork for the closing Contact horizon of a refined minimal software-engineering portfolio. Layered coastal mountains recede into pale lavender and paper-white mist. A narrow stone trail gently leads toward a calm low sunrise/horizon with soft coral light. One subtle cobalt-blue tree silhouette on a distant ridge, restrained and memorable, elegant painterly print texture, refined architectural composition, generous quiet negative space on the left and middle for live contact text. Soft atmospheric perspective, premium editorial art direction. No person, no text, no letters, no logos, no interface, no buildings, no dramatic storm."
+    },
+    {
+      "id": "contact-horizon-mobile",
+      "role": "Home Contact horizon and /contact route mobile landscape",
+      "concept_only": true,
+      "source": {
+        "path": "docs/design/hybrid-09-10/artwork-source/contact-horizon-mobile.png",
+        "tool_output_file": "exec-1c44d9d6-8634-42bd-9b55-93152877707f.png",
+        "dimensions_px": [
+          1122,
+          1402
+        ],
+        "bytes": 2401174
+      },
+      "optimized": {
+        "path": "public/assets/portfolio/hybrid-09-10/contact-horizon-mobile.webp",
+        "format": "WebP",
+        "dimensions_px": [
+          700,
+          875
+        ],
+        "bytes": 48788,
+        "crop_guidance": "Use this purpose-generated 4:5 portrait composition at mobile breakpoints. Keep sunrise, tree and central stone trail in frame; use a top-left or upper overlay for copy, where the sky is quiet. Avoid cropping to a wide desktop aspect ratio."
+      },
+      "exact_prompt": "Portrait 4:5 original editorial Contact horizon artwork. Layered coastal mountain ridges step into pale lavender and paper-white mist from foreground to a calm sunrise/horizon. A narrow stone trail begins low in the frame and leads gently toward the horizon, with one subtle cobalt-blue tree silhouette on a distant slope. Soft coral sunrise glow, generous clear quiet space in upper half for live text, painterly premium print texture, matching a refined minimal portfolio. No person, no text, letters, logos, interface, buildings or storm."
+    },
+    {
+      "id": "engineering-coast-desktop",
+      "role": "Home Coding & GitHub strip desktop artwork",
+      "concept_only": true,
+      "source": {
+        "path": "docs/design/hybrid-09-10/artwork-source/engineering-coast-desktop.png",
+        "tool_output_file": "exec-1e8709da-d954-43b4-9c0f-9c228f349c62.png",
+        "dimensions_px": [
+          1586,
+          992
+        ],
+        "bytes": 2503139
+      },
+      "optimized": {
+        "path": "public/assets/portfolio/hybrid-09-10/engineering-coast-desktop.webp",
+        "format": "WebP",
+        "dimensions_px": [
+          1400,
+          875
+        ],
+        "bytes": 107260,
+        "crop_guidance": "Use as a 16:10 cover image. Left half is intentionally low-detail deep navy for live strip copy; keep the beacon and cobalt water reflection in the right half. The default centered crop at 16:10 retains both focal areas."
+      },
+      "exact_prompt": "Wide 16:10 premium deep-navy coastal engineering artwork for a refined portfolio's Coding and GitHub strip. Quiet dark ocean under a twilight horizon, sculpted stone cliff and layered coastal mountains, one restrained cobalt signal reflection running across the water from a small abstract shore beacon, elegant atmospheric printmaking texture, sophisticated navy and indigo with tiny cobalt and warm horizon accents, rich shadows and quiet visual depth. Keep the left half atmospheric and uncluttered for a coding-content panel. No code symbol, no text, letters, numbers, UI, charts, logos, laptop or people."
+    },
+    {
+      "id": "hero-mobile-cover-optimized",
+      "role": "Responsive mobile crop for the homepage landscape hero",
+      "concept_only": true,
+      "source": {
+        "path": "public/assets/portfolio/hybrid-09-10/mobile-hero.webp",
+        "dimensions_px": [
+          933,
+          1400
+        ],
+        "bytes": 218452,
+        "note": "Existing original mobile ImageGen artwork; retained unchanged."
+      },
+      "optimized": {
+        "path": "public/assets/portfolio/hybrid-09-10/mobile-hero-cover.webp",
+        "format": "WebP",
+        "dimensions_px": [
+          780,
+          600
+        ],
+        "bytes": 47662,
+        "crop_guidance": "Centre crop matches the live 390x300 mobile hero frame. The climber, cobalt tree, ridge and ascending path remain visible."
+      },
+      "prompt": "Existing generated mobile hero artwork, cropped and WebP-optimized for its mobile hero frame; no compositional additions."
+    }
+  ],
+  "verification": {
+    "inspection": "Final8 production screenshots were visually reviewed at desktop, 390px and 320px widths. The mobile cover retains the tree, hiker, ridge and ascending path without text overlap.",
+    "optimization": "The dedicated mobile cover is 47,662 bytes at 780x600, down from the 218,452-byte 933x1400 source. The desktop and mobile hero are selected by one responsive picture element so only the matching asset is fetched.",
+    "limitations": "Chromium local production captures only; cross-browser and physical-device visual checks remain pending."
+  }
+}

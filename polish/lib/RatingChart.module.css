@@ -1,0 +1,13 @@
+.chart { margin: 0; }
+.readout { font-size: 1rem; margin: 0 0 12px; } .readout strong { font-size: 2rem; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.chart line { stroke: #dfe0ea; }
+.chart text { fill: #4a4d5a; font-size: 13px; text-anchor: end; }
+.area { fill: #2740d9; opacity: .07; }
+.line { fill: none; stroke: #2740d9; stroke-width: 2.5; stroke-linejoin: round; }
+.chart circle { fill: #f9f9fc; stroke: #2740d9; stroke-width: 2.5; cursor: pointer; transition: r .2s, fill .2s; }
+.chart circle:hover, .chart circle:focus-visible { fill: #2740d9; outline: none; }
+.wipe { transform-origin: left; transition: transform 1.4s cubic-bezier(.45, .05, .35, 1); }
+.chart[data-state="waiting"] .wipe { transform: scaleX(0); }
+@media print { .wipe { transform: none !important; } }

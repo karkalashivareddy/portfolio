@@ -1,0 +1,35 @@
+/* Import once from app/globals.css */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-wind: cubic-bezier(.45, .05, .35, 1);
+  --t-micro: 160ms; --t-ui: 320ms; --t-reveal: 700ms; --stagger: 70ms;
+}
+.ink-rule { height: 1.5px; background: var(--cobalt, #2740d9); transform-origin: left; }
+.mist { position: absolute; inset: auto -10% 0; height: 180px; pointer-events: none;
+  background: radial-gradient(60% 70% at 30% 70%, #fff 0, transparent 70%),
+              radial-gradient(50% 60% at 75% 80%, #ece9fbcc 0, transparent 70%); }
+.sway { transform-origin: 50% 100%; }
+.lift { transition: transform var(--t-ui) var(--ease-out); }
+.lift .art { transition: transform var(--t-ui) var(--ease-out); }
+.lift:hover, .lift:focus-within { transform: translateY(-4px); }
+.lift:hover .art, .lift:focus-within .art { transform: scale(1.03); }
+button:active, .button:active { transform: scale(.98); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mist { animation: mist 18s ease-in-out infinite alternate; }
+  .sway { animation: sway 5.5s var(--ease-wind) infinite alternate; }
+  @supports (animation-timeline: view()) {
+    /* animation-timeline must come AFTER the animation shorthand */
+    .reveal { animation: rise 1ms var(--ease-out) both; animation-timeline: view(); animation-range: entry 10% entry 60%; }
+    .ink-rule { animation: draw 1ms linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+html[data-motion="paused"] .mist, html[data-motion="paused"] .sway { animation-play-state: paused; }
+
+@keyframes mist { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.6deg); } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }

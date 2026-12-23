@@ -1,0 +1,17 @@
+/* Import from app/globals.css. Scroll effects are extras: without support, content simply shows. */
+.stack > * { position: sticky; top: calc(88px + var(--i, 0) * 18px); }        /* cards pile up as you scroll */
+.progress { position: fixed; inset: 72px 0 auto; height: 2px; background: var(--accent, #2740d9); transform-origin: left; transform: scaleX(0); z-index: 5; }
+.linkline { background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat; transition: background-size .3s cubic-bezier(.22,1,.36,1); }
+.linkline:hover, .linkline:focus-visible { background-size: 100% 1.5px; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* animation-timeline must come AFTER the animation shorthand */
+    .progress { animation: grow 1ms linear both; animation-timeline: scroll(root); }
+    .parallax { animation: parallax 1ms linear both; animation-timeline: view(); }
+    .zoom-in { animation: zoom 1ms linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+  }
+}
+@media (max-width: 800px) { .stack > * { position: static; } }
+@keyframes grow { to { transform: scaleX(1); } }
+@keyframes parallax { from { translate: 0 36px; } to { translate: 0 -36px; } }
+@keyframes zoom { from { scale: 1.08; } to { scale: 1; } }

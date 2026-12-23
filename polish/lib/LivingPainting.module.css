@@ -1,0 +1,7 @@
+/* Soft paper edge instead of hard rounded rectangles */
+.box { position: relative; width: 100%; overflow: hidden;
+  -webkit-mask: radial-gradient(closest-side, #000 80%, transparent) 50% / 116% 120%;
+          mask: radial-gradient(closest-side, #000 80%, transparent) 50% / 116% 120%; }
+.box img, .layers { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.layers canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
+.layers[data-ready="true"] canvas { opacity: 1; }

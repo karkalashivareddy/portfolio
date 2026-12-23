@@ -1,123 +1,88 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
 import type { CodingSnapshot } from "../../lib/types";
 import { codingPlatformsUrl, CODECHEF_HISTORY_LAST, codechefRatingHistory } from "../../data/coding";
 import styles from "./CodingRoute.module.css";
 import CodingTerrain from "./CodingTerrain";
-import LivingTreeRig from "../hybrid/living/tree/LivingTreeRig";
+import Scene from "../living/Scene";
 
 export default function CodingRouteLive({ snapshot }: { snapshot: CodingSnapshot }) {
-  const plotRef = useRef<HTMLDivElement>(null);
+  const [activePoint, setActivePoint] = useState<number | null>(null);
   const fetchedAt = snapshot.meta.fetchedAt;
   const dated = snapshot.meta.origin === "snapshot" || !fetchedAt;
   const recordDate = snapshot.aggregate.asOf;
-  const retrievedDay = fetchedAt ? new Date(fetchedAt).toISOString().slice(0, 10) : "unavailable";
   const fetchedDate = fetchedAt
     ? new Date(fetchedAt).toLocaleDateString("en", { dateStyle: "medium", timeZone: "UTC" })
     : "unavailable";
   const freshnessLabel = dated
-    ? `Stored Codolio fallback · dated ${recordDate} · stale`
+    ? `Stored Codolio fallback · dated ${recordDate}`
     : snapshot.meta.status === "stale" || snapshot.meta.status === "very-stale" || snapshot.meta.status === "unavailable"
-      ? `Cached Codolio response · last retrieved ${fetchedDate} UTC · stale; platform dates unknown`
-      : `Retrieved from Codolio · ${fetchedDate} UTC · platform dates unknown`;
-  const chartCoordinates = codechefRatingHistory.map((item, index) => ({
-    x: (index / (codechefRatingHistory.length - 1)) * 100,
+      ? `Cached Codolio response · retrieved ${fetchedDate} UTC; platform dates unknown`
+      : `Retrieved from Codolio · ${fetchedDate} UTC; platform dates unknown`;
+  const ratingMonth = (date: string) => {
+    const match = date.match(/^([A-Za-z]{3}) (\d{4})$/);
+    if (!match) return 0;
+    const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].indexOf(match[1]);
+    return Date.UTC(Number(match[2]), Math.max(month, 0));
+  };
+  const historyStart = ratingMonth(codechefRatingHistory[0].date);
+  const historySpan = ratingMonth(CODECHEF_HISTORY_LAST.date) - historyStart;
+  const chartCoordinates = codechefRatingHistory.map((item) => ({
+    x: historySpan > 0 ? ((ratingMonth(item.date) - historyStart) / historySpan) * 100 : 0,
     y: 100 - ((item.rating - 600) / 900) * 78 - 8,
     ...item,
   }));
   const points = chartCoordinates.map(({ x, y }) => `${x},${y}`).join(" ");
-
-  useEffect(() => {
-    const plot = plotRef.current;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const observers: IntersectionObserver[] = [];
-    const stopObservers = () => {
-      observers.forEach((observer) => observer.disconnect());
-      observers.length = 0;
-    };
-    const observeOnce = (element: HTMLElement | null, attr: string) => {
-      if (!element || reduced.matches || !("IntersectionObserver" in window)) return;
-      element.dataset[attr] = "false";
-      const observer = new IntersectionObserver(([entry]) => {
-        element.dataset[attr] = String(Boolean(entry?.isIntersecting));
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-      observer.observe(element);
-      observers.push(observer);
-    };
-    observeOnce(plot, "motionActive");
-    if (plot) plot.dataset.motionReady = String(!reduced.matches && "IntersectionObserver" in window);
-    const onMotionPreference = () => {
-      if (reduced.matches) {
-        stopObservers();
-        if (plot) {
-          delete plot.dataset.motionReady;
-          delete plot.dataset.motionActive;
-        }
-      } else {
-        stopObservers();
-        observeOnce(plot, "motionActive");
-        if (plot) plot.dataset.motionReady = String("IntersectionObserver" in window);
-      }
-    };
-    reduced.addEventListener("change", onMotionPreference);
-    return () => {
-      stopObservers();
-      reduced.removeEventListener("change", onMotionPreference);
-      if (plot) {
-        delete plot.dataset.motionReady;
-        delete plot.dataset.motionActive;
-      }
-    };
-  }, []);
+  const selected = activePoint === null ? null : chartCoordinates[activePoint];
 
   return <div className={styles.exhibit}>
     <header className={styles.hero}>
-      <div className={styles.heroTop}><span>CODING RECORD / PRACTICE</span><span>CODOLIO RESPONSE · RETRIEVED {fetchedAt ? `${fetchedDate} UTC` : "DATE UNAVAILABLE"}</span></div>
-      <div className={styles.heroBody}>
+      <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>COMPETITIVE PROGRAMMING</p>
-          <h1>Practice<br/><i>leaves a trace.</i></h1>
-          <p className={styles.intro}>A public record of problem solving and contest practice.</p>
-          <div className={styles.freshness}>
-            <span className={styles.freshnessStatus} data-record-origin={snapshot.meta.origin ?? "api"} data-record-status={snapshot.meta.status} data-source-as-of={recordDate} data-retrieved-day={retrievedDay} data-fetched-at={fetchedAt ?? ""}>{freshnessLabel}</span>
-            <a href={codingPlatformsUrl} target="_blank" rel="noopener noreferrer">All coding profiles <ArrowUpRight size={14}/></a>
-          </div>
+          <p className={styles.eyebrow}>Coding practice</p>
+          <h1>Practice<br /><i>over time.</i></h1>
+          <p className={styles.intro}>Platform records and a dated CodeChef contest series, with each platform’s own scale kept separate.</p>
+          <p className={styles.freshness} data-record-status={snapshot.meta.status} data-fetched-at={fetchedAt ?? undefined} data-retrieved-day={fetchedAt ? new Date(fetchedAt).toISOString().slice(0, 10) : undefined} data-source-as-of={recordDate}><span aria-hidden="true" />{freshnessLabel}</p>
+          <a className={styles.profileLink} href={codingPlatformsUrl} target="_blank" rel="noreferrer">All coding profiles <ArrowUpRight size={16} /></a>
         </div>
-        <LivingTreeRig className={styles.foliageGrowth} label="Cobalt mountain tree with source-attached foliage formation and reversible canopy growth" fit="contain" objectPosition={[0.5, 0.5]} mobileFit="cover" mobileObjectPosition={[0.5, 0.08]} canvasBackground="#f8f9fc" />
+        <Scene className={styles.stairScene}>
+          <picture className={styles.stairPainting}>
+            <source media="(max-width: 760px)" srcSet="/assets/scenes/coding/coding-mobile-ascent.webp" />
+            <img className="layer" src="/assets/scenes/coding/coding-desktop-ascent.webp" alt="Concept painting of a stone stairway marked by cairns and cobalt flags, rising through a pale mountain ridge" width="1200" height="800" fetchPriority="high" style={{ "--depth": "5px" } as React.CSSProperties} />
+          </picture>
+          <span className={`${styles.climber} amb`} aria-hidden="true" />
+        </Scene>
       </div>
-      <div className={styles.totalField}>
-        <span className={styles.totalLabel}>SNAPSHOT SCOPE</span>
-        <div className={styles.totalReadout}><strong>{String(snapshot.platforms.length).padStart(2, "0")}</strong><span>platform<br/>profiles</span></div>
-        <p>Counts can overlap. Ratings use platform-specific scales.</p>
-      </div>
-      <a className={styles.scrollCue} href="#coding-platform-records">READ THE RECORD <ArrowDownRight size={15}/></a>
+      <a className={styles.scrollCue} href="#platform-records">Read the platform records <ArrowDown size={15} /></a>
     </header>
 
-    <CodingTerrain platforms={snapshot.platforms} asOf={recordDate} />
+    <div className={styles.main}>
+      <section className={styles.platformSection} id="platform-records" aria-labelledby="platform-title" aria-label="Practice, recorded.">
+        <div className={styles.sectionHead}><p className={styles.eyebrow}>Dated source snapshot</p><h2 id="platform-title">Five platform records.</h2></div>
+        <CodingTerrain platforms={snapshot.platforms} asOf={recordDate} />
+      </section>
 
-    <section className={styles.trajectory} aria-labelledby="trajectory-title">
-      <div className={styles.sectionHead}>
-        <p className={styles.eyebrow}>CODECHEF / RECORDED SERIES</p>
-        <h2 id="trajectory-title">Time, made<br/><i>computable.</i></h2>
-        <p>The CodeChef contest series ends August 2026. Codolio returned the platform records above on {snapshot.aggregate.asOf}; platform-specific update dates are unavailable.</p>
-      </div>
-      <figure ref={plotRef} className={styles.plot} data-motion-ready="false" data-motion-active="true">
-        <div className={styles.plotGrid} aria-hidden="true">
-          {[1500, 1200, 900, 600].map((rating, index) => <i key={rating} style={{ top: `${14 + index * 26}%` }}><span>{rating.toLocaleString("en-US")}</span></i>)}
+      <section className={styles.trajectory} aria-labelledby="trajectory-title">
+        <div className={styles.chartIntro}><div><p className={styles.eyebrow}>CodeChef · recorded series</p><h2 id="trajectory-title">Contest rating,<br /><i>by milestone.</i></h2></div><p>The history shown ends at Starters 254 in August 2026. Current profile ratings above come from the separately dated Codolio response.</p></div>
+        <figure className={styles.plot}>
+          <div className={styles.plotGrid} aria-hidden="true">{[1500, 1200, 900, 600].map((rating, index) => <i key={rating} style={{ top: `${14 + index * 26}%` }}><span>{rating.toLocaleString("en-US")}</span></i>)}</div>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={`CodeChef contest rating in points across ${codechefRatingHistory.length} recorded milestones, from ${codechefRatingHistory[0].rating} in ${codechefRatingHistory[0].date} to ${CODECHEF_HISTORY_LAST.rating} in ${CODECHEF_HISTORY_LAST.date}`}>
+            <polyline pathLength="1" points={points} />
+          </svg>
+          <div className={styles.pointButtons} aria-label="Select a CodeChef rating milestone">{chartCoordinates.map((point, index) => <button key={point.contest} type="button" aria-label={`${point.contest}, ${point.date}, rating ${point.rating}`} aria-pressed={activePoint === index} onFocus={() => setActivePoint(index)} onMouseEnter={() => setActivePoint(index)} onClick={() => setActivePoint(activePoint === index ? null : index)} style={{ left: `${point.x}%`, top: `${point.y}%` }}><span>{point.rating}</span></button>)}</div>
+          {selected && <output className={styles.chartTooltip} aria-live="polite">{selected.contest} · {selected.date} · {selected.rating.toLocaleString("en-US")} points</output>}
+          <div className={styles.plotEnds} aria-hidden="true"><span>{codechefRatingHistory[0].rating}<small>{codechefRatingHistory[0].date}</small></span><span>{CODECHEF_HISTORY_LAST.rating}<small>{CODECHEF_HISTORY_LAST.date}</small></span></div>
+          <figcaption>CodeChef contest rating, points. Select a point for its event and value; horizontal positions use the recorded month.</figcaption>
+        </figure>
+        <div className={styles.tableWrap} tabIndex={0} aria-label="Scrollable table of CodeChef rating milestones">
+          <table><caption>Recorded CodeChef rating milestones</caption><thead><tr><th scope="col">Contest</th><th scope="col">Date</th><th scope="col">Rating points</th></tr></thead><tbody>{codechefRatingHistory.map((point) => <tr key={point.contest}><th scope="row">{point.contest}</th><td>{point.date}</td><td>{point.rating.toLocaleString("en-US")}</td></tr>)}</tbody></table>
         </div>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={`CodeChef contest rating in points across ${codechefRatingHistory.length} recorded milestones, from ${codechefRatingHistory[0].rating} in ${codechefRatingHistory[0].date} to ${CODECHEF_HISTORY_LAST.rating} in ${CODECHEF_HISTORY_LAST.date}`}>
-          <polyline pathLength="1" points={points}/>
-        </svg>
-        <div className={styles.pointMarkers} aria-hidden="true">{chartCoordinates.map((point) => <i key={point.contest} style={{ left: `${point.x}%`, top: `${point.y}%` }} />)}</div>
-        <div className={styles.plotEnds}><span>{codechefRatingHistory[0].rating}<small>{codechefRatingHistory[0].date}</small></span><span>{CODECHEF_HISTORY_LAST.rating}<small>{CODECHEF_HISTORY_LAST.date}</small></span></div>
-        <figcaption>CodeChef contest rating · points; source milestones are listed below.</figcaption>
-      </figure>
-      <ol className={styles.milestones} tabIndex={0} aria-label="Horizontally scrollable recorded CodeChef contest milestones">{codechefRatingHistory.map((point) => <li key={point.contest}><b>{point.rating}</b><span>{point.contest}</span></li>)}</ol>
-    </section>
+      </section>
 
-    <footer className={styles.footer}><p>THE PRACTICE IS THE METHOD.</p><Link href="/projects">See the systems built from it <ArrowUpRight size={16}/></Link></footer>
+      <section className={styles.practiceNote} aria-labelledby="next-step-title"><div><p className={styles.eyebrow}>Practice applied</p><h2 id="next-step-title">From problem solving<br />to working systems.</h2><p>LogInsight applies algorithms to trace analysis. Its case study shows the implemented path and the limits of the current project.</p></div><Link href="/projects/loginsight-analyzer">Explore LogInsight <ChevronRight size={17} /></Link></section>
+    </div>
   </div>;
 }

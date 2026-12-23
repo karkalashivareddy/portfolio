@@ -1,0 +1,43 @@
+.scene {
+  position: relative;
+  overflow: clip;
+  --px: 0;
+  --py: 0;
+}
+
+.scene .layer {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  pointer-events: none;
+  translate: calc(var(--px, 0) * var(--depth, 0px)) calc(var(--py, 0) * var(--depth, 0px));
+  transition: translate 500ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.scene .amb { animation-play-state: paused !important; }
+.scene[data-live="true"] .amb { animation-play-state: running !important; }
+html[data-motion="paused"] *,
+html[data-page-visible="false"] * { animation-play-state: paused !important; }
+html[data-motion="paused"] .scene .amb,
+html[data-page-visible="false"] .scene .amb { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene .drift { animation: scene-drift 18s ease-in-out infinite alternate; }
+  .scene .sway { animation: scene-sway 6s cubic-bezier(.45, .05, .35, 1) infinite alternate; transform-origin: 50% 100%; }
+  .scene .swing { animation: scene-swing 7s ease-in-out infinite alternate; transform-origin: 50% 0; }
+  .scene .glow { animation: scene-glow 3.2s ease-in-out infinite alternate; }
+  .scene .flow { stroke-dasharray: 6 8; animation: scene-flow 2.4s linear infinite; }
+}
+
+@keyframes scene-drift { from { transform: translateX(-2%); } to { transform: translateX(2%); } }
+@keyframes scene-sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.6deg); } }
+@keyframes scene-swing { from { transform: rotate(-.4deg); } to { transform: rotate(.4deg); } }
+@keyframes scene-glow { from { opacity: .55; } to { opacity: 1; } }
+@keyframes scene-flow { to { stroke-dashoffset: -28; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene .layer { transition: none; translate: none; }
+  .scene .amb { animation: none !important; }
+}

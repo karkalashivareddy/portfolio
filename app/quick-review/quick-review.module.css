@@ -21,8 +21,20 @@
   padding: clamp(28px, 4.6vw, 64px);
   background: var(--surface);
   border: 1px solid rgb(49 60 58 / 8%);
-  box-shadow: 0 24px 70px rgb(36 42 39 / 8%);
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 18px 52px rgb(36 42 39 / 7%);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet { animation: brief-arrive 520ms cubic-bezier(.22, 1, .36, 1) both; }
+}
+
+@keyframes brief-arrive {
+  from { opacity: .72; translate: 0 9px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+:global(html[data-motion="paused"]) .sheet { animation: none; }
 
 .page a {
   color: inherit;
@@ -60,8 +72,9 @@
   margin: 0;
   color: var(--muted);
 }
+.saplingMark { display: inline-flex; align-items: center; justify-content: center; color: var(--accent); }
 
-.eyebrow span:last-child {
+.eyebrow span:nth-child(2) {
   color: var(--accent);
   text-align: right;
 }
@@ -174,14 +187,39 @@
 }
 
 .profileRail {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 25px;
+  padding-left: 13px;
+}
+
+.profileRail::before {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 2px;
+  width: 1px;
+  background: linear-gradient(var(--accent), rgb(23 50 158 / 12%));
+  content: "";
 }
 
 .detailBlock {
+  position: relative;
   padding-top: 11px;
   border-top: 1px solid var(--rule);
+}
+
+.detailBlock::before {
+  position: absolute;
+  top: -4px;
+  left: -15px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  content: "";
 }
 
 .detailBlock h2 {
@@ -258,12 +296,24 @@
 }
 
 .projectList {
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.projectList::before {
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 14px;
+  width: 1px;
+  background: linear-gradient(var(--accent) 0 14%, rgb(23 50 158 / 24%) 14% 100%);
+  content: "";
+}
+
 .project {
+  position: relative;
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
   gap: 13px;
@@ -273,11 +323,25 @@
 }
 
 .projectIndex {
-  padding-top: 2px;
+  z-index: 1;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  align-self: start;
+  border: 1px solid #bcc7ed;
+  border-radius: 50%;
+  background: var(--surface);
   color: var(--accent);
   font-family: var(--font-mono, "Courier New", monospace);
   font-size: 12px;
   font-weight: 700;
+}
+
+.projectIndexLead {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
 }
 
 .projectType {
@@ -431,6 +495,8 @@
 @media print {
   @page { size: A4; margin: 13mm 14mm; }
 
+  :global(body:has(.quick-review) .living-nav-wrap) { display: none !important; }
+
   .page {
     min-height: 0;
     padding: 0;
@@ -447,6 +513,7 @@
     padding: 0;
     border: 0;
     box-shadow: none;
+    animation: none;
   }
 
   .intro { padding: 0 0 12pt; }
@@ -457,6 +524,7 @@
   .contactBar { gap: 12pt; margin-top: 12pt; }
   .contactBar a { min-height: 0; padding: 0; border: 0; background: transparent; font-size: 9pt; }
   .contactBar button, .printNote { display: none !important; }
+  .saplingMark { display: none !important; }
   .bodyGrid { grid-template-columns: 132pt minmax(0, 1fr); gap: 20pt; padding: 17pt 0; }
   .profileRail { gap: 13pt; }
   .detailBlock { padding-top: 7pt; }
@@ -468,8 +536,10 @@
   .sectionHeading { margin-bottom: 8pt; }
   .sectionHeading h2 { font-size: 23pt; }
   .allWork { min-height: 0; font-size: 8pt; }
+  .projectList::before { left: 10pt; }
   .project { grid-template-columns: 20pt minmax(0, 1fr); gap: 7pt; padding: 9pt 0; }
   .projectIndex, .projectType { font-size: 7.5pt; }
+  .projectIndex { width: 20pt; height: 20pt; }
   .project h3 { margin-bottom: 4pt; font-size: 14pt; }
   .projectSummary { font-size: 9pt; line-height: 1.4; }
   .tags { gap: 3pt; margin: 5pt 0; }
