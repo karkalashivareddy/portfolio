@@ -7,6 +7,7 @@ export type ArchitectRigV20 = {
   setState: (progress: number, time: number) => void;
   setInspectionLighting: (amount: number) => void;
   getShellSeparation: () => number;
+  getSignalProgress: () => number;
   dispose: () => void;
 };
 
@@ -107,7 +108,7 @@ export function createArchitectRigV20(): ArchitectRigV20 {
     cassette, 0.72, "beveled-graphite-compute-cassette", lowerAssembly, [0, 0.08, -0.38],
   );
   mesh(lowerAssembly, new RoundedBoxGeometry(1.42, 0.48, 0.055, 4, .035), graphite, "cassette-front-plate-with-machined-radius", [0, 0.11, 0.395]);
-  mesh(lowerAssembly, new RoundedBoxGeometry(0.92, 0.24, 0.045, 3, .02), cassette, "cassette-recessed-service-panel", [0.08, 0.13, 0.435]);
+  const servicePanel = mesh(lowerAssembly, new RoundedBoxGeometry(0.92, 0.24, 0.045, 3, .02), cassette, "cassette-recessed-service-panel", [0.08, 0.13, 0.435]);
   for (const x of [-.62,.62]) for (const y of [-.16,.16]) {
     mesh(lowerAssembly, new THREE.CylinderGeometry(.018,.018,.015,16), titanium, `cassette-fastener-${x}-${y}`, [x,y+.11,.429], [Math.PI/2,0,0]);
   }
@@ -120,13 +121,25 @@ export function createArchitectRigV20(): ArchitectRigV20 {
     hinge(lowerAssembly, `cassette-axle-${x}`, [x, 0.05, 0.01], 0.13);
     mesh(lowerAssembly, new THREE.CylinderGeometry(0.035, 0.035, 0.028, 14), copper, `hinge-pin-${x}`, [x, 0.05, 0.103], [Math.PI / 2, 0, 0]);
   }
-  addTrace(lowerAssembly, "one-internal-copper-data-route", [[-0.62, -0.2, 0.4], [-0.42, 0.28, 0.4], [0.25, 0.32, 0.4], [0.55, 0.2, 0.4]], copper, 0.014);
+  const dataRoute = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.62, -0.2, 0.4),
+    new THREE.Vector3(-0.42, 0.28, 0.4),
+    new THREE.Vector3(0.25, 0.32, 0.4),
+    new THREE.Vector3(0.55, 0.2, 0.4),
+  ]);
+  addTrace(lowerAssembly, "one-internal-copper-data-route", dataRoute.getPoints(24).map((point) => [point.x, point.y, point.z] as [number, number, number]), copper, 0.014);
+  const dataPulse = mesh(lowerAssembly, new THREE.SphereGeometry(0.064, 18, 12), indicator, "scroll-driven-runtime-inspection-pulse");
+  dataPulse.visible = false;
 
   const leftShell = add(lowerAssembly, new THREE.Group(), "port-articulated-porcelain-carapace");
   leftShell.position.set(-0.5, 0.28, 0.02);
-  shellShape([[-0.16, -0.2], [-0.66, -0.22], [-0.9, 0.03], [-0.72, 0.44], [-0.43, 0.68], [-0.1, 0.52], [0.02, 0.12]], ceramic, 0.22, "port-folded-shell-leaf", leftShell, [0, 0, -0.1]);
-  shellShape([[-0.35, -0.16], [-0.67, 0.03], [-0.54, 0.35], [-0.3, 0.5], [-0.2, 0.18]], ceramicShade, 0.025, "port-shell-underlay", leftShell, [0, 0, 0.11]);
-  addTrace(leftShell, "port-shell-copper-inlay", [[-0.75, 0.08, 0.16], [-0.6, 0.34, 0.16], [-0.37, 0.48, 0.16], [-0.13, 0.3, 0.16]], copper, 0.009);
+  // One broad, asymmetric mantle now bridges the compute bay into a single
+  // recognizable shell. It follows the left hinge; the smaller starboard leaf
+  // remains offset, so the instrument reads as a machine rather than a pair of
+  // detached plates when closed and when the cover opens for inspection.
+  shellShape([[-1.0, -0.2], [-0.79, -0.38], [-0.18, -0.34], [0.46, -0.16], [0.67, 0.08], [0.42, 0.36], [-0.04, 0.62], [-0.5, 0.78], [-0.86, 0.48]], ceramic, 0.24, "single-asymmetric-folded-porcelain-mantle", leftShell, [0, 0, -0.1]);
+  shellShape([[-0.72, -0.17], [-0.38, -0.2], [0.35, 0.0], [0.16, 0.25], [-0.28, 0.48], [-0.59, 0.49]], ceramicShade, 0.025, "mantle-recessed-inner-panel", leftShell, [0, 0, 0.13]);
+  addTrace(leftShell, "mantle-recessed-copper-conductor", [[-0.86, 0.02, 0.18], [-0.62, 0.32, 0.18], [-0.32, 0.51, 0.18], [0.05, 0.44, 0.18], [0.48, 0.15, 0.18]], copper, 0.011);
 
   const rightShell = add(lowerAssembly, new THREE.Group(), "starboard-articulated-porcelain-carapace");
   rightShell.position.set(0.76, 0.2, -0.05);
@@ -172,6 +185,21 @@ export function createArchitectRigV20(): ArchitectRigV20 {
   hinge(stabilizer, "stabilizer-contact-joint", [0.35, -0.1, 0], 0.052, copper);
   beam(stabilizer, "stabilizer-ground-foot", new THREE.Vector3(0.35, -0.1, 0), new THREE.Vector3(0.43, -0.42, 0.02), 0.26, 0.06, 0.08, graphite);
 
+  // A second, shorter inspection linkage gives the instrument a new asymmetry
+  // and a readable side profile. Both links share real pivots; this is the
+  // calibration arm that swings out during the Runtime inspection chapter.
+  const calibrationPivot = add(lowerAssembly, new THREE.Group(), "starboard-calibration-arm-pivot");
+  calibrationPivot.position.set(0.72, 0.26, -0.18);
+  hinge(calibrationPivot, "calibration-shoulder-pin", [0, 0, 0], 0.09, titaniumDark);
+  const calibrationLink = add(calibrationPivot, new THREE.Group(), "starboard-calibration-link");
+  beam(calibrationLink, "brushed-titanium-calibration-beam", new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.44, 0.24, 0), 0.36, 0.095, 0.12, titanium);
+  const calibrationElbow = add(calibrationLink, new THREE.Group(), "calibration-elbow-pivot");
+  calibrationElbow.position.set(0.43, 0.235, 0);
+  hinge(calibrationElbow, "calibration-elbow-pin", [0, 0, 0], 0.065, copper);
+  beam(calibrationElbow, "graphite-calibration-probe-link", new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.08, -0.31, 0.02), 0.24, 0.07, 0.085, graphite);
+  mesh(calibrationElbow, new RoundedBoxGeometry(0.2, 0.13, 0.12, 3, 0.025), cassette, "recessed-calibration-head", [0.09, -0.32, 0.02]);
+  mesh(calibrationElbow, new THREE.BoxGeometry(0.09, 0.018, 0.014), indicator, "calibration-head-signal-aperture", [0.11, -0.32, 0.087]);
+
   const initial = {
     leftX: leftShell.position.x,
     rightX: rightShell.position.x,
@@ -181,28 +209,51 @@ export function createArchitectRigV20(): ArchitectRigV20 {
     elbowZ: elbow.rotation.z,
     forearmZ: forearm.rotation.z,
     stabilizerZ: stabilizer.rotation.z,
+    calibrationZ: calibrationPivot.rotation.z,
+    calibrationElbowZ: calibrationElbow.rotation.z,
+    servicePanelZ: servicePanel.position.z,
+    servicePanelX: servicePanel.rotation.x,
   };
   let separation = 0;
-  const setState = (progress: number, time: number) => {
+  let signalProgress = 0;
+  const setState = (progress: number, _time: number) => {
+    void _time;
     const p = clamp(progress);
     const origin = smooth((p - 0.08) / 0.12) * (1 - smooth((p - 0.23) / 0.1));
     const logic = smooth((p - 0.22) / 0.1) * (1 - smooth((p - 0.38) / 0.1));
     const runtime = smooth((p - 0.36) / 0.1) * (1 - smooth((p - 0.56) / 0.12));
     const forge = smooth((p - 0.52) / 0.11) * (1 - smooth((p - 0.7) / 0.1));
     const dock = smooth((p - 0.7) / 0.12);
-    const open = 0.025 + origin * 0.11 + runtime * 0.16 + forge * 0.24 - dock * 0.23;
-    leftShell.position.x = initial.leftX - open * 0.65;
-    rightShell.position.x = initial.rightX + open * 0.78;
-    leftShell.rotation.z = initial.leftZ - open * 0.12;
-    rightShell.rotation.z = initial.rightZ + open * 0.1;
+    // Each carapace remains connected to its pivot and returns to its closed
+    // datum at the end. The former additive close term pushed both leaves past
+    // neutral, which made Beyond look like an unintended reverse opening.
+    const open = 0.015 + (origin * 0.2 + runtime * 0.62 + forge * 0.48) * (1 - dock);
+    // The two carapace leaves open away from their pinned edges. Their small
+    // angular movement and matched translation preserve the linked silhouette
+    // while exposing the cassette, instead of making the shell look detached.
+    leftShell.position.x = initial.leftX - open * 0.43;
+    rightShell.position.x = initial.rightX + open * 0.5;
+    leftShell.rotation.z = initial.leftZ - open * 0.48;
+    rightShell.rotation.z = initial.rightZ + open * 0.4;
+    // The recessed front plate slides out only during Runtime inspection, so
+    // the physical motion corresponds to exposing the compute cassette.
+    const service = smooth((p - 0.37) / 0.1) * (1 - smooth((p - 0.57) / 0.1));
+    servicePanel.position.z = initial.servicePanelZ + service * 0.24;
+    servicePanel.rotation.x = initial.servicePanelX + service * 0.1;
     const settle = smooth((p - 0.86) / 0.14);
-    upperArm.rotation.z = initial.armZ + origin * 0.05 - logic * 0.22 + runtime * 0.08 - forge * 0.15 + settle * 0.12 + Math.sin(time * 0.55) * 0.008;
+    upperArm.rotation.z = initial.armZ + origin * 0.05 - logic * 0.22 + runtime * 0.08 - forge * 0.15 + settle * 0.12;
     elbow.rotation.z = initial.elbowZ + logic * 0.35 + runtime * 0.12 - forge * 0.42 - dock * 0.08;
     forearm.rotation.z = initial.forearmZ - logic * 0.18 + runtime * 0.22 + forge * 0.31 + dock * 0.12;
-    stabilizer.rotation.z = initial.stabilizerZ + Math.sin(time * 0.36) * 0.018 + runtime * 0.08 - settle * 0.06;
+    stabilizer.rotation.z = initial.stabilizerZ + runtime * 0.08 - settle * 0.06;
+    calibrationPivot.rotation.z = initial.calibrationZ - origin * 0.12 + runtime * 0.42 - forge * 0.16 - dock * 0.14;
+    calibrationElbow.rotation.z = initial.calibrationElbowZ + runtime * 0.22 - forge * 0.18;
+    const traceActive = smooth((p - 0.22) / 0.075) * (1 - smooth((p - 0.525) / 0.075));
+    signalProgress = traceActive > 0.015 ? clamp((p - 0.22) / 0.305) : 0;
+    dataPulse.visible = traceActive > 0.015;
+    if (dataPulse.visible) dataPulse.position.copy(dataRoute.getPoint(signalProgress));
     const signal = 0.12 + origin * 0.12 + logic * 0.35 + runtime * 0.65 + forge * 0.44;
     copper.emissiveIntensity = signal;
-    indicator.emissiveIntensity = 0.35 + logic * 0.6 + runtime * 1.1 + forge * 0.75 + Math.sin(time * 1.8) * 0.05;
+    indicator.emissiveIntensity = 0.35 + logic * 0.6 + runtime * 1.1 + forge * 0.75;
     separation = Math.abs(leftShell.position.x - initial.leftX) + Math.abs(rightShell.position.x - initial.rightX);
   };
   // A focused inspection light reveals the same dark surfaces without changing
@@ -218,5 +269,5 @@ export function createArchitectRigV20(): ArchitectRigV20 {
     materials.forEach((material) => material.dispose());
   };
   setState(0, 0);
-  return { group: root, leftArm: forearm, setState, setInspectionLighting, getShellSeparation: () => separation, dispose };
+  return { group: root, leftArm: forearm, setState, setInspectionLighting, getShellSeparation: () => separation, getSignalProgress: () => signalProgress, dispose };
 }

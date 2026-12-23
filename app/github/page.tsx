@@ -4,8 +4,8 @@ import { getGithubSnapshot } from "../../lib/github";
 import { SITE_URL } from "../../lib/site";
 
 export const metadata: Metadata = {
-  title: "GitHub engineering archive",
-  description: "Inspect Karkala Shiva Reddy's public repositories, language labels and source links.",
+  title: "GitHub activity",
+  description: "Browse Karkala Shiva Reddy's public repositories, language labels and verified project source links.",
   ...(SITE_URL ? { alternates: { canonical: `${SITE_URL}/github` } } : {}),
   openGraph: { title: "GitHub engineering archive — Karkala Shiva Reddy", description: "Inspect the public repositories behind the portfolio.", type: "website" },
   twitter: { card: "summary", title: "GitHub engineering archive — Karkala Shiva Reddy", description: "Inspect the public repositories behind the portfolio." },

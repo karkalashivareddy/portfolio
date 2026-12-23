@@ -77,14 +77,19 @@ function metaFor(sync: {
 }
 
 async function fetchFromApi(): Promise<GithubSnapshot> {
+  // A public profile request must remain available when GitHub is slow or
+  // unreachable. Bound both upstream calls so the existing dated snapshot
+  // fallback can render instead of holding the route open indefinitely.
+  const signal = AbortSignal.timeout(8_000);
   const [userRes, repoRes] = await Promise.all([
     fetch(`https://api.github.com/users/${config.github.username}`, {
       headers: { Accept: "application/vnd.github+json", "User-Agent": "portfolio" },
       next: { revalidate: 900 },
+      signal,
     }),
     fetch(
       `https://api.github.com/users/${config.github.username}/repos?per_page=${config.github.perPage}&sort=pushed`,
-      { headers: { Accept: "application/vnd.github+json", "User-Agent": "portfolio" }, next: { revalidate: 900 } }
+      { headers: { Accept: "application/vnd.github+json", "User-Agent": "portfolio" }, next: { revalidate: 900 }, signal }
     ),
   ]);
   if (!userRes.ok || !repoRes.ok) {

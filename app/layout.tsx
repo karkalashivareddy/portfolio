@@ -4,6 +4,10 @@ import SiteShell from "../components/layout/SiteShell";
 import Footer from "../components/layout/Footer";
 import { profile, socials } from "../data/profile";
 import { SITE_URL } from "../lib/site";
+import localFont from "next/font/local";
+
+const instrumentSerif = localFont({ src: "../public/fonts/studio-preview/instrument-serif-regular.woff2", variable: "--font-space", weight: "400", display: "swap" });
+const manrope = localFont({ src: "../public/fonts/studio-preview/manrope-latin.woff2", variable: "--font-inter", weight: "400", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
@@ -88,14 +92,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased">
+      <body className={`${instrumentSerif.variable} ${manrope.variable} antialiased`}>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#7aa2ff] focus:text-[#06070b] text-sm font-medium"

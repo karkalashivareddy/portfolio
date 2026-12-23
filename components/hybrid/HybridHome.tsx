@@ -3,12 +3,15 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Database, Layers3, Leaf, Mail } from "lucide-react";
 import { projects } from "../../data/projects";
 import { profile, socials } from "../../data/profile";
+import { codingPlatformsUrl } from "../../data/coding";
+import type { CodingSnapshot } from "../../lib/types";
 import { GithubIcon } from "../ui/BrandIcons";
 import ProjectArtwork from "../projects/ProjectArtwork";
 import LifelinkFlowExhibit from "../projects/lifelink/LifelinkFlowExhibit";
 import PortfolioMotion from "./PortfolioMotion";
-import LivingTreeRig from "./living/tree/LivingTreeRig";
-import ValleyAtmosphere from "./living/atmosphere/ValleyAtmosphere";
+import Scene from "../living/Scene";
+import LivingTree from "../living/LivingTree";
+import CountUp from "../living/CountUp";
 import styles from "./HybridHome.module.css";
 
 const showcase = [
@@ -30,39 +33,89 @@ const projectDecisions: Record<string, string> = {
   "forgesense-industrial-intelligence": "Carries synthetic-data provenance through inference so generated results are not mistaken for live plant readings.",
 };
 
-function LifeLinkArt({ project }: { project: (typeof projects)[number] }) {
+function LifeLinkArt() {
   return (
-    <div className={styles.lifeArt}>
-      <ProjectArtwork project={project} />
+    <Scene className={styles.lifeArt}>
+      <picture className={`${styles.lifeArtImage} layer`} style={{ "--depth": "6px" } as React.CSSProperties}>
+        <source media="(max-width: 620px)" srcSet="/assets/scenes/lifelink/ribbon-mobile.webp" />
+        <Image src="/assets/scenes/lifelink/ribbon-desktop.webp" alt="A crimson drop linked to a flowing ribbon and petals above a misty mountain trail. Concept artwork for LifeLink." fill sizes="(max-width: 620px) 100vw, 50vw" />
+      </picture>
+      <svg className={`${styles.ribbonTrace} ${styles.ribbonTraceDesktop}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M49 41 C49 33 52 29 56 31 C63 34 65 47 72 48 C79 49 85 39 91 36" /></svg>
+      <svg className={`${styles.ribbonTrace} ${styles.ribbonTraceMobile}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M26 51 C25 45 25 37 27 33 C29 27 33 29 37 32 C45 39 52 44 62 41 C74 38 83 35 92 35" /></svg>
       <span className={styles.artCaption}>Concept artwork · not product UI</span>
-    </div>
+    </Scene>
   );
+}
+
+function FeaturePainting({ slug }: { slug: "loginsight-analyzer" | "cloudresilience-commerce" }) {
+  const isLog = slug === "loginsight-analyzer";
+  const base = isLog ? "/assets/scenes/loginsight/traces" : "/assets/scenes/cloudresilience/shield";
+  return <Scene className={styles.projectFeatureArt}>
+    <picture className="layer amb drift" style={{ "--depth": "5px" } as React.CSSProperties}>
+      <source media="(max-width: 620px)" srcSet={`${base}-mobile.webp`} />
+      <Image src={`${base}-desktop.webp`} alt="" fill sizes="(max-width: 620px) 100vw, 54vw" />
+    </picture>
+    <span className={styles.conceptTag}>Concept painting</span>
+  </Scene>;
 }
 
 function bySlug(slug: string) { return projects.find((project) => project.slug === slug); }
 
-function LivingLeaves() {
-  return <picture className={`${styles.leafLayer} ${styles.leafDrift}`}>
-      <source media="(max-width: 620px)" srcSet="/assets/portfolio/hybrid-09-10/living/mobile-leaf-1.webp" type="image/webp" />
-      <img src="/assets/portfolio/hybrid-09-10/living/desktop-leaf-1.webp" alt="" width="1536" height="1024" decoding="async" />
-    </picture>;
+function makeProofItems(snapshot: CodingSnapshot) {
+  const codechef = snapshot.platforms.find((item) => item.platform.toLowerCase() === "codechef");
+  const source = snapshot.meta.origin === "snapshot" ? "Codolio fallback" : "Codolio";
+  return [
+  { label: "Cross-platform solved total", value: snapshot.aggregate.totalSolved, metric: "solved-total", detail: "Recorded counts; not unique", source, href: codingPlatformsUrl, date: snapshot.aggregate.asOf },
+  { label: "CodeChef rating", value: codechef?.rating, metric: "codechef-rating", detail: "Current profile rating", source, href: codechef?.url ?? codingPlatformsUrl, date: snapshot.aggregate.asOf },
+  { label: "Projects documented", value: projects.length, detail: "Across the project archive", source: "Project archive", href: "/projects", date: "Repository data" },
+  { label: "Coding platforms linked", value: snapshot.aggregate.platforms, detail: "Profiles in the snapshot", source, href: codingPlatformsUrl, date: snapshot.aggregate.asOf },
+  ] as const;
 }
 
-export default function HybridHome() {
+function Cairn({ index }: { index: number }) {
+  return (
+    <svg className={styles.proofCairn} viewBox="0 0 54 38" aria-hidden="true" style={{ "--cairn-delay": `${index * 80}ms` } as React.CSSProperties}>
+      <g className={styles.cairnTop}><path d="M27 4 34 13H20Z" /><path d="M18 15c0-2.2 4-4 9-4s9 1.8 9 4-4 3-9 3-9-.8-9-3Z" /></g>
+      <g className={styles.cairnMiddle}><path d="M12 22c0-3 6.7-5 15-5s15 2 15 5-6.7 4-15 4-15-1-15-4Z" /></g>
+      <g className={styles.cairnBase}><path d="M6 31c0-3 9.4-5 21-5s21 2 21 5-9.4 4-21 4S6 34 6 31Z" /></g>
+    </svg>
+  );
+}
+
+function ProofStrip({ snapshot }: { snapshot: CodingSnapshot }) {
+  const proofItems = makeProofItems(snapshot);
+  return (
+    <Scene className={styles.proofStripScene}>
+      <section className={styles.proofStrip} aria-label="Project and coding snapshot">
+        <span className={`${styles.proofMist} amb drift`} aria-hidden="true" />
+        {proofItems.map((item, index) => (
+          <article className={styles.proofItem} key={item.label} style={{ "--proof-index": index } as React.CSSProperties}>
+            <Cairn index={index} />
+            <p className={styles.proofValue}>{typeof item.value === "number" ? <CountUp value={item.value} metric={"metric" in item ? item.metric : undefined} /> : <span data-metric={"metric" in item ? item.metric : undefined}>Not reported</span>}</p>
+            <h2>{item.label}</h2>
+            <p className={styles.proofDetail}>{item.detail}</p>
+            <a className={styles.proofSource} href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noreferrer" : undefined}>
+              {item.source} <span aria-hidden="true">·</span> {item.date}
+            </a>
+          </article>
+        ))}
+      </section>
+    </Scene>
+  );
+}
+
+export default function HybridHome({ codingSnapshot }: { codingSnapshot: CodingSnapshot }) {
   const life = bySlug(showcase[0][0]);
   return <div className={`${styles.site} hybrid-home`}>
     <PortfolioMotion />
     <section className={styles.hero} aria-labelledby="home-title">
-      <LivingTreeRig className={styles.heroRig} label="Cobalt landscape with source-anchored canopy growth and restrained directional branch movement" fit="contain" objectPosition={[1, 0.5]} mobileFit="cover" mobileObjectPosition={[0.5, 0.08]} canvasBackground="#f9f9fc" />
-      <LivingLeaves />
-      <div className={styles.homeAtmosphere} aria-hidden="true">
-        <ValleyAtmosphere className={styles.desktopFogLayer} artwork="desktop" preserveAspectRatio="xMaxYMid meet" />
-        <ValleyAtmosphere className={styles.mobileFogLayer} artwork="mobile" preserveAspectRatio="xMidYMin slice" />
-      </div>
-      <div className={styles.heroInner}>
+      <Scene className={styles.heroScene}>
+        <LivingTree />
+      </Scene>
+        <div className={styles.heroInner} data-align>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Computer Science · KL University</p>
-          <h1 id="home-title">Karkala<br/>Shiva Reddy</h1>
+          <h1 id="home-title"><span>Karkala</span><span>Shiva Reddy</span></h1>
           <span className={styles.signature} aria-hidden="true" />
           <p className={styles.degree}>B.Tech CSE at KL University <span>·</span> Expected 2029</p>
           <p className={styles.focus}>Java <i/> Spring Boot <i/> Backend Engineering <i/> DSA</p>
@@ -75,7 +128,9 @@ export default function HybridHome() {
       </div>
     </section>
 
-    <div className={styles.content}>
+    <ProofStrip snapshot={codingSnapshot} />
+
+    <div className={styles.content} data-align>
       <section id="selected-work" className={styles.featured} aria-labelledby="featured-title">
         <svg className={styles.trailBridge} viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
           <path d="M2 38 C23 38 22 10 48 13 S73 34 98 6" pathLength="1" />
@@ -93,7 +148,7 @@ export default function HybridHome() {
               <a className={styles.secondary} href={life?.github} target="_blank" rel="noopener noreferrer">Source <ArrowUpRight size={15}/></a>
             </div>
           </div>
-          {life && <LifeLinkArt project={life} />}
+          {life && <LifeLinkArt />}
         </div>
         {life?.github && <LifelinkFlowExhibit githubUrl={life.github} projectStatus={life.statusNote ?? "Academic local demonstration"} variant="home" />}
       </section>
@@ -104,8 +159,9 @@ export default function HybridHome() {
           {showcase.slice(1, 3).map(([slug, name, descriptor, stack]) => {
             const project = bySlug(slug);
             if (!project) return null;
+            const paintingSlug = slug === "loginsight-analyzer" ? slug : "cloudresilience-commerce";
             return <article className={styles.projectFeature} key={slug}>
-              <Link className={styles.featureScene} href={`/projects/${slug}`} aria-label={`Open ${name} case study`}><ProjectArtwork project={project}/></Link>
+              <Link className={styles.featureScene} href={`/projects/${slug}`} aria-label={`Open ${name} case study`}><FeaturePainting slug={paintingSlug}/></Link>
               <div className={styles.featureCopy}>
                 <p className={styles.featureKind}>{name === "LogInsight" ? "Algorithm traces" : "Transactional systems"}</p>
                 <h3><Link href={`/projects/${slug}`}>{name}</Link></h3>
@@ -139,15 +195,20 @@ export default function HybridHome() {
       </section>
 
       <section className={styles.about} aria-labelledby="about-title">
-        <div className={styles.aboutTitle}><p className={styles.sectionLabel}>The person behind the work <span/></p><h2 id="about-title">About me</h2></div>
-        <div className={styles.aboutBody}><p>{profile.shortBio}</p><div className={styles.skillList}><Link href="/systems"><Code2/>Backend development</Link><Link href="/learning"><Layers3/>Data structures & algorithms</Link><Link href="/journey"><Leaf/>Continuous learning</Link><Link href="/projects"><Database/>Databases & systems</Link></div><Link className={styles.textLink} href="/about">More about my approach <ArrowRight size={15}/></Link></div>
+        <div className={styles.aboutTitle}><p className={styles.sectionLabel}>The person behind the work <span/></p><h2 id="about-title">About me</h2><Scene className={styles.homeAboutArt}><picture className="layer amb drift"><source media="(max-width: 620px)" srcSet="/assets/scenes/home-about/rest-mobile.webp"/><Image src="/assets/scenes/home-about/rest-desktop.webp" alt="A climber rests on a granite ledge with an open notebook in the wind." fill sizes="(max-width: 620px) 100vw, 38vw"/></picture><svg viewBox="0 0 100 20" aria-hidden="true"><path d="M4 7h18m7 0h18m7 0h18m7 0h17"/></svg></Scene></div>
+        <div className={styles.aboutBody}><p>{profile.shortBio}</p><div className={styles.skillList}><Link href="/systems"><Code2/>Backend development</Link><Link href="/learning"><Layers3/>Data structures & algorithms</Link><Link href="/journey"><Leaf/>Continuous learning</Link><Link href="/projects"><Database/>Databases & systems</Link></div><Link className={styles.textLink} href="/about">More about my approach <ArrowRight size={15}/></Link><Link className={styles.howILearn} href="/learning">How I learn <ArrowRight size={14}/></Link></div>
       </section>
     </div>
 
+    <Scene className={styles.contactScene}>
     <section id="contact" className={styles.contact} aria-labelledby="contact-title">
-      <Image className={styles.contactArt} src="/assets/portfolio/hybrid-09-10/contact-horizon-desktop.webp" alt="" fill sizes="100vw" />
+      <picture className={`${styles.contactArt} layer amb drift`} style={{ "--depth": "3px" } as React.CSSProperties}>
+        <source media="(max-width: 620px)" srcSet="/assets/scenes/home-contact/ridge-mobile.webp" />
+        <Image src="/assets/scenes/home-contact/ridge-desktop.webp" alt="" fill sizes="100vw" />
+      </picture>
       <div className={styles.contactInner}><div><p className={styles.sectionLabel}>Open to internship conversations <span/></p><h2 id="contact-title">Let’s connect.</h2><p>Interested in software engineering internships, backend work and thoughtful collaboration.</p></div><div className={styles.contactActions}><a className={styles.contactMail} href={`mailto:${socials.email}`}><Mail size={18}/>Contact me</a><a href={socials.github.url} target="_blank" rel="noopener noreferrer"><GithubIcon className="h-5 w-5"/>GitHub <ArrowUpRight size={14}/></a><a href={socials.linkedin.url} target="_blank" rel="noopener noreferrer"><span className={styles.inMark}>in</span>LinkedIn <ArrowUpRight size={14}/></a><Link href="/quick-review">Quick review <ArrowUpRight size={14}/></Link></div></div>
       <div className={styles.footerLine}><span>{profile.name}</span><span>B.Tech CSE · Expected 2029</span><Link href="/projects">Selected work</Link></div>
     </section>
+    </Scene>
   </div>;
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CodingRouteLive from "../../components/coding/CodingRouteLive";
 import { getCodolioSnapshot } from "../../lib/codolio";
 
-export const metadata: Metadata = { title: "Coding", description: "Competitive programming record across CodeChef, LeetCode, GeeksforGeeks, HackerRank and Codeforces.", alternates: { canonical: "/coding" } };
+export const metadata: Metadata = { title: "Coding practice", description: "Dated coding-platform records and a source-labeled CodeChef rating history.", alternates: { canonical: "/coding" } };
 
 /**
  * Rendered per request, for the same reason as the home page: a prerendered

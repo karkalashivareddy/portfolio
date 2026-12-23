@@ -1,0 +1,30 @@
+{
+  "purpose": "Temporary source-matched leaf formation plate for the approved Hybrid 09+10 landscape. The original image remains the first-paint and reduced-motion fallback.",
+  "sources": {
+    "desktop": "../hero-landscape.webp",
+    "mobile": "../mobile-hero-cover.webp",
+    "desktopLeafMasks": ["desktop-leaf-1.webp", "desktop-leaf-2.webp", "desktop-leaf-3.webp"],
+    "mobileLeafMasks": ["mobile-leaf-1.webp", "mobile-leaf-2.webp", "mobile-leaf-3.webp"]
+  },
+  "layerMap": {
+    "desktopNativeSize": [1536, 1024],
+    "mobileNativeSize": [780, 600],
+    "desktopLeafSourceBounds": [[882, 354, 928, 390], [940, 356, 988, 390], [1412, 354, 1456, 388]],
+    "mobileLeafSourceBounds": [[320, 122, 388, 178], [344, 144, 386, 178], [522, 134, 570, 166]],
+    "desktopBranchDeformationObserved": [972, 212, 1223, 443],
+    "desktopStableStructure": "Trunk and main rooted branch network remain in the source plate."
+  },
+  "construction": {
+    "foliageRgb": "Read from the original full-resolution artwork. Alpha is resampled from the existing source-segmented masks.",
+    "base": "The union of the three leaf alpha masks is dilated 5 px and inpainted at radius 3 to create small sky/foliage holes beneath the overlays.",
+    "desktopBaseEncoding": "WebP quality 96",
+    "mobileBaseEncoding": "WebP quality 96",
+    "overlayEncoding": "Lossless WebP",
+    "staticFallback": "Original approved desktop/mobile composite, not the inpainted plate."
+  },
+  "limitations": [
+    "The branch source motion is deferred until leaf formation settles so the animated composite cannot pull the branch away from the attached source-derived groups.",
+    "The three cluster bounds are source-coordinate bounds; attachment points require final browser-scale visual verification.",
+    "The plate is a bounded prototype and must be rejected if source-to-layer swaps show a visible seam or neutral-state mismatch."
+  ]
+}

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, Search as SearchIcon, X } from "lucide-react";
+import { ArrowUpRight, Leaf, Menu, Search as SearchIcon, X } from "lucide-react";
+import { MotionToggle } from "../living/MotionProvider";
 
 const LINKS = [
   { href: "/projects", label: "Work" },
@@ -12,163 +13,136 @@ const LINKS = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
-const PRIMARY_LINKS = LINKS;
+const MENU_LINKS = [
+  ...LINKS,
+  { href: "/journey", label: "Journey" },
+  { href: "/systems", label: "Skills map" },
+  { href: "/learning", label: "Learning" },
+  { href: "/quick-review", label: "Quick review" },
+];
 
 export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
   const pathname = usePathname();
-  const hybridTheme = !pathname.startsWith("/admin");
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const lastY = useRef(0);
+
+  const closeMenu = useCallback((restoreFocus = false) => {
+    setOpen(false);
+    if (restoreFocus) requestAnimationFrame(() => menuButtonRef.current?.focus());
+  }, []);
 
   useEffect(() => {
     let raf = 0;
-    const update = () => setScrolled(window.scrollY > 24);
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        update();
-      });
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      const direction = y - lastY.current;
+      const focused = headerRef.current?.contains(document.activeElement) ?? false;
+      setScrolled(y > 24);
+      setHidden(y > 120 && direction > 4 && !focused && !open);
+      if (direction < -3) setHidden(false);
+      lastY.current = y;
     };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [pathname]);
+  }, [open, pathname]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        closeMenu();
         onOpenPalette();
+      }
+      if (event.key === "Escape" && open) {
+        event.preventDefault();
+        closeMenu(true);
+      }
+      if (event.key === "Tab" && open) {
+        const panel = document.getElementById("world-route-menu");
+        const items = panel?.querySelectorAll<HTMLElement>("a[href],button:not([disabled])");
+        if (!items?.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onOpenPalette]);
+  }, [closeMenu, onOpenPalette, open]);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("#world-route-menu a")?.focus());
   }, [open]);
 
-  const isActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
-  };
+  const isActive = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <div className="fixed top-0 inset-x-0 z-50 flex justify-center px-0 pointer-events-none">
+    <div className="living-nav-wrap">
       <header
-        aria-label="Primary"
-        className={`world-nav pointer-events-auto relative w-full flex items-center justify-between px-5 sm:px-8 transition-all duration-300 ${hybridTheme ? "hybrid-nav" : ""} ${
-          scrolled
-            ? "h-14 backdrop-blur-md bg-[rgba(10,11,12,.72)]"
-            : "h-16 bg-[rgba(10,11,12,.28)] backdrop-blur-sm"
-        }`}
+        ref={headerRef}
+        aria-label="Site header"
+        className={`living-nav ${scrolled ? "is-scrolled" : ""} ${hidden ? "is-hidden" : ""}`}
       >
-        <span
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[rgba(198,139,89,.45)] to-transparent"
-        />
-        <Link
-          href="/"
-          className="world-brand flex items-center gap-3 font-display font-semibold tracking-tight text-fg-0"
-        >
-          <span aria-hidden="true" className="world-brand-mark relative flex items-center justify-center w-7 h-7 text-[11px] font-mono text-cyan border border-cyan/50">SR</span>
-          <span className="sr-only">Shiva Reddy B.Tech CS home</span>
-          <span className="hidden sm:inline text-[15px]">
-            Shiva Reddy
-            <span className="ml-2 text-[10px] font-mono text-fg-2 tracking-[0.14em] uppercase">
-              B.Tech CS
-            </span>
-          </span>
+        <Link href="/" className="living-brand" aria-label="Karkala Shiva Reddy, home">
+          <span className="living-brand-mark" aria-hidden="true">SR</span>
+          <span>Karkala Shiva Reddy</span>
         </Link>
 
-        <nav className="world-nav-links flex items-center gap-1" aria-label="Primary">
-          {PRIMARY_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={isActive(l.href) ? "page" : undefined}
-              className={`world-nav-link nav-link relative px-3 py-2 text-[13px] transition-colors ${
-                isActive(l.href) ? "text-white" : "text-fg-1 hover:text-white"
-              }`}
-            >
-              {isActive(l.href) && (
-                <span className="nav-active" aria-hidden />
-              )}
-              <span className="relative">{l.label}</span>
+        <nav className="living-nav-links" aria-label="Primary">
+          {LINKS.map(({ href, label }) => (
+            <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined} className="living-nav-link">
+              {isActive(href) && <Leaf className="living-nav-leaf" size={12} strokeWidth={1.8} aria-hidden="true" />}
+              {label}
             </Link>
           ))}
-          <button
-            type="button"
-            onClick={onOpenPalette}
-            data-cursor="COMMAND PALETTE"
-            aria-label="Open site search. Keyboard shortcut: Control K."
-            title="Search (Ctrl K)"
-            className="world-nav-search ml-2 flex items-center gap-2 px-3 py-2 rounded-lg text-[12px] text-fg-2 border border-line hover:text-fg-0 hover:border-line-strong transition-colors font-mono"
-          >
-            <SearchIcon className="w-3.5 h-3.5" aria-hidden />
-            <span className="hidden lg:inline">Search</span>
-            <kbd className="hidden lg:inline text-[10px] bg-white/[0.06] px-1.5 py-0.5 rounded">
-              Ctrl K
-            </kbd>
-          </button>
         </nav>
 
-        {hybridTheme && (
-          <Link href="/quick-review" className="hybrid-quick-review">Quick review <ArrowUpRight size={14} aria-hidden="true" /></Link>
-        )}
-
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="world-nav-menu flex items-center justify-center w-10 h-10 rounded-lg text-fg-0"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="world-route-menu"
-          aria-label={open ? "Close site menu" : "Open site menu"}
-        >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="living-nav-actions">
+          <Link href="/quick-review" className="living-quick-review">Quick review <ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <button type="button" onClick={onOpenPalette} className="living-search" aria-label="Open site search. Shortcut: Control K." title="Search (Ctrl K)">
+            <SearchIcon size={17} aria-hidden="true" />
+            <span>Search</span>
+          </button>
+          <MotionToggle className="living-motion-toggle" />
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="living-menu-toggle"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="world-route-menu"
+            aria-label={open ? "Close site menu" : "Open site menu"}
+          >
+            {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+          </button>
+        </div>
       </header>
 
       {open && (
-        <nav id="world-route-menu" className="world-route-menu pointer-events-auto absolute top-[calc(100%+10px)] right-4 w-[min(22rem,calc(100vw-2rem))] border border-line-strong bg-ink/95 backdrop-blur-xl px-3 pb-3 pt-3 flex flex-col gap-1 shadow-[0_16px_48px_-16px_rgba(0,0,0,0.8)]" aria-label="Site destinations">
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className={`px-3 py-2.5 rounded-lg text-sm ${
-                isActive(l.href) ? "text-white bg-white/[0.06]" : "text-fg-1"
-              }`}
-            >
-              {l.label}
-            </Link>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              setOpen(false);
-              onOpenPalette();
-            }}
-            className="px-3 py-2.5 rounded-lg text-sm text-fg-1 text-left"
-          >
-            Ctrl K — Command palette
-          </button>
-        </nav>
+        <>
+          <button className="living-menu-scrim" type="button" aria-label="Close menu" onClick={() => closeMenu(true)} />
+          <nav id="world-route-menu" className="living-route-menu" aria-label="Site destinations">
+            <svg className="living-menu-branch" viewBox="0 0 140 90" aria-hidden="true"><path d="M5 85C40 68 48 48 66 7M47 55 22 35m29 7 25-21m-13 7 19 18m-23-2-30 8" /></svg>
+            {MENU_LINKS.map(({ href, label }, index) => (
+              <Link key={href} href={href} onClick={() => closeMenu()} className="living-route-link" style={{ "--row-index": index } as React.CSSProperties} aria-current={isActive(href) ? "page" : undefined}>
+                <span>{label}</span>{isActive(href) && <Leaf size={14} aria-hidden="true" />}
+              </Link>
+            ))}
+            <button type="button" onClick={() => { closeMenu(); onOpenPalette(); }} className="living-route-link living-route-search" style={{ "--row-index": MENU_LINKS.length } as React.CSSProperties}>Search the site <SearchIcon size={15} aria-hidden="true" /></button>
+          </nav>
+        </>
       )}
     </div>
   );

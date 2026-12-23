@@ -1,527 +1,151 @@
-.archive{--ink:#17191c;--paper:#f2efe8;--mineral:#d8d5ce;--stone:#777873;--copper:#ba7950;--line:rgba(23,25,28,.22);position:relative;isolation:isolate;padding:0 clamp(22px,6vw,96px);overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--font-body,Arial,sans-serif)}
-.hero{min-height:min(810px,92svh);display:flex;flex-direction:column;border-bottom:1px solid var(--line)}.masthead{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 0;border-bottom:1px solid var(--line);color:#555650;font:10px var(--font-mono,monospace);letter-spacing:.12em;text-transform:uppercase}.masthead b{color:var(--copper)}.masthead a,.footer a{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding:0 0 5px}.masthead a:focus-visible,.footer a:focus-visible,.trailLinks a:focus-visible,.repoIdentity a:focus-visible,.recentList a:focus-visible{outline:2px solid #9a5734;outline-offset:5px}.heroBody{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.55fr);align-content:center;align-items:end;gap:clamp(36px,8vw,130px);padding:clamp(90px,14vh,170px) 0 100px}.kicker{margin:0;color:#86573d;font:10px var(--font-mono,monospace);letter-spacing:.16em;text-transform:uppercase}.hero h1,.sectionHead h2,.recentIntro h2{margin:28px 0 0;font-family:var(--font-display,var(--font-body,Arial,sans-serif));font-size:clamp(76px,11.4vw,164px);font-weight:450;letter-spacing:-.085em;line-height:.82}.hero h1 i,.sectionHead h2 i,.recentIntro h2 i{color:#8d6047;font-weight:400}.heroAside{max-width:390px;padding-bottom:4px}.heroAside>p,.sectionHead>p:last-child,.recentIntro>p:last-child{color:#5f605c;font-size:clamp(15px,1.2vw,18px);line-height:1.65}.scrollCue{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding-bottom:8px;border-bottom:1px solid var(--ink);color:var(--ink);font:10px var(--font-mono,monospace);letter-spacing:.12em;text-decoration:none}.scrollCue:focus-visible,.scrollCue:hover{color:#8d4f30}.colophon{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0 22px;border-top:1px solid var(--line);color:#686963;font:9px var(--font-mono,monospace);letter-spacing:.07em;text-transform:uppercase}.colophon>span:last-child{text-align:right}.colophon small{display:block;margin-top:4px;color:#898981;font:8px var(--font-mono,monospace);letter-spacing:.1em}.freshness{display:inline-flex;align-items:center;gap:8px}.freshness i{width:7px;height:7px;border-radius:50%;background:#557858}.freshness[data-status="stale"],.freshness[data-status="very-stale"]{color:#94642e}.freshness[data-status="stale"] i,.freshness[data-status="very-stale"] i{background:currentColor}.freshness[data-status="unavailable"]{color:#a23e37}.freshness[data-status="unavailable"] i{background:currentColor}
-.sourceTrail,.indexSection,.contextSection,.recentSection{padding:clamp(90px,11vw,154px) 0;border-bottom:1px solid var(--line)}.sectionHead{max-width:680px}.sectionHead h2,.recentIntro h2{margin-top:22px;font-size:clamp(52px,7.4vw,106px);letter-spacing:-.075em;line-height:.88}.sectionHead>p:last-child{max-width:510px;margin-top:26px}.trailList{margin-top:72px;border-top:1px solid var(--line)}.trailItem{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:clamp(16px,3vw,42px);align-items:start;padding:28px 0 32px;border-bottom:1px solid var(--line)}.trailNo,.trailMeta,.trailLinks,.tableLabel,.rowIndex,.language,.updated,.repoStats,.indexFoot,.filterBar>span,.filterBar button,.snapshotMark,.languageAxis,.languageNumber,.languageCount,.visualNote,.recentList>a>span,.recentList small,.footer{font-family:var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.09em}.trailNo{padding-top:5px;color:#9a6343;font-size:10px}.trailMeta{margin:0 0 10px;color:#7a766f;font-size:9px}.trailMeta b{color:var(--copper)}.trailCopy h3{margin:0;font-size:clamp(20px,2.6vw,34px);font-weight:500;letter-spacing:-.045em;overflow-wrap:anywhere}.trailCopy>p:last-child{max-width:720px;margin:10px 0 0;color:#62635e;line-height:1.55;font-size:14px}.trailLinks{display:flex;gap:20px;padding-top:4px;font-size:9px}.trailLinks a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:6px}.trailLinks a:last-child{color:#885337}
-.indexSection{margin-inline:calc(clamp(22px,6vw,96px)*-1);padding-inline:clamp(22px,6vw,96px);background:#17191c;color:var(--paper)}.indexHeading{display:flex;justify-content:space-between;align-items:end;gap:36px}.indexSection .sectionHead>p:last-child{color:#b6b4ad}.indexSection .sectionHead h2 i{color:#c18b67}.snapshotMark{min-width:180px;padding:0 0 8px 24px;border-left:1px solid rgba(242,239,232,.3);color:#bdbbb3;font-size:8px}.snapshotMark>span{display:block}.snapshotMark strong{display:block;margin:8px 0 2px;color:var(--paper);font:clamp(64px,8vw,104px)/.9 var(--font-display,var(--font-body,Arial,sans-serif));letter-spacing:-.08em}.snapshotMark div{display:flex;gap:7px;margin-top:15px;align-items:center}.snapshotMark div b{margin-left:8px;color:var(--paper);font:16px var(--font-display,var(--font-body,Arial,sans-serif))}.filterBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:68px 0 20px}.filterBar>span{margin-right:8px;color:#aaa79f;font-size:8px}.filterBar button{min-height:38px;padding:0 12px;border:1px solid rgba(242,239,232,.28);background:transparent;color:var(--paper);font-size:9px;cursor:pointer}.filterBar button i{margin-left:8px;color:#c5a58f;font-style:normal}.filterBar button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}.filterBar button[aria-pressed="true"] i{color:#795238}.filterBar button:focus-visible{outline:2px solid #e8b590;outline-offset:3px}.tableLabel,.repoList li{display:grid;grid-template-columns:42px minmax(220px,1fr) 125px 115px 100px;gap:18px;align-items:center}.tableLabel{padding:12px 0;border-top:1px solid rgba(242,239,232,.35);color:#aaa79f;font-size:8px}.repoList{list-style:none;margin:0;padding:0}.repoList li{padding:21px 0;border-top:1px solid rgba(242,239,232,.16)}.rowIndex{align-self:start;padding-top:5px;color:#c2997e;font-size:9px}.repoIdentity>a{display:inline-flex;align-items:center;gap:7px;color:var(--paper);text-decoration:none;font-size:16px;font-weight:500;overflow-wrap:anywhere}.repoIdentity>a:hover{color:#e6b895}.repoIdentity p{max-width:700px;margin:7px 0 0;color:#aaa9a2;font-size:13px;line-height:1.5}.language,.updated{color:#d0cec6;font-size:8px}.updated{color:#aaa9a2}.repoStats{display:flex;gap:11px;color:#c8c4bb;font-size:8px}.repoStats span{display:inline-flex;align-items:center;gap:4px}.mobileRepoList{display:none}.empty{padding:20px 0;color:#aaa9a2}.indexFoot{display:flex;justify-content:space-between;gap:20px;margin:24px 0 0;color:#aaa79f;font-size:8px}
-.contextSection{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:clamp(40px,9vw,140px);align-items:start}.contextSection .sectionHead h2{font-size:clamp(50px,6.4vw,88px)}.languageIndex{border-top:1px solid var(--line)}.languageAxis{display:flex;justify-content:space-between;gap:12px;padding:13px 0;color:#777873;font-size:8px}.languageRow{display:grid;grid-template-columns:34px minmax(90px,150px) minmax(80px,1fr) 70px;gap:14px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.languageNumber{color:#9a6343;font-size:9px}.languageName{font-size:14px}.barTrack{height:2px;background:rgba(23,25,28,.12)}.barTrack i{display:block;height:100%;min-width:3px;background:#9c6a4c}.languageCount{text-align:right;font-size:13px}.languageCount small{color:#85857f;font-size:8px}.visualNote{margin:18px 0 0;color:#777873;font-size:8px;line-height:1.65;letter-spacing:.04em;text-transform:none}
-.recentSection{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,1.25fr);gap:clamp(40px,9vw,140px)}.recentIntro h2{font-size:clamp(50px,6.4vw,88px)}.recentIntro>p:last-child{max-width:360px;font-size:14px}.recentList{border-top:1px solid var(--line)}.recentList>a{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:9px 12px;align-items:center;padding:19px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.recentList>a>span{grid-row:1/3;color:#9a6343;font-size:9px}.recentList b{overflow-wrap:anywhere;font-weight:500}.recentList small{grid-column:2;color:#777873;font-size:8px}.recentList svg{grid-column:3;grid-row:1/3}.recentList>a:hover b{color:#885337}.footer{display:flex;justify-content:space-between;gap:18px;padding:26px 0 40px;color:#777873;font-size:8px}.footer a{color:var(--ink);font-size:9px}
-@media(max-width:900px){.tableLabel,.repoList li{grid-template-columns:32px minmax(160px,1fr) 100px 95px 82px;gap:10px}.repoStats{gap:6px}.contextSection,.recentSection{gap:48px}}
-@media(max-width:700px){.hero{min-height:unset}.masthead{align-items:flex-start;font-size:8px}.masthead>a{white-space:nowrap}.heroBody{grid-template-columns:1fr;gap:30px;padding:96px 0 70px}.hero h1{font-size:clamp(68px,15vw,104px)}.heroAside{max-width:470px}.colophon{align-items:flex-start;flex-direction:column;font-size:8px}.colophon>span:last-child{text-align:left}.trailItem{grid-template-columns:28px minmax(0,1fr);gap:10px;padding:23px 0}.trailLinks{grid-column:2;flex-wrap:wrap}.trailCopy h3{font-size:22px}.trailCopy>p:last-child{font-size:13px}.indexHeading{display:block}.snapshotMark{display:flex;align-items:center;gap:12px;min-width:0;margin-top:34px;padding:12px 0 0;border-left:0;border-top:1px solid rgba(242,239,232,.3)}.snapshotMark strong{margin:0;font-size:56px}.snapshotMark div{margin:0 0 0 auto}.filterBar{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 12px;margin-top:42px;scrollbar-width:thin}.filterBar>span{flex:none}.filterBar button{flex:none}.tableLabel,.repoList{display:none}.mobileRepoList{display:block;list-style:none;margin:0;padding:0;border-top:1px solid rgba(242,239,232,.35)}.mobileRepoList li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:17px 0;border-bottom:1px solid rgba(242,239,232,.17)}.mobileRepoList li>span{padding-top:3px;color:#c2997e;font:9px var(--font-mono,monospace)}.mobileRepoList a{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:6px;color:var(--paper);text-decoration:none;overflow-wrap:anywhere;font-size:14px}.mobileRepoList a>svg{grid-column:2;grid-row:1}.mobileRepoList small,.mobileRepoList em{grid-column:1/-1;color:#b4b1a9;font:8px var(--font-mono,monospace);font-style:normal;line-height:1.6}.mobileRepoList em{font:12px/1.5 var(--font-body,Arial,sans-serif)}.indexFoot{flex-direction:column;font-size:7px}.contextSection,.recentSection{grid-template-columns:1fr;gap:35px}.languageRow{grid-template-columns:26px minmax(80px,110px) minmax(55px,1fr) 54px;gap:9px}.languageName{font-size:12px}.languageCount{font-size:11px}.languageAxis{font-size:7px}.footer{align-items:flex-start;flex-direction:column}}
-@media(max-width:380px){.archive{padding-inline:18px}.hero h1{font-size:64px}.trailLinks{gap:14px}.filterBar>span{display:none}.languageRow{grid-template-columns:22px 76px minmax(40px,1fr) 46px;gap:7px}}
-@media(prefers-reduced-motion:reduce){.archive *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.heroBody{grid-template-columns:minmax(320px,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(36px,6vw,88px);padding:clamp(54px,8vh,92px) 0 58px}
-.heroCopy{position:relative;z-index:1}
-.hero h1{font-size:clamp(68px,7.1vw,102px);line-height:.86}
-.constellationWrap{min-width:0;position:relative;padding:14px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 42%,rgba(186,121,80,.1),transparent 68%)}
-.constellation{display:block;width:100%;height:auto;max-height:480px;overflow:visible}
-.constellationWrap:focus-visible{outline:2px solid #9a5734;outline-offset:5px}
-.clusterLabel{fill:#414541;font:600 16px var(--font-mono,monospace);letter-spacing:.04em}
-.clusterCount{fill:#777873;font:10px var(--font-mono,monospace);letter-spacing:.06em}
-.clusterSpine{fill:none;stroke:rgba(91,96,91,.32);stroke-width:1;stroke-dasharray:2 5}
-.constellationNode{cursor:pointer;outline:none}
-.constellationNode circle{fill:var(--cluster-tone);stroke:#f2efe8;stroke-width:2;transition:fill .18s ease,stroke-width .18s ease}
-.constellationNode text{fill:#3f4542;font:12px var(--font-mono,monospace);letter-spacing:0;pointer-events:none}
-.constellationNode:hover circle,.constellationNode:focus-visible circle{fill:#e56b38;stroke:#17191c;stroke-width:2.5}
-.constellationNode:focus-visible{outline:none}
-.constellationNote{margin:0;padding:0 8px 12px;color:#777873;font:8px/1.5 var(--font-mono,monospace);letter-spacing:.06em}
-.constellationNode:focus-visible text{fill:#17191c;font-weight:700}
-/* Source atlas opening: make the repository map the first visual destination. */
-.hero{
-  position:relative;
-  isolation:isolate;
-  min-height:min(790px,calc(100svh - 60px));
-  margin-inline:calc(clamp(22px,6vw,96px)*-1);
-  padding-inline:clamp(22px,6vw,96px);
-  overflow:hidden;
-  color:var(--paper);
-  border-color:rgba(242,239,232,.22);
-  background:
-    radial-gradient(ellipse at 76% 48%,rgba(186,121,80,.2),transparent 43%),
-    linear-gradient(118deg,#17191c 0%,#202326 58%,#121416 100%);
+.archive {
+  --ink: #171922;
+  --paper: #f8f9fc;
+  --muted: #4b5363;
+  --blue: #2345e8;
+  --rule: #dce1ec;
+  overflow: clip;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body, Arial, sans-serif);
 }
-.hero::before,.hero::after{position:absolute;z-index:-1;content:"";pointer-events:none}
-.hero::before{inset:0;background-image:linear-gradient(rgba(242,239,232,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,239,232,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,transparent 8%,#000 68%,transparent)}
-.hero::after{width:min(62vw,780px);aspect-ratio:1;right:4%;top:12%;border:1px solid rgba(186,121,80,.18);border-radius:50%;box-shadow:0 0 0 54px rgba(186,121,80,.025),0 0 0 108px rgba(186,121,80,.018)}
-.masthead{color:#c5c1b8;border-color:rgba(242,239,232,.2)}
-.masthead b{color:#d69b72}
-.masthead a{color:var(--paper)}
-.heroBody{position:relative;z-index:1;grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);gap:clamp(28px,5vw,72px);padding-block:clamp(52px,8vh,96px) 44px}
-.hero .kicker{color:#d4a07d}
-.hero h1{max-width:650px;color:#f2efe8;font-size:clamp(72px,8.2vw,118px);letter-spacing:-.09em}
-.hero h1 i{color:#d39a72}
-.heroAside>p{max-width:390px;color:#d0cec7}
-.scrollCue{border-color:rgba(242,239,232,.72);color:var(--paper)}
-.scrollCue:hover{color:#edb38e}
-.constellationWrap{align-self:center;padding:28px 18px 12px;border:1px solid rgba(242,239,232,.22);background:linear-gradient(145deg,rgba(242,239,232,.07),rgba(242,239,232,.015));box-shadow:0 28px 90px rgba(0,0,0,.2);backdrop-filter:blur(3px)}
-.constellation{max-height:510px}
-.clusterLabel{fill:#f2efe8;font-size:19px}
-.clusterCount{fill:#c5bdb1;font-size:12px}
-.clusterSpine{stroke:rgba(242,239,232,.38);stroke-dasharray:2 7}
-.constellationNode circle{stroke:#26282a;stroke-width:2.5}
-.constellationNode text{fill:#f0e9df;font-size:14px}
-.constellationNode:hover text,.constellationNode:focus-visible text{fill:#fff;font-weight:700}
-.constellationNode:focus-visible circle{stroke:#f2c29e;stroke-width:4}
-.hero .constellationNote{color:#d0cec7}
-.constellationNote{padding-top:12px;color:#c6bfb5}
-.colophon{position:relative;z-index:1;color:#d0cec7;border-color:rgba(242,239,232,.23)}
-.colophon small{color:#bbb7ae}
-.freshness{color:#d4e0c9}
-.freshness i{background:#9bb18c}
-.freshness[data-status="stale"],.freshness[data-status="very-stale"]{color:#f1c38e}
-.freshness[data-status="unavailable"]{color:#f1a49a}
-@media(max-width:700px){.hero{min-height:unset;padding-inline:18px}.hero::after{width:115vw;right:-52%;top:27%}.heroBody{grid-template-columns:1fr;gap:26px;padding:58px 0 34px}.hero h1{font-size:clamp(62px,13vw,84px)}.heroAside>p{max-width:470px}.constellationWrap{padding:12px 12px 10px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-color:#ba7950 rgba(242,239,232,.12);scrollbar-width:thin}.constellation{width:620px;max-width:none;max-height:none}.clusterLabel{font-size:17px}.clusterCount{font-size:11px}.constellationNode text{font-size:13px}.colophon{gap:12px}.colophon>span:nth-child(2){align-self:flex-start}}
+.hero { min-height: 690px; padding: 0 clamp(22px, 6.2vw, 96px); display: flex; flex-direction: column; }
+.masthead { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 12px; }
+.masthead a, .footer a { display: inline-flex; align-items: center; gap: 7px; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.masthead a { min-height: 44px; }
+.heroBody { display: grid; grid-template-columns: minmax(0, .95fr) minmax(420px, 1.05fr); align-items: center; gap: clamp(28px, 5vw, 76px); flex: 1; padding-block: 46px; }
+.heroCopy { position: relative; z-index: 1; }
+.kicker { margin: 0; color: var(--blue); font-size: 13px; font-weight: 650; letter-spacing: .035em; }
+.hero h1, .sectionIntro h2, .indexHead h2 { margin: 19px 0 22px; color: var(--ink); font-family: var(--font-display, Georgia, serif); font-size: clamp(58px, 7vw, 98px); font-weight: 400; letter-spacing: -.055em; line-height: .88; }
+.hero h1 i, .sectionIntro h2 i { color: var(--blue); font-weight: 400; }
+.intro { max-width: 38ch; margin: 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
+.snapshotLine { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 25px; color: var(--muted); font-size: 12px; }
+.snapshotLine time { color: var(--muted); }
+.statusDot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #32664b; }
+.snapshotLine[data-status="stale"] .statusDot, .snapshotLine[data-status="very-stale"] .statusDot { background: #a56819; }
+.snapshotLine[data-status="unavailable"] .statusDot { background: #ae433e; }
+.heroLink { min-height: 46px; display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 0 17px; border: 1px solid var(--blue); border-radius: 24px; color: white; background: var(--blue); font-size: 14px; font-weight: 650; text-decoration: none; transition: background-color 180ms ease, transform 160ms ease; }
+.heroLink:hover { background: #1936bd; }
+.heroLink:active { transform: scale(.98); }
+.heroLink svg { transition: transform 180ms ease; }
+.heroLink:hover svg { transform: translateX(3px); }
+.heroScene { width: 100%; height: auto; aspect-ratio: 3 / 2; min-height: 0; overflow: hidden; border-radius: 50% 50% 4px 4px / 16% 16% 4px 4px; background: #f0f1f8; }
+.painting { position: absolute; inset: 0; display: block; }
+.heroScene :global(.layer) { object-fit: cover; object-position: center 54%; }
+.beacon { position: absolute; z-index: 2; width: 8px; height: 8px; border-radius: 50%; background: #2445e8; box-shadow: 0 0 0 4px #2445e82b; pointer-events: none; }
+.beacon1 { left: 77%; top: 40%; }
+.beacon2 { left: 88%; top: 51%; animation-delay: -1.1s; }
+.beacon3 { left: 90%; top: 70%; animation-delay: -2.3s; }
+.artLabel { position: absolute; right: 14px; bottom: 12px; z-index: 3; padding: 5px 8px; color: #2c3345; background: #f8f9fce8; font-size: 11px; }
+.heroFoot { min-height: 52px; display: flex; justify-content: space-between; gap: 16px; padding-block: 15px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12px; }
+.content { width: min(1200px, calc(100% - 2 * clamp(20px,5vw,64px))); margin: 0 auto; }
+.featuredSection, .indexSection, .languageSection { padding-block: clamp(70px, 8vw, 116px); border-bottom: 1px solid var(--rule); }
+.sectionIntro { max-width: 720px; }
+.sectionIntro h2, .indexHead h2 { margin: 14px 0 18px; font-size: clamp(44px, 5.5vw, 74px); line-height: .94; }
+.sectionIntro>p:last-child, .indexHead>div:first-child>p:last-child { max-width: 58ch; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.featuredList { margin-top: 40px; border-top: 1px solid var(--rule); }
+.featuredRow { display: grid; grid-template-columns: minmax(130px, .7fr) minmax(0, 1.8fr) minmax(140px, .65fr); align-items: center; gap: clamp(20px, 3vw, 40px); padding: 26px 0; border-bottom: 1px solid var(--rule); }
+.featuredMeta { display: grid; gap: 7px; color: var(--muted); font-size: 12px; }
+.featuredMeta span { color: var(--blue); font-weight: 650; }
+.featuredCopy h3 { margin: 0; font-family: var(--font-display, Georgia, serif); font-size: clamp(24px, 3vw, 36px); font-weight: 450; letter-spacing: -.035em; line-height: 1.1; overflow-wrap: anywhere; }
+.featuredCopy p { max-width: 64ch; margin: 9px 0 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.featuredLinks { display: grid; justify-items: start; gap: 10px; }
+.featuredLinks a { min-height: 38px; display: inline-flex; align-items: center; gap: 7px; color: var(--blue); font-size: 13px; font-weight: 650; text-underline-offset: 4px; }
+.indexHead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; }
+.snapshotCounts { min-width: 220px; display: grid; gap: 5px; padding: 16px 0 0 21px; border-left: 1px solid var(--rule); color: var(--muted); }
+.snapshotCounts strong { color: var(--ink); font: 400 clamp(48px, 7vw, 76px)/.9 var(--font-display, Georgia, serif); font-variant-numeric: tabular-nums; }
+.snapshotCounts>span:nth-child(2) { color: var(--blue); font-size: 13px; font-weight: 650; }
+.snapshotCounts>span:last-child { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 12px; }
+.tools { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-top: 35px; }
+.search { min-height: 48px; width: min(470px, 100%); display: flex; align-items: center; gap: 10px; padding-inline: 13px; border: 1px solid #c9d0de; border-radius: 4px; color: var(--muted); background: white; }
+.search:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.search input { width: 100%; min-height: 44px; border: 0; outline: 0; color: var(--ink); background: transparent; font: inherit; font-size: 15px; }
+.search input::placeholder { color: #677085; opacity: 1; }
+.sort { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
+.sort select { min-height: 44px; min-width: 190px; padding: 0 12px; border: 1px solid #c9d0de; border-radius: 4px; color: var(--ink); background: white; font: inherit; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.filters button { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #c9d0de; border-radius: 22px; color: var(--ink); background: transparent; font: inherit; font-size: 13px; cursor: pointer; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
+.filters button span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.filters button:hover, .filters button[aria-pressed="true"] { border-color: var(--blue); color: white; background: var(--blue); }
+.filters button:hover span, .filters button[aria-pressed="true"] span { color: white; }
+.resultCount { margin: 19px 0 0; color: var(--muted); font-size: 13px; }
+.repoList { margin: 12px 0 0; padding: 0; border-top: 1px solid var(--rule); list-style: none; }
+.repoList li { min-height: 82px; display: grid; grid-template-columns: 36px minmax(0, 1fr) minmax(90px, .34fr) minmax(100px, .42fr) minmax(112px, .45fr); align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--rule); transition: background-color 180ms ease, translate 180ms ease; }
+.repoList li:hover { translate: 0 -2px; background: #f1f3fb; }
+.rowNo { color: #626b7d; font-size: 12px; font-variant-numeric: tabular-nums; }
+.repoCopy { min-width: 0; }
+.repoCopy h3 { margin: 0; font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
+.repoCopy h3 a { display: inline; color: var(--ink); text-decoration: none; text-underline-offset: 4px; }
+.repoCopy h3 a svg { margin-left: 4px; color: var(--blue); vertical-align: -.1em; }
+.repoCopy h3 a:hover { color: var(--blue); text-decoration: underline; }
+.repoCopy p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.language, .updated, .repoStats { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.repoStats { display: flex; align-items: center; gap: 5px; }
+.repoStats svg { color: var(--blue); }
+.showAll { min-height: 46px; display: inline-flex; align-items: center; gap: 10px; margin-top: 21px; padding: 0 15px; border: 1px solid var(--blue); border-radius: 24px; color: var(--blue); background: transparent; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.showAll:hover { color: white; background: var(--blue); }
+.empty { margin: 26px 0; color: var(--muted); font-size: 16px; }
+.languageSection { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr); gap: clamp(30px, 8vw, 110px); }
+.languageIndex { border-top: 1px solid var(--rule); }
+.languageRow { min-height: 54px; display: grid; grid-template-columns: minmax(115px, .7fr) minmax(80px, 1.2fr) 64px; align-items: center; gap: 15px; border-bottom: 1px solid var(--rule); }
+.languageName { color: var(--ink); font-size: 14px; font-weight: 600; }
+.barTrack { height: 4px; overflow: hidden; background: #e2e5ee; }
+.barTrack i { display: block; height: 100%; background: var(--blue); transform-origin: left; }
+.languageCount { color: var(--ink); text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+.languageCount small { color: var(--muted); }
+.visualNote { margin: 18px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.footer { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px clamp(22px, 6.2vw, 96px); border-top: 1px solid var(--rule); color: var(--muted); font-size: 13px; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.archive a:focus-visible, .archive button:focus-visible, .archive select:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-/* Contrast corrections from the 2026-12-18 axe review. */
-.archive { --stone: #62635e; }
-.archive .colophon small { color: #62635e; }
-.archive .trailNo, .archive .languageNumber, .archive .recentList > span { color: #80482e; }
-.archive .trailMeta { color: #62635e; }
-.archive .languageAxis, .archive .visualNote, .archive .recentList small, .archive .footer { color: #62635e; }
-.archive .languageCount small { color: #62635e; }
-.archive .constellationNote { color: #62635e; }
-.archive .freshness { color: #3f6543; }
-.archive .freshness i { background: currentColor; }
-.archive .freshness[data-status="stale"], .archive .freshness[data-status="very-stale"] { color: #76501f; }
-.archive .freshness[data-status="unavailable"] { color: #8a302b; }
-/* Contrast corrections from the production axe review. */
-.archive .indexSection .kicker { color: #c8c4bb; }
-.archive .trailLinks a:last-child { color: #80482e; }
-/* Contrast corrections for data-archive labels on their actual light/dark surfaces. */
-.archive .recentList > a > span { color: #80482e; }
-/* The language map is the scene, not an illustration trapped in a card. */
-@media (min-width: 1101px){
-  .archive .heroBody{grid-template-columns:minmax(270px,.48fr) minmax(0,1.52fr);gap:clamp(22px,2.6vw,40px)}
-  .archive .constellationWrap{align-self:stretch;padding:12px 0 4px;border:0;background:transparent;box-shadow:none;backdrop-filter:none;overflow:visible}
-  .archive .constellation{width:100%;max-height:none}
-  .archive .hero::after{display:none}
+@media (max-width: 900px) {
+  .hero { min-height: 0; }
+  .heroBody { grid-template-columns: minmax(0, .9fr) minmax(280px, 1.1fr); gap: 26px; }
+  .repoList li { grid-template-columns: 28px minmax(0, 1fr) minmax(80px, .35fr); }
+  .updated, .repoStats { grid-column: 2; }
+  .languageSection { grid-template-columns: 1fr; }
 }
-
-/* Curated archive exhibit */
-.archive{padding-inline:clamp(22px,6vw,96px)}
-.hero{min-height:min(760px,calc(100svh - 60px))}
-.heroBody{grid-template-columns:minmax(290px,.72fr) minmax(0,1.28fr);gap:clamp(24px,4vw,64px)}
-.hero h1{font-size:clamp(68px,7.6vw,110px)}
-.sourceTrail{padding-block:clamp(76px,9vw,120px)}
-.trailList{margin-top:48px}
-.trailItem{grid-template-columns:42px minmax(0,1fr) auto;gap:clamp(14px,2vw,28px);padding-block:24px}
-.trailCopy h3{font-size:clamp(18px,2vw,27px)}
-.mobileConstellation{display:none}
-.constellationNode text{font-size:12px}
-@media(max-width:700px){
-  .archive{padding-inline:18px}
-  .hero{margin-inline:-18px;padding-inline:18px;min-height:unset}
-  .heroBody{grid-template-columns:1fr;gap:24px;padding:48px 0 30px}
-  .hero h1{font-size:clamp(58px,14vw,78px);line-height:.9}
-  .heroAside>p{font-size:14px;line-height:1.55}
-  .constellationWrap{overflow:visible;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none}
-  .constellation{display:none}
-  .mobileConstellation{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid rgba(242,239,232,.25)}
-  .mobileConstellation section{padding:10px 0 8px;border-bottom:1px solid rgba(242,239,232,.2)}
-  .mobileConstellation h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;color:#f2efe8;font:11px var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.08em}
-  .mobileConstellation h3 i{width:8px;height:8px;flex:none;border-radius:50%}
-  .mobileConstellation h3 small{margin-left:auto;color:#c5bdb1;font:8px var(--font-mono,monospace);letter-spacing:.05em}
-  .mobileConstellation ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;list-style:none;margin:0;padding:0}
-  .mobileConstellation li{display:flex;min-width:0;justify-content:space-between;align-items:center;gap:5px;color:#d0cec7;font:9px/1.35 var(--font-mono,monospace)}
-  .mobileConstellation li a{min-width:0;overflow:hidden;color:#f0e9df;text-decoration:none;text-overflow:ellipsis;white-space:nowrap}
-  .mobileConstellation li span{flex:none;color:#c5bdb1;font-size:8px}
-  .constellationNote{padding:10px 0 0;font-size:7px}
-  .sourceTrail,.indexSection,.contextSection{padding-block:66px}
-  .trailList{margin-top:34px}
-  .trailItem{grid-template-columns:24px minmax(0,1fr);gap:8px;padding-block:19px}
-  .trailLinks{grid-column:2}
-  .filterBar{margin-top:30px}
-  .mobileRepoList{display:block}
+@media (max-width: 680px) {
+  .hero { padding-inline: 20px; }
+  .masthead { font-size: 11px; }
+  .heroBody { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding-block: 34px 28px; }
+  .heroCopy { order: 0; }
+  .hero h1 { margin-block: 15px 16px; font-size: clamp(56px, 15vw, 80px); }
+  .intro { font-size: 16px; }
+  .snapshotLine { font-size: 11px; }
+  .heroScene { order: 1; width: min(100%, 400px); height: auto; aspect-ratio: 4 / 5; align-self: center; border-radius: 40% 40% 3px 3px / 11% 11% 3px 3px; }
+  .beacon1 { left: 12%; top: 18%; }
+  .beacon2 { left: 43%; top: 51%; }
+  .beacon3 { left: 50%; top: 63%; }
+  .heroScene :global(.layer) { object-position: center 52%; }
+  .heroFoot { align-items: flex-start; flex-direction: column; gap: 6px; font-size: 11px; }
+  .content { width: calc(100% - 40px); }
+  .featuredSection, .indexSection, .languageSection { padding-block: 58px; }
+  .sectionIntro h2, .indexHead h2 { font-size: clamp(44px, 12vw, 62px); }
+  .featuredList { margin-top: 28px; }
+  .featuredRow { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 20px; }
+  .featuredMeta { display: flex; flex-wrap: wrap; gap: 7px 15px; font-size: 12px; }
+  .featuredCopy h3 { font-size: 28px; }
+  .featuredLinks { display: flex; gap: 18px; }
+  .indexHead { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .snapshotCounts { min-width: 0; grid-template-columns: auto 1fr; align-items: baseline; gap: 4px 12px; padding: 13px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .snapshotCounts strong { grid-row: span 2; font-size: 52px; }
+  .snapshotCounts>span:last-child { grid-column: 2; margin-top: 0; }
+  .tools { align-items: stretch; flex-direction: column; margin-top: 26px; }
+  .search { width: 100%; }
+  .sort select { width: 100%; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; padding: 2px 2px 8px; }
+  .filters button { flex: 0 0 auto; }
+  .repoList li { grid-template-columns: 28px minmax(0, 1fr); gap: 5px 9px; padding-block: 15px; }
+  .repoCopy { grid-column: 2; }
+  .language, .updated, .repoStats { grid-column: 2; }
+  .language { margin-top: 4px; color: var(--blue); }
+  .updated, .repoStats { font-size: 12px; }
+  .languageSection { gap: 26px; }
+  .languageRow { grid-template-columns: minmax(95px, .7fr) minmax(60px, 1fr) 52px; gap: 10px; }
+  .footer { align-items: flex-start; flex-direction: column; padding-inline: 20px; }
 }
-
-@media(min-width:701px){.hero h1{font-size:clamp(64px,6vw,88px);letter-spacing:-.08em}}
-@media(max-width:700px){.mobileConstellation li{font-size:10px}.mobileConstellation li span{font-size:9px}}
-
-/* Focused archive review fixes */
-.fullNameReveal{opacity:0;pointer-events:none;transition:opacity .14s ease}
-.fullNameReveal rect{fill:#f2efe8;stroke:#ba7950;stroke-width:1}
-.fullNameReveal text{fill:#17191c!important;font:11px var(--font-mono,monospace)!important;letter-spacing:0!important}
-.constellationNode:hover .fullNameReveal,.constellationNode:focus-visible .fullNameReveal{opacity:1}
-@media(min-width:701px){
-  .hero{min-height:min(810px,calc(100svh - 48px))}
-  .hero h1{margin-bottom:20px}
+@media (prefers-reduced-motion: reduce) {
+  .heroLink, .heroLink svg, .filters button, .repoList li { transition: none; }
+  .repoList li:hover { translate: none; }
 }
-@media(max-width:700px){
-  .heroBody{gap:28px;padding-top:42px;padding-bottom:34px}
-  .hero h1{margin-bottom:22px;line-height:.98}
-  .heroAside{margin-top:0}
-  .mobileConstellation ul{grid-template-columns:1fr;gap:5px}
-  .mobileConstellation li{align-items:flex-start;font-size:10px;line-height:1.45}
-  .mobileConstellation li a{overflow:visible;white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
-  .mobileConstellation li span{padding-left:8px}
-}
-
-/* Repository labels remain readable without relying on hover-only SVG reveals. */
-.desktopRepositoryKey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:10px 0 18px;padding-top:12px;border-top:1px solid rgba(242,239,232,.18)}
-.desktopRepositoryKey a{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:12px;min-width:0;padding:9px 2px;border-bottom:1px solid rgba(242,239,232,.12);color:var(--paper);text-decoration:none}
-.desktopRepositoryKey a>span{overflow-wrap:anywhere;font-size:12px;line-height:1.4}
-.desktopRepositoryKey a small{color:#c5c1b8;font-size:10px;white-space:nowrap}
-.desktopRepositoryKey a svg{color:#d69b72}
-.desktopRepositoryKey a:hover>span,.desktopRepositoryKey a:focus-visible>span{color:#edb38e}
-.desktopRepositoryKey a:focus-visible{outline:2px solid #e8b590;outline-offset:2px}
-.mobileConstellation li a{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 2px}
-.mobileConstellation li a>span{font:14px/1.4 var(--font-body,Arial,sans-serif);overflow-wrap:anywhere}
-.mobileConstellation li a>small{color:#d0cec7;font:12px/1.35 var(--font-mono,monospace);white-space:nowrap}
-.mobileConstellation li a>svg{color:#d69b72}
-.mobileConstellation li a:focus-visible{outline:2px solid #e8b590;outline-offset:2px}
-.mobileRepoList li{min-height:64px;padding:15px 0}
-.mobileRepoList a{min-height:44px;font-size:15px;line-height:1.45}
-.mobileRepoList small{font-size:11px;line-height:1.6}
-@media(max-width:700px){
-  .desktopRepositoryKey{display:none}
-  .hero::before{opacity:.22}
-  .hero::after{border-color:rgba(186,121,80,.08);box-shadow:0 0 0 54px rgba(186,121,80,.012),0 0 0 108px rgba(186,121,80,.008)}
-  .constellationWrap{background:transparent}
-  .mobileConstellation section{padding:12px 0 10px}
-  .mobileConstellation h3{font-size:12px}
-  .mobileConstellation h3 small{font-size:10px}
-  .mobileConstellation ul{gap:0}
-  .mobileConstellation li{border-bottom:1px solid rgba(242,239,232,.12)}
-  .mobileConstellation li a{white-space:normal;overflow:visible}
-}
-
-/* GitHub archive: clarify the exhibit hierarchy without turning the map or
-   repository index into dashboard panels. */
-.archive{
-  --archive-rule:rgba(23,25,28,.2);
-  --archive-copper:#9a5d3b;
-}
-.hero{
-  min-height:min(780px,calc(100svh - 48px));
-  border-bottom-color:rgba(242,239,232,.3);
-}
-.heroBody{
-  grid-template-columns:minmax(270px,.66fr) minmax(0,1.34fr);
-  gap:clamp(28px,4.4vw,68px);
-}
-.heroCopy{max-width:540px}
-.hero .kicker{font-size:10px;letter-spacing:.18em}
-.hero h1{max-width:520px;font-size:clamp(66px,7.2vw,104px);line-height:.9;letter-spacing:-.075em}
-.heroAside{max-width:360px;margin-top:clamp(26px,4vh,42px)}
-.scrollCue{margin-top:22px}
-.constellationWrap{
-  border-top:1px solid rgba(242,239,232,.25);
-  border-bottom:1px solid rgba(242,239,232,.25);
-  background:radial-gradient(ellipse at 50% 48%,rgba(186,121,80,.11),transparent 64%);
-}
-.constellation{max-height:460px}
-.clusterLabel{font-size:16px;letter-spacing:.08em}
-.clusterCount{font-size:10px;letter-spacing:.1em}
-.constellationNode circle{transition:fill .18s ease,stroke-width .18s ease,r .18s ease}
-.constellationNode:focus-visible circle{stroke:#f2c29e;stroke-width:4}
-.desktopRepositoryKey{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(14px,2.5vw,38px)}
-.desktopRepositoryKey a{padding-block:11px;border-bottom-color:rgba(242,239,232,.16)}
-.desktopRepositoryKey a>span{font-size:12px;line-height:1.45}
-.desktopRepositoryKey a small{font-size:9px;letter-spacing:.04em}
-.sourceTrail,.contextSection,.recentSection{border-bottom-color:var(--archive-rule)}
-.sourceTrail{padding-block:clamp(82px,9vw,126px)}
-.sectionHead h2,.recentIntro h2{letter-spacing:-.065em}
-.trailList{margin-top:54px}
-.trailItem{grid-template-columns:42px minmax(0,1fr) minmax(145px,auto);padding-block:27px}
-.trailCopy h3{line-height:1.15}
-.trailCopy>p:last-child{max-width:660px}
-.trailLinks{align-self:center;gap:16px}
-.indexSection{padding-block:clamp(82px,9vw,126px)}
-.filterBar{margin-top:56px}
-.filterBar button{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
-.tableLabel{letter-spacing:.12em}
-.repoList li{padding-block:18px;border-top-color:rgba(242,239,232,.2)}
-.repoIdentity>a{line-height:1.35}
-.repoIdentity p{max-width:620px}
-.repoStats{justify-content:flex-start;white-space:nowrap}
-.contextSection,.recentSection{padding-block:clamp(82px,9vw,126px)}
-.languageRow{padding-block:17px}
-.barTrack{height:3px}
-.recentList>a{padding-block:21px}
-@media(max-width:1100px) and (min-width:701px){
-  .heroBody{grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);gap:28px}
-  .hero h1{font-size:clamp(62px,7vw,86px)}
-  .constellationWrap{padding-inline:8px}
-  .desktopRepositoryKey{grid-template-columns:1fr}
-  .trailItem{grid-template-columns:34px minmax(0,1fr);}
-  .trailLinks{grid-column:2;justify-self:start;margin-top:7px}
-  .tableLabel,.repoList li{grid-template-columns:28px minmax(150px,1fr) 82px 84px 76px;gap:8px}
-  .repoStats{font-size:7px}
-}
-@media(max-width:700px){
-  .hero{min-height:unset}
-  .heroBody{gap:22px;padding-block:42px 28px}
-  .hero h1{font-size:clamp(58px,13.5vw,78px);line-height:.92}
-  .heroAside{margin-top:22px}
-  .constellationWrap{border-top-color:rgba(242,239,232,.22);border-bottom-color:rgba(242,239,232,.22)}
-  .mobileConstellation section{padding-block:14px 12px}
-  .mobileConstellation h3{padding-bottom:8px;border-bottom:1px solid rgba(242,239,232,.12)}
-  .mobileConstellation li{padding-block:2px}
-  .mobileConstellation li a{gap:7px;min-height:48px}
-  .mobileConstellation li a>span{font-size:13px;line-height:1.35}
-  .mobileConstellation li a>small{font-size:10px}
-  .sourceTrail,.indexSection,.contextSection,.recentSection{padding-block:62px}
-  .trailItem{padding-block:20px}
-  .trailCopy h3{font-size:clamp(18px,5vw,22px)}
-  .trailLinks{gap:18px}
-  .filterBar{margin:30px 0 18px}
-  .mobileRepoList li{padding-block:17px}
-  .mobileRepoList a{gap:8px}
-  .indexFoot{line-height:1.6}
-}
-@media(max-width:380px){
-  .hero h1{font-size:58px}
-  .mobileConstellation li a{grid-template-columns:minmax(0,1fr) auto 14px}
-  .mobileConstellation li a>span{font-size:12px}
-  .mobileConstellation li a>small{font-size:9px}
-  .trailItem{grid-template-columns:20px minmax(0,1fr);gap:7px}
-  .trailLinks{gap:12px;font-size:8px}
-}
-@media(prefers-reduced-motion:reduce){
-  .constellationNode circle,.filterBar button{transition:none}
-}
-
-/* Restore the narrow layout after the later desktop hero grid declaration. */
-@media(max-width:700px){
-  .heroBody{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
-  .heroCopy,.heroAside,.constellationWrap,.mobileConstellation,
-  .mobileConstellation section,.mobileConstellation ul,
-  .mobileConstellation li,.mobileConstellation li a,
-  .mobileRepoList,.mobileRepoList li,.mobileRepoList li>a{
-    width:100%;min-width:0;max-width:100%;
-  }
-  .heroCopy{grid-column:1}
-  .constellationWrap{grid-column:1;overflow:visible}
-  .mobileConstellation{box-sizing:border-box}
-  .mobileConstellation li a,.mobileRepoList li>a{grid-template-columns:minmax(0,1fr) auto 16px}
-}
-@media(max-width:380px){
-  .heroBody{grid-template-columns:minmax(0,1fr);gap:20px}
-  .heroCopy,.heroAside,.constellationWrap,.mobileConstellation,
-  .mobileConstellation section,.mobileConstellation ul,
-  .mobileConstellation li,.mobileConstellation li a,
-  .mobileRepoList,.mobileRepoList li,.mobileRepoList li>a{
-    width:100%;min-width:0;max-width:100%;
-  }
-  .mobileConstellation li a,.mobileRepoList li>a{grid-template-columns:minmax(0,1fr) auto 14px}
-}
-
-/* v26 screenshot correction: bind the archive title to the language map,
-   then give the map labels and its repository key enough visual weight. */
-@media(min-width:1101px){
-  .heroBody{
-    align-items:start;
-    padding-block:clamp(30px,4vh,42px) 28px;
-  }
-  .heroCopy{margin-top:clamp(72px,8vh,96px)}
-  .constellationWrap{padding-top:8px}
-  .clusterLabel{font-size:20px;letter-spacing:.07em}
-  .clusterCount{font-size:11px}
-  .constellationNode circle{stroke-width:3}
-  .desktopRepositoryKey{margin-top:14px;gap:0 clamp(20px,2vw,30px)}
-  .desktopRepositoryKey a{padding-block:13px}
-  .desktopRepositoryKey a>span{font-size:13px;line-height:1.4}
-  .desktopRepositoryKey a small{font-size:10px}
-}
-@media(max-width:700px){
-  .mobileConstellation section{padding-block:10px 8px}
-  .mobileConstellation h3{margin-bottom:4px;padding-bottom:6px}
-  .mobileConstellation li a{min-height:44px;padding-block:6px}
-  .mobileConstellation li a>span{font-size:12px;line-height:1.3}
-  .mobileConstellation li a>small{font-size:9px}
-}
-
-/* v31 archive refinement: keep the title and language map in one compact
-   composition, and let long repository names wrap at word boundaries. */
-@media(min-width:1101px){
-  .hero{min-height:unset}
-  .heroBody{
-    flex:0 0 auto;
-    min-height:clamp(780px,88svh,840px);
-    grid-template-columns:minmax(390px,.82fr) minmax(0,1.18fr);
-    align-items:center;
-    gap:clamp(32px,3.8vw,56px);
-    padding-block:28px 24px;
-  }
-  .heroCopy{max-width:560px;margin-top:0}
-  .hero h1{max-width:none;font-size:clamp(72px,6.1vw,88px);line-height:.92;letter-spacing:-.075em}
-  .heroAside{margin-top:24px}
-  .constellationWrap{align-self:center;padding:14px 14px 8px}
-  .constellation{max-height:390px}
-  .desktopRepositoryKey{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;padding-top:8px;column-gap:12px}
-  .desktopRepositoryKey a{grid-template-columns:minmax(0,1fr) 14px;gap:4px 6px;padding-block:7px}
-  .desktopRepositoryKey a>span{grid-column:1;overflow-wrap:anywhere;font-size:9px;line-height:1.3}
-  .desktopRepositoryKey a small{grid-column:1;font-size:8px}
-  .desktopRepositoryKey a svg{grid-column:2;grid-row:1/3}
-}
-@media(max-width:700px){
-  .mobileRepoList li{grid-template-columns:22px minmax(0,1fr);gap:8px;padding-block:12px}
-  .mobileRepoList li>a{
-    grid-template-columns:minmax(0,1fr) 16px;
-    align-items:start;
-    gap:5px 8px;
-    min-width:0;
-    overflow-wrap:break-word;
-    word-break:normal;
-  }
-  .mobileRepoList li>a>svg{grid-column:2;grid-row:1}
-  .mobileRepoList li>a>small,.mobileRepoList li>a>em{grid-column:1/-1;min-width:0}
-  .mobileRepoList li>a>small{font-size:9px;line-height:1.45}
-  .mobileRepoList li>a>em{font-size:12px;line-height:1.45}
-}
-
-@media(min-width:1101px){
-  .desktopRepositoryKey{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px}
-  .desktopRepositoryKey a{min-height:58px;align-content:center;padding-block:10px}
-  .desktopRepositoryKey a>span{font-size:13px;line-height:1.4}
-  .desktopRepositoryKey a small{font-size:11px;line-height:1.4}
-}
-
-/* Shared paper and cobalt treatment for the GitHub archive. */
-.archive{--ink:#11131b;--paper:#fff;--mineral:#f1f3ff;--stone:#5d6170;--copper:#2448ef;--line:rgba(17,19,27,.18)}
-.archive .indexSection{background:#f3f5ff;color:var(--ink)}
-.archive .indexSection .sectionHead>p:last-child,.archive .snapshotMark,.archive .filterBar>span,.archive .tableLabel,.archive .languageAxis,.archive .visualNote,.archive .indexFoot{color:#50556a}
-.archive .snapshotMark,.archive .filterBar button,.archive .tableLabel,.archive .repoList li,.archive .mobileRepoList{border-color:rgba(17,19,27,.2)}
-.archive .snapshotMark strong,.archive .snapshotMark div b{color:var(--ink)}
-.archive .filterBar button{color:var(--ink)}
-.archive .filterBar button[aria-pressed="true"]{background:#2448ef;color:#fff;border-color:#2448ef}
-.archive .filterBar button[aria-pressed="true"] i{color:#fff}
-.archive .repoIdentity>a,.archive .mobileRepoList a{color:var(--ink)}
-.archive .repoIdentity p,.archive .mobileRepoList small,.archive .mobileRepoList em,.archive .empty,.archive .updated,.archive .repoStats{color:#50556a}
-.archive .indexSection .sectionHead .kicker,.archive .indexSection .mobileRepoList li>span,.archive .indexSection .mobileRepoList .language{color:#50556a!important}
-.archive .indexSection .repoList .rowIndex,.archive .indexSection .repoList .language{color:#50556a!important}
-.archive .indexSection .mobileRepoList a{color:#11131b!important}
-.archive .indexSection .mobileRepoList a small,.archive .indexSection .mobileRepoList a em{color:#50556a!important}
-.archive .indexSection .mobileRepoList li>span{color:#50556a!important}
-.archive .indexSection .mobileRepoList a:hover,.archive .indexSection .mobileRepoList a:focus-visible{color:#2345e8!important}
-.archive .languageCount small,.archive .recentList small,.archive .footer{color:#5d6170}
-.archive .barTrack{background:rgba(17,19,27,.12)}
-.archive .barTrack i{background:#2448ef}
-.archive .trailLinks a:last-child,.archive .recentList>a:hover b,.archive .scrollCue:hover{color:#2448ef}
-.archive .hero{color:var(--ink);border-color:var(--line);background:radial-gradient(ellipse at 76% 48%,rgba(36,72,239,.09),transparent 43%),linear-gradient(118deg,#fff 0%,#f8f9ff 58%,#f1f3ff 100%)}
-.archive .hero::before{background-image:linear-gradient(rgba(17,19,27,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(17,19,27,.035) 1px,transparent 1px)}
-.archive .hero::after{border-color:rgba(36,72,239,.16);box-shadow:0 0 0 54px rgba(36,72,239,.025),0 0 0 108px rgba(36,72,239,.018)}
-.archive .masthead{color:#50556a;border-color:var(--line)}
-.archive .masthead b,.archive .kicker,.archive .hero .kicker,.archive .hero h1 i,.archive .sectionHead h2 i,.archive .recentIntro h2 i{color:#2448ef}
-.archive .hero h1{color:#11131b}
-.archive .heroAside>p{color:#50556a}
-.archive .scrollCue{border-color:#11131b;color:#11131b}
-.archive .constellationWrap{border-color:var(--line);background:radial-gradient(ellipse at 50% 42%,rgba(36,72,239,.08),transparent 68%);box-shadow:0 15px 45px rgba(20,30,70,.08)}
-.archive .clusterLabel,.archive .constellationNode text,.archive .constellationNode:focus-visible text{fill:#11131b}
-.archive .clusterCount,.archive .constellationNote{fill:#50556a;color:#50556a}
-.archive .clusterSpine{stroke:rgba(17,19,27,.3)}
-.archive .constellationNode circle{stroke:#fff}
-.archive .constellationNode:hover circle,.archive .constellationNode:focus-visible circle{fill:#2448ef;stroke:#11131b}
-.archive .colophon{color:#50556a;border-color:var(--line)}
-.archive .constellationWrap:focus-visible,.archive .masthead a:focus-visible,.archive .footer a:focus-visible,.archive .trailLinks a:focus-visible,.archive .repoIdentity a:focus-visible,.archive .recentList a:focus-visible{outline-color:#2448ef}
-@media(max-width:700px){.archive .constellationWrap{scrollbar-color:#2448ef #edf0ff}}
-
-@media(min-width:701px) {
-  /* The language map is the page's main plate; align the title with its top
-     edge instead of vertically centering it against the taller repository key. */
-  .archive .heroBody { align-items: start; align-content: start; }
-  .archive .heroCopy { align-self: start; margin-top: clamp(30px, 4vh, 52px); }
-  .archive .constellationWrap { align-self: start; }
-}
-
-/* Selected source inspector: nodes select one truthful repository record. */
-.archive .heroBody { min-height: 0; padding-block: clamp(30px, 4vh, 42px) 24px; }
-.archive .heroCopy { align-self: center; margin-top: 0; }
-.archive .constellationWrap { align-self: center; padding: 10px 12px 12px; box-shadow: none; }
-.archive .constellation { max-height: 300px; }
-.archive .constellationNode { cursor: pointer; outline: none; }
-.archive .constellationNode circle { transition: fill .18s ease, stroke-width .18s ease, r .18s ease; }
-.archive .constellationNode[aria-pressed="true"] circle,
-.archive .constellationNode:hover circle,
-.archive .constellationNode:focus-visible circle { fill: #2448ef !important; stroke: #11131b !important; stroke-width: 3.5; }
-.archive .constellationNode:focus-visible .nodeLabel { text-decoration: underline; text-decoration-thickness: 2px; }
-.archive .desktopRepositoryKey { display: none; }
-.archive .selectedRepository { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px 28px; align-items: center; padding: 16px 4px 14px; border-top: 1px solid var(--line); }
-.archive .selectedRepositoryCopy > span { display: flex; align-items: center; gap: 12px; color: #50556a; font: 10px/1.4 var(--font-mono,monospace); letter-spacing: .1em; text-transform: uppercase; }
-.archive .selectedRepositoryCopy > span b { color: #2448ef; font-weight: 600; }
-.archive .selectedRepositoryCopy h2 { margin: 6px 0 4px; color: #11131b; font-size: clamp(18px,1.6vw,22px); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; overflow-wrap: anywhere; }
-.archive .selectedRepositoryCopy p { margin: 0; color: #50556a; font-size: 13px; line-height: 1.5; }
-.archive .selectedRepositoryCopy small { display: block; margin-top: 6px; color: #5d6170; font: 10px/1.4 var(--font-mono,monospace); }
-.archive .selectedRepositoryActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.archive .selectedRepositoryActions a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 0 12px; border: 1px solid #bfc9ed; color: #1e3cb8; background: #fff; font-size: 12px; font-weight: 600; text-decoration: none; }
-.archive .selectedRepositoryActions a:hover,.archive .selectedRepositoryActions a:focus-visible { color: #fff; background: #2448ef; border-color: #2448ef; }
-.archive .selectedRepositoryActions a:focus-visible,.archive .constellationNode:focus-visible { outline: 2px solid #2448ef; outline-offset: 3px; }
-.archive .mobileConstellation { display: none; }
-.archive .constellationNote { padding-top: 7px; font-size: 9px; letter-spacing: .04em; text-transform: none; }
-@media(max-width:700px) {
-  .archive .heroBody { grid-template-columns: minmax(0,1fr); gap: 22px; padding-block: 42px 28px; }
-  .archive .heroCopy { margin: 0; }
-  .archive .constellation { display: none; }
-  .archive .mobileConstellation { display: block; padding: 0 12px; }
-  .archive .mobileConstellation details { border-top: 1px solid rgba(17,19,27,.16); }
-  .archive .mobileConstellation details:last-child { border-bottom: 1px solid rgba(17,19,27,.16); }
-  .archive .mobileConstellation summary { display: grid; grid-template-columns: 9px minmax(0,1fr) auto; align-items: center; gap: 9px; min-height: 48px; color: #11131b; font-size: 14px; font-weight: 650; cursor: pointer; list-style: none; }
-  .archive .mobileConstellation summary::-webkit-details-marker { display: none; }
-  .archive .mobileConstellation summary i { width: 8px; height: 8px; border-radius: 50%; }
-  .archive .mobileConstellation summary small { color: #50556a; font: 10px/1.4 var(--font-mono,monospace); }
-  .archive .mobileConstellation ul { margin: 0; padding: 0 0 8px 18px; list-style: none; }
-  .archive .mobileConstellation li { border-top: 1px solid rgba(17,19,27,.09); }
-  .archive .mobileConstellation li button { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 7px 4px; border: 0; color: #11131b; background: transparent; text-align: left; cursor: pointer; }
-  .archive .mobileConstellation li button[aria-pressed="true"] { color: #2448ef; }
-  .archive .mobileConstellation li button span { font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
-  .archive .mobileConstellation li button small { color: #50556a; font: 10px/1.4 var(--font-mono,monospace); }
-  .archive .mobileConstellation li button:focus-visible { outline: 2px solid #2448ef; outline-offset: -2px; }
-  .archive .selectedRepository { grid-template-columns: 1fr; gap: 12px; padding: 15px 12px; background: #f1f3ff; }
-  .archive .selectedRepositoryActions { justify-content: flex-start; }
-  .archive .selectedRepositoryActions a { min-height: 44px; }
-  .archive .selectedRepository { gap: 9px; padding: 12px; }
-  .archive .selectedRepositoryCopy h2 { margin-top: 4px; font-size: 17px; line-height: 1.15; }
-  .archive .selectedRepositoryCopy p { font-size: 12px; line-height: 1.4; }
-  .archive .selectedRepositoryCopy small { margin-top: 4px; font-size: 9px; }
-  .archive .selectedRepositoryActions a { min-height: 40px; }
-  .archive .mobileConstellation { padding-inline: 8px; }
-  .archive .mobileConstellation summary { min-height: 44px; gap: 8px; font-size: 13px; }
-  .archive .mobileConstellation summary small { font-size: 9px; }
-  .archive .mobileConstellation ul { padding-left: 12px; }
-  .archive .mobileConstellation li button {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 2px;
-    min-height: 44px;
-    padding: 5px 4px;
-  }
-  .archive .mobileConstellation li button span { font-size: 12px; line-height: 1.25; }
-  .archive .mobileConstellation li button small { font-size: 9px; line-height: 1.25; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .archive .constellationNode circle { transition: none; }
-}
-/* High-specificity repair for the atlas opening map and its typography. */
-.archive .hero h1{color:#11131b!important}
-.archive .hero h1 i{color:#2448ef!important}
-.archive .hero .clusterLabel,.archive .hero .constellationNode text,.archive .hero .constellationNode:focus-visible text{fill:#11131b!important}
-.archive .hero .clusterCount,.archive .hero .constellationNote{fill:#50556a!important;color:#50556a!important}
-.archive .hero .clusterSpine{stroke:rgba(17,19,27,.3)!important}
-.archive .hero .constellationNode circle{stroke:#fff!important}
-.archive .hero .constellationNode:hover circle,.archive .hero .constellationNode:focus-visible circle{fill:#2448ef!important;stroke:#11131b!important}
-.archive .constellationNode .nodeLabel{fill:#11131b!important;font-weight:600!important}
-.archive .constellationNode .fullNameReveal text{fill:#11131b!important}
-.archive .constellationNode .fullNameReveal rect{fill:#fff!important;stroke:#2448ef!important}
-.archive .constellationWrap{background:linear-gradient(180deg,#fff,#f6f8ff)!important}
-.archive .clusterLabel,.archive .constellationNode .nodeLabel,.archive .constellationNode .fullNameReveal text{fill:#11131b!important;font-weight:700!important}
-.archive .clusterCount,.archive .constellationNote{fill:#3f4658!important;color:#3f4658!important}
-.archive .constellationNode circle{stroke:#fff!important;stroke-width:2.5}
-.sortControl{display:flex;align-items:center;gap:10px;margin:22px 0 14px;color:#50556a;font:600 11px/1.3 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase}
-.sortControl select{min-height:42px;padding:0 34px 0 12px;border:1px solid #cbd1df;border-radius:5px;color:#171922;background:#fff;font:600 13px/1.2 var(--font-inter),Inter,Arial,sans-serif;letter-spacing:0;text-transform:none}
-.sortControl select:focus-visible{outline:2px solid #2345e8;outline-offset:2px}
-@media(max-width:700px){.sortControl{align-items:flex-start;flex-direction:column;gap:6px}.sortControl select{width:100%}}
-.archive .mobileConstellation{border-color:rgba(17,19,27,.22)!important}
-.archive .mobileConstellation section{border-color:rgba(17,19,27,.16)!important}
-.archive .mobileConstellation h3{color:#2345e8!important}
-.archive .mobileConstellation h3 small{color:#50556a!important}
-.archive .mobileConstellation li,.archive .mobileConstellation li a{color:#11131b!important}
-.archive .mobileConstellation li span,.archive .mobileConstellation li a>small{color:#50556a!important}
-.archive .mobileConstellation li a:hover,.archive .mobileConstellation li a:focus-visible{color:#2345e8!important}
-/* The repository key inside the map is also part of the dark legacy hero. */
-.archive .hero .desktopRepositoryKey{border-color:var(--line)!important}
-.archive .hero .desktopRepositoryKey a{color:#11131b!important;border-color:rgba(17,19,27,.18)!important}
-.archive .hero .desktopRepositoryKey a>span{color:#11131b!important}
-.archive .hero .desktopRepositoryKey a small{color:#50556a!important}
-.archive .hero .desktopRepositoryKey a svg{color:#2448ef!important}
-.archive .hero .desktopRepositoryKey a:hover>span,.archive .hero .desktopRepositoryKey a:focus-visible>span{color:#2448ef!important}
-.archive .hero .desktopRepositoryKey a:focus-visible{outline-color:#2448ef!important}

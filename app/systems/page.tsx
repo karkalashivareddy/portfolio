@@ -1,7 +1,41 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { engineeringGraph } from "../../data/engineeringGraph";
+import Scene from "../../components/living/Scene";
+import SkillsWatershed from "../../components/systems/SkillsWatershed";
 import styles from "./systems.module.css";
 
-export const metadata: Metadata={title:"Systems",description:"An engineering map connecting Java, DSA, backend, databases and Linux systems.",alternates:{canonical:"/systems"}};
-export default function SystemsPage(){return <div className={styles.page}><header className={styles.head}><div><p className={styles.kicker}>04 / Systems · map of practice</p><h1 className={styles.title}>Context makes<br/><i>skills useful.</i></h1></div><p className={styles.dek}>Java moves into DSA. C opens Linux processes. Backend work meets a real data model. Each point opens a verified project or profile record; the connecting lines describe related evidence, not runtime dependencies.</p></header><section className={styles.map} aria-label="Engineering domains linked to project and profile evidence"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>{engineeringGraph.edges.map(edge=>{const source=engineeringGraph.nodes.find(n=>n.id===edge.source),target=engineeringGraph.nodes.find(n=>n.id===edge.target);return source&&target?<line key={`${edge.source}-${edge.target}`} x1={source.x*100} y1={source.y*100} x2={target.x*100} y2={target.y*100}/>:null;})}</svg>{engineeringGraph.nodes.map(node=><article key={node.id} data-node-id={node.id} className={styles.node} style={{left:`${node.x*100}%`,top:`${node.y*100}%`,"--system-color":node.color} as React.CSSProperties}><a className={styles.primaryNode} href={node.links[0]?.href??"#"} target={node.links[0]?.external?"_blank":undefined} rel={node.links[0]?.external?"noreferrer":undefined}><i/><strong>{node.label}</strong><small>{node.sub}</small></a>{node.links.length>1&&<details className={styles.related}><summary>+{node.links.length-1} related</summary><ul>{node.links.slice(1).map(link=><li key={link.href}><a href={link.href} target={link.external?"_blank":undefined} rel={link.external?"noreferrer":undefined}>{link.label}</a></li>)}</ul></details>}</article>)}</section><div className={styles.note}><span>Conceptual links · select a node or expand related evidence</span><Link href="/projects">Explore the project evidence ↗</Link></div><div className={styles.legend}><span>01 / Practice</span><span>02 / Systems</span><span>03 / Data</span><span>04 / Product</span></div></div>}
+export const metadata: Metadata = {
+  title: "Skills map",
+  description: "A map connecting six engineering areas to projects and evidence.",
+  alternates: { canonical: "/systems" },
+};
+
+export default function SystemsPage() {
+  return (
+    <div className={styles.page}>
+      <header className={styles.head}>
+        <div className={styles.headCopy}>
+          <p className={styles.kicker}>Skills map</p>
+          <h1 className={styles.title}>Work that<br /><em>connects.</em></h1>
+          <p className={styles.dek}>Choose an area to see the projects and public records that give it context.</p>
+        </div>
+        <Scene className={styles.springArt}>
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/assets/scenes/watershed/watershed-mobile.webp" />
+            <Image src="/assets/scenes/watershed/watershed-desktop.webp" alt="A small mountain spring divides into clear streams across pale stone" fill sizes="(max-width: 700px) 100vw, 48vw" priority />
+          </picture>
+        </Scene>
+      </header>
+      <Scene className={styles.mapScene}>
+      <section className={styles.mapWrap} aria-label="Engineering skill areas and their project evidence">
+        <SkillsWatershed />
+      </section>
+      </Scene>
+      <footer className={styles.foot}>
+        <p>Learning directions remain separate from work already used in projects.</p>
+        <div><Link href="/projects">Explore projects <span aria-hidden="true">↗</span></Link><Link href="/learning">See what I’m learning <span aria-hidden="true">↗</span></Link></div>
+      </footer>
+    </div>
+  );
+}

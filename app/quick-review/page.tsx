@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Printer } from "lucide-react";
+import { ArrowUpRight, Printer, Sprout } from "lucide-react";
 import PrintButton from "./print-button";
 import styles from "./quick-review.module.css";
 import { profile, socials } from "../../data/profile";
 import { projects } from "../../data/projects";
+import { getCodolioSnapshot } from "../../lib/codolio";
 
 export const metadata: Metadata = {
   title: "Quick Review | Karkala Shiva Reddy",
@@ -29,16 +30,26 @@ const reviewLimits: Record<string, string> = {
   "llm-quality-monitoring-silent-regression": "v0.1.0; benchmark figures are repository-reported and not reproduced here.",
 };
 
-export default function QuickReviewPage() {
+export const dynamic = "force-dynamic";
+
+export default async function QuickReviewPage() {
+  const codingSnapshot = await getCodolioSnapshot();
+  const codechef = codingSnapshot.platforms.find((platform) => platform.platform.toLowerCase() === "codechef");
+  const sourceLabel = codingSnapshot.meta.origin === "snapshot" ? "Codolio fallback" : "Codolio";
   return (
     <div className={`${styles.page} quick-review`}>
       <div className={styles.sheet}>
         <section className={styles.intro} aria-labelledby="profile-name">
-          <p className={styles.eyebrow}><span>ENGINEERING PORTFOLIO</span><span>QUICK REVIEW / 2026</span></p>
+          <p className={styles.eyebrow}><span>ENGINEERING PORTFOLIO</span><span>QUICK REVIEW / 2026</span><span className={styles.saplingMark} aria-hidden="true"><Sprout size={17} strokeWidth={1.5} /></span></p>
           <h1 id="profile-name">Karkala<br />Shiva Reddy<span className={styles.period}>.</span></h1>
           <div className={styles.introDetails}>
             <p className={styles.role}>{profile.role} <span aria-hidden="true">/</span> {profile.university} <span aria-hidden="true">/</span> Class of {profile.graduationYear}</p>
             <p className={styles.summary}>{profile.headline} Seeking software engineering internship opportunities.</p>
+            <p className={styles.codingSnapshot} aria-label="Dated coding profile snapshot">
+              <span><strong data-metric="solved-total">{codingSnapshot.aggregate.totalSolved.toLocaleString("en-IN")}</strong> recorded problems</span>
+              <span><strong data-metric="codechef-rating">{codechef?.rating === undefined ? "Not reported" : codechef.rating.toLocaleString("en-IN")}</strong> CodeChef rating</span>
+              <small>{sourceLabel} · {codingSnapshot.aggregate.asOf}</small>
+            </p>
           </div>
           <div className={styles.contactBar} aria-label="Contact and professional profiles">
             <a href={`mailto:${socials.email}`}>Email <ArrowUpRight aria-hidden="true" size={14} /></a>
@@ -73,13 +84,13 @@ export default function QuickReviewPage() {
 
           <section className={styles.work} aria-labelledby="selected-work">
             <div className={styles.sectionHeading}>
-              <div><p className={styles.sectionIndex}>01 / SELECTED WORK</p><h2 id="selected-work">Built to be examined.</h2></div>
+              <div><p className={styles.sectionIndex}>01 / SELECTED WORK</p><h2 id="selected-work">Selected work.</h2></div>
               <Link className={styles.allWork} href="/projects">Explore all work <ArrowUpRight aria-hidden="true" size={15} /></Link>
             </div>
             <ol className={styles.projectList}>
               {selectedProjects.map((project, index) => (
                 <li className={styles.project} key={project.slug}>
-                  <span className={styles.projectIndex}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={`${styles.projectIndex} ${index === 0 ? styles.projectIndexLead : ""}`}>{String(index + 1).padStart(2, "0")}</span>
                   <div className={styles.projectMain}>
                     <p className={styles.projectType}>{project.type} <span aria-hidden="true">/</span> {project.status.replaceAll("-", " ")}</p>
                     <h3>{project.title}</h3>

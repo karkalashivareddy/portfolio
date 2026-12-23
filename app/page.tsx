@@ -1,6 +1,10 @@
 import HybridHome from "../components/hybrid/HybridHome";
+import { getCodolioSnapshot } from "../lib/codolio";
 
-/** The home story is served without waiting on coding-platform APIs. */
-export default function HomePage() {
-  return <HybridHome />;
+export const dynamic = "force-dynamic";
+
+/** Home uses the same dated live-or-fallback snapshot as Coding and Quick Review. */
+export default async function HomePage() {
+  const codingSnapshot = await getCodolioSnapshot();
+  return <HybridHome codingSnapshot={codingSnapshot} />;
 }
