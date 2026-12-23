@@ -1,0 +1,40 @@
+.atmosphere {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.far,.middle,.near {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.far { animation: drift-far 27s ease-in-out infinite alternate; }
+.middle { animation: drift-middle 19s ease-in-out infinite alternate; }
+.near { animation: drift-near 13s ease-in-out infinite alternate; }
+
+.atmosphere[data-paused="true"] .far,
+.atmosphere[data-paused="true"] .middle,
+.atmosphere[data-paused="true"] .near { animation-play-state: paused; }
+
+@keyframes drift-far {
+  from { translate: -7px 0; }
+  to { translate: 9px 0; }
+}
+@keyframes drift-middle {
+  from { translate: 9px 0; }
+  to { translate: -13px 0; }
+}
+@keyframes drift-near {
+  from { translate: -13px 0; }
+  to { translate: 16px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .far,.middle,.near { animation: none; will-change: auto; }
+}

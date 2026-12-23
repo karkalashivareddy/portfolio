@@ -15,7 +15,7 @@ const datedTimeline = timeline.filter((entry) => entry.date !== "Ongoing");
 
 export default function JourneyPage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.head}>
         <div>
           <p className={styles.kicker}>07 / Journey · dated work and learning</p>
@@ -28,8 +28,11 @@ export default function JourneyPage() {
       </header>
       <section className={styles.rail} aria-label="Dated engineering and learning milestones">
         {datedTimeline.map((entry, index) => (
-          <article className={styles.entry} key={`${entry.date}-${entry.title}`}>
-            <span className={styles.date}>{entry.date} / {String(index + 1).padStart(2, "0")}</span>
+          <article
+            className={`${styles.entry} ${index === 0 ? styles.origin : ""} ${index === datedTimeline.length - 1 ? styles.latest : ""}`}
+            key={`${entry.date}-${entry.title}`}
+          >
+            <span className={styles.date}>{entry.date}<span aria-hidden="true"> / {String(index + 1).padStart(2, "0")}</span></span>
             <div><h2>{entry.title}</h2><p>{entry.detail}</p></div>
             <small className={styles.meta}>{entry.kind}<br />{entry.source}</small>
           </article>
@@ -39,6 +42,6 @@ export default function JourneyPage() {
         <span>Academic work · public artifacts · ongoing practice</span>
         <Link href="/projects">Explore the projects ↗</Link>
       </footer>
-    </main>
+    </div>
   );
 }

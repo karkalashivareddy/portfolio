@@ -21,12 +21,16 @@ const palettes: Record<string, { accent: number; secondary: number; background: 
 
 function point(x: number, y: number, z: number) { return new Vector3(x, y, z); }
 
-export function createProjectExhibit(canvas: HTMLCanvasElement, slug: string, initialReduced: boolean, initialActive = true, context: "archive" | "case-study" = "case-study"): Exhibit {
+export function createProjectExhibit(canvas: HTMLCanvasElement, slug: string, initialReduced: boolean, initialActive = true): Exhibit {
   const palette = palettes[slug] ?? palettes["command-argument-passing-system"];
   const scene = new Scene();
   const background=new Color(palette.background);
-  scene.background=context==="archive"?null:background;
-  scene.fog=context==="archive"?null:new FogExp2(background,.065);
+  // The authored editorial artwork is the exhibit's stable backplate. Keep
+  // this renderer transparent in both archive and case-study contexts so the
+  // animated system path sits over that same image instead of swapping it for
+  // a second unrelated scene at hydration time.
+  scene.background=null;
+  scene.fog=new FogExp2(background,.065);
   const camera = new PerspectiveCamera(38, 1, .1, 80);
   camera.position.set(0, .12, 6.1);
   camera.lookAt(0, 0, 0);
@@ -40,8 +44,8 @@ export function createProjectExhibit(canvas: HTMLCanvasElement, slug: string, in
     "command-argument-passing-system": [[0, .12, 6.1], [-.48, .35, 5.45], [.5, -.15, 5.65]],
   };
   const cameraRoute = cameraRoutes[slug] ?? cameraRoutes["command-argument-passing-system"];
-  const renderer = new WebGLRenderer({ canvas, alpha: context==="archive", antialias: true, powerPreference: "low-power" });
-  if(context==="archive")renderer.setClearColor(0x000000,0);
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+  renderer.setClearColor(0x000000,0);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.28;

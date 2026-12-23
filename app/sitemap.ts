@@ -15,7 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/journey`, changeFrequency: "monthly", priority: 0.6, lastModified: now },
     { url: `${SITE_URL}/learning`, changeFrequency: "monthly", priority: 0.6, lastModified: now },
     { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.5, lastModified: now },
-    { url: `${SITE_URL}/visual-lab`, changeFrequency: "monthly", priority: 0.4, lastModified: now },
   ];
 
   for (const p of projects) {

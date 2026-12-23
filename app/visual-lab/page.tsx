@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import VisualLab from "../../components/visual-lab/VisualLab";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Visual Lab",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function VisualLabPage() {
-  return <VisualLab />;
+  notFound();
 }

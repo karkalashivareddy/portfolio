@@ -1,0 +1,56 @@
+.exhibit {
+  --ink: #1d2230;
+  --muted: #555f70;
+  --line: #d9deea;
+  --cobalt: #2c49d8;
+  --crimson: #bb2940;
+  margin: clamp(34px, 5vw, 70px) 0 24px;
+  padding: clamp(18px, 3vw, 34px);
+  color: var(--ink);
+  background: #f7f7fa;
+  border: 1px solid #dfe3ec;
+  border-radius: 18px;
+}
+
+.header { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 8px; color: var(--crimson); font: 700 10px/1.2 var(--font-jetbrains), monospace; letter-spacing: .12em; }
+.header h3 { margin: 0; font: 500 clamp(24px, 3.3vw, 38px)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.03em; }
+.disclosure { max-width: 265px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: right; }
+.body { display: grid; grid-template-columns: minmax(160px, .38fr) minmax(0, 1fr); gap: 0 34px; padding-top: 24px; }
+.layerNav { display: grid; align-content: start; gap: 4px; }
+.layerButton,.layerActive { display: flex; align-items: center; gap: 14px; min-height: 50px; padding: 0 12px; color: #4b5364; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
+.layerButton > span,.layerActive > span { color: #596273; font: 10px/1 var(--font-jetbrains), monospace; }
+.layerButton:hover,.layerActive { color: var(--ink); background: #fff; border-color: var(--crimson); }
+.layerActive { box-shadow: inset 2px 0 var(--crimson); }
+.layerButton:focus-visible,.layerActive:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.trace { position: relative; grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: space-between; height: 48px; margin-bottom: 15px; }
+.traceLine { position: absolute; right: 0; left: 0; height: 1px; background: var(--line); }
+.traceNode,.traceNodeActive { z-index: 1; width: 9px; height: 9px; border: 1px solid #929aab; border-radius: 50%; background: #f7f7fa; }
+.traceNodeActive { border-color: var(--crimson); background: var(--crimson); }
+.traceCursor { position: absolute; z-index: 2; width: 15px; height: 15px; border: 1px solid rgba(187,41,64,.28); border-radius: 50%; transform: translateX(-50%); pointer-events: none; transition: left 280ms cubic-bezier(.22,1,.36,1); }
+.detail { grid-column: 2; min-height: 260px; padding: 22px 24px 24px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.detailHeading { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #656e7d; font: 10px/1.2 var(--font-jetbrains), monospace; letter-spacing: .1em; }
+.detailHeading > span { color: var(--crimson); }
+.detail h4 { margin: 22px 0 9px; font: 500 clamp(22px, 2.8vw, 31px)/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+.detail > p { max-width: 60ch; margin: 0; color: #424a59; font-size: 14px; line-height: 1.6; }
+.detail ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.detail li { padding: 8px 10px; color: #30394d; font-size: 12px; line-height: 1.2; background: #f0f2f8; border: 1px solid #e2e5ed; border-radius: 999px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 18px; padding-top: 14px; color: var(--muted); border-top: 1px solid var(--line); font-size: 11px; line-height: 1.4; }
+
+@media (max-width: 680px) {
+  .exhibit { padding: 18px 14px; border-radius: 14px; }
+  .header { display: block; }
+  .disclosure { margin-top: 11px; text-align: left; }
+  .body { grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
+  .layerNav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .layerButton,.layerActive { justify-content: center; gap: 6px; min-height: 44px; padding: 4px; font-size: 12px; }
+  .trace { grid-column: 1; grid-row: 2; height: 28px; margin: 0 6px; }
+  .detail { grid-column: 1; grid-row: 3; min-height: 0; padding: 18px 16px; }
+  .detail h4 { margin-top: 17px; }
+  .detail ul { margin-top: 16px; }
+  .footer { display: grid; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layerButton,.layerActive,.traceCursor { transition: none; }
+}

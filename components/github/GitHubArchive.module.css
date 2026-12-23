@@ -374,3 +374,154 @@
   .desktopRepositoryKey a>span{font-size:13px;line-height:1.4}
   .desktopRepositoryKey a small{font-size:11px;line-height:1.4}
 }
+
+/* Shared paper and cobalt treatment for the GitHub archive. */
+.archive{--ink:#11131b;--paper:#fff;--mineral:#f1f3ff;--stone:#5d6170;--copper:#2448ef;--line:rgba(17,19,27,.18)}
+.archive .indexSection{background:#f3f5ff;color:var(--ink)}
+.archive .indexSection .sectionHead>p:last-child,.archive .snapshotMark,.archive .filterBar>span,.archive .tableLabel,.archive .languageAxis,.archive .visualNote,.archive .indexFoot{color:#50556a}
+.archive .snapshotMark,.archive .filterBar button,.archive .tableLabel,.archive .repoList li,.archive .mobileRepoList{border-color:rgba(17,19,27,.2)}
+.archive .snapshotMark strong,.archive .snapshotMark div b{color:var(--ink)}
+.archive .filterBar button{color:var(--ink)}
+.archive .filterBar button[aria-pressed="true"]{background:#2448ef;color:#fff;border-color:#2448ef}
+.archive .filterBar button[aria-pressed="true"] i{color:#fff}
+.archive .repoIdentity>a,.archive .mobileRepoList a{color:var(--ink)}
+.archive .repoIdentity p,.archive .mobileRepoList small,.archive .mobileRepoList em,.archive .empty,.archive .updated,.archive .repoStats{color:#50556a}
+.archive .indexSection .sectionHead .kicker,.archive .indexSection .mobileRepoList li>span,.archive .indexSection .mobileRepoList .language{color:#50556a!important}
+.archive .indexSection .repoList .rowIndex,.archive .indexSection .repoList .language{color:#50556a!important}
+.archive .indexSection .mobileRepoList a{color:#11131b!important}
+.archive .indexSection .mobileRepoList a small,.archive .indexSection .mobileRepoList a em{color:#50556a!important}
+.archive .indexSection .mobileRepoList li>span{color:#50556a!important}
+.archive .indexSection .mobileRepoList a:hover,.archive .indexSection .mobileRepoList a:focus-visible{color:#2345e8!important}
+.archive .languageCount small,.archive .recentList small,.archive .footer{color:#5d6170}
+.archive .barTrack{background:rgba(17,19,27,.12)}
+.archive .barTrack i{background:#2448ef}
+.archive .trailLinks a:last-child,.archive .recentList>a:hover b,.archive .scrollCue:hover{color:#2448ef}
+.archive .hero{color:var(--ink);border-color:var(--line);background:radial-gradient(ellipse at 76% 48%,rgba(36,72,239,.09),transparent 43%),linear-gradient(118deg,#fff 0%,#f8f9ff 58%,#f1f3ff 100%)}
+.archive .hero::before{background-image:linear-gradient(rgba(17,19,27,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(17,19,27,.035) 1px,transparent 1px)}
+.archive .hero::after{border-color:rgba(36,72,239,.16);box-shadow:0 0 0 54px rgba(36,72,239,.025),0 0 0 108px rgba(36,72,239,.018)}
+.archive .masthead{color:#50556a;border-color:var(--line)}
+.archive .masthead b,.archive .kicker,.archive .hero .kicker,.archive .hero h1 i,.archive .sectionHead h2 i,.archive .recentIntro h2 i{color:#2448ef}
+.archive .hero h1{color:#11131b}
+.archive .heroAside>p{color:#50556a}
+.archive .scrollCue{border-color:#11131b;color:#11131b}
+.archive .constellationWrap{border-color:var(--line);background:radial-gradient(ellipse at 50% 42%,rgba(36,72,239,.08),transparent 68%);box-shadow:0 15px 45px rgba(20,30,70,.08)}
+.archive .clusterLabel,.archive .constellationNode text,.archive .constellationNode:focus-visible text{fill:#11131b}
+.archive .clusterCount,.archive .constellationNote{fill:#50556a;color:#50556a}
+.archive .clusterSpine{stroke:rgba(17,19,27,.3)}
+.archive .constellationNode circle{stroke:#fff}
+.archive .constellationNode:hover circle,.archive .constellationNode:focus-visible circle{fill:#2448ef;stroke:#11131b}
+.archive .colophon{color:#50556a;border-color:var(--line)}
+.archive .constellationWrap:focus-visible,.archive .masthead a:focus-visible,.archive .footer a:focus-visible,.archive .trailLinks a:focus-visible,.archive .repoIdentity a:focus-visible,.archive .recentList a:focus-visible{outline-color:#2448ef}
+@media(max-width:700px){.archive .constellationWrap{scrollbar-color:#2448ef #edf0ff}}
+
+@media(min-width:701px) {
+  /* The language map is the page's main plate; align the title with its top
+     edge instead of vertically centering it against the taller repository key. */
+  .archive .heroBody { align-items: start; align-content: start; }
+  .archive .heroCopy { align-self: start; margin-top: clamp(30px, 4vh, 52px); }
+  .archive .constellationWrap { align-self: start; }
+}
+
+/* Selected source inspector: nodes select one truthful repository record. */
+.archive .heroBody { min-height: 0; padding-block: clamp(30px, 4vh, 42px) 24px; }
+.archive .heroCopy { align-self: center; margin-top: 0; }
+.archive .constellationWrap { align-self: center; padding: 10px 12px 12px; box-shadow: none; }
+.archive .constellation { max-height: 300px; }
+.archive .constellationNode { cursor: pointer; outline: none; }
+.archive .constellationNode circle { transition: fill .18s ease, stroke-width .18s ease, r .18s ease; }
+.archive .constellationNode[aria-pressed="true"] circle,
+.archive .constellationNode:hover circle,
+.archive .constellationNode:focus-visible circle { fill: #2448ef !important; stroke: #11131b !important; stroke-width: 3.5; }
+.archive .constellationNode:focus-visible .nodeLabel { text-decoration: underline; text-decoration-thickness: 2px; }
+.archive .desktopRepositoryKey { display: none; }
+.archive .selectedRepository { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px 28px; align-items: center; padding: 16px 4px 14px; border-top: 1px solid var(--line); }
+.archive .selectedRepositoryCopy > span { display: flex; align-items: center; gap: 12px; color: #50556a; font: 10px/1.4 var(--font-mono,monospace); letter-spacing: .1em; text-transform: uppercase; }
+.archive .selectedRepositoryCopy > span b { color: #2448ef; font-weight: 600; }
+.archive .selectedRepositoryCopy h2 { margin: 6px 0 4px; color: #11131b; font-size: clamp(18px,1.6vw,22px); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; overflow-wrap: anywhere; }
+.archive .selectedRepositoryCopy p { margin: 0; color: #50556a; font-size: 13px; line-height: 1.5; }
+.archive .selectedRepositoryCopy small { display: block; margin-top: 6px; color: #5d6170; font: 10px/1.4 var(--font-mono,monospace); }
+.archive .selectedRepositoryActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.archive .selectedRepositoryActions a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 0 12px; border: 1px solid #bfc9ed; color: #1e3cb8; background: #fff; font-size: 12px; font-weight: 600; text-decoration: none; }
+.archive .selectedRepositoryActions a:hover,.archive .selectedRepositoryActions a:focus-visible { color: #fff; background: #2448ef; border-color: #2448ef; }
+.archive .selectedRepositoryActions a:focus-visible,.archive .constellationNode:focus-visible { outline: 2px solid #2448ef; outline-offset: 3px; }
+.archive .mobileConstellation { display: none; }
+.archive .constellationNote { padding-top: 7px; font-size: 9px; letter-spacing: .04em; text-transform: none; }
+@media(max-width:700px) {
+  .archive .heroBody { grid-template-columns: minmax(0,1fr); gap: 22px; padding-block: 42px 28px; }
+  .archive .heroCopy { margin: 0; }
+  .archive .constellation { display: none; }
+  .archive .mobileConstellation { display: block; padding: 0 12px; }
+  .archive .mobileConstellation details { border-top: 1px solid rgba(17,19,27,.16); }
+  .archive .mobileConstellation details:last-child { border-bottom: 1px solid rgba(17,19,27,.16); }
+  .archive .mobileConstellation summary { display: grid; grid-template-columns: 9px minmax(0,1fr) auto; align-items: center; gap: 9px; min-height: 48px; color: #11131b; font-size: 14px; font-weight: 650; cursor: pointer; list-style: none; }
+  .archive .mobileConstellation summary::-webkit-details-marker { display: none; }
+  .archive .mobileConstellation summary i { width: 8px; height: 8px; border-radius: 50%; }
+  .archive .mobileConstellation summary small { color: #50556a; font: 10px/1.4 var(--font-mono,monospace); }
+  .archive .mobileConstellation ul { margin: 0; padding: 0 0 8px 18px; list-style: none; }
+  .archive .mobileConstellation li { border-top: 1px solid rgba(17,19,27,.09); }
+  .archive .mobileConstellation li button { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 7px 4px; border: 0; color: #11131b; background: transparent; text-align: left; cursor: pointer; }
+  .archive .mobileConstellation li button[aria-pressed="true"] { color: #2448ef; }
+  .archive .mobileConstellation li button span { font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+  .archive .mobileConstellation li button small { color: #50556a; font: 10px/1.4 var(--font-mono,monospace); }
+  .archive .mobileConstellation li button:focus-visible { outline: 2px solid #2448ef; outline-offset: -2px; }
+  .archive .selectedRepository { grid-template-columns: 1fr; gap: 12px; padding: 15px 12px; background: #f1f3ff; }
+  .archive .selectedRepositoryActions { justify-content: flex-start; }
+  .archive .selectedRepositoryActions a { min-height: 44px; }
+  .archive .selectedRepository { gap: 9px; padding: 12px; }
+  .archive .selectedRepositoryCopy h2 { margin-top: 4px; font-size: 17px; line-height: 1.15; }
+  .archive .selectedRepositoryCopy p { font-size: 12px; line-height: 1.4; }
+  .archive .selectedRepositoryCopy small { margin-top: 4px; font-size: 9px; }
+  .archive .selectedRepositoryActions a { min-height: 40px; }
+  .archive .mobileConstellation { padding-inline: 8px; }
+  .archive .mobileConstellation summary { min-height: 44px; gap: 8px; font-size: 13px; }
+  .archive .mobileConstellation summary small { font-size: 9px; }
+  .archive .mobileConstellation ul { padding-left: 12px; }
+  .archive .mobileConstellation li button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 5px 4px;
+  }
+  .archive .mobileConstellation li button span { font-size: 12px; line-height: 1.25; }
+  .archive .mobileConstellation li button small { font-size: 9px; line-height: 1.25; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .archive .constellationNode circle { transition: none; }
+}
+/* High-specificity repair for the atlas opening map and its typography. */
+.archive .hero h1{color:#11131b!important}
+.archive .hero h1 i{color:#2448ef!important}
+.archive .hero .clusterLabel,.archive .hero .constellationNode text,.archive .hero .constellationNode:focus-visible text{fill:#11131b!important}
+.archive .hero .clusterCount,.archive .hero .constellationNote{fill:#50556a!important;color:#50556a!important}
+.archive .hero .clusterSpine{stroke:rgba(17,19,27,.3)!important}
+.archive .hero .constellationNode circle{stroke:#fff!important}
+.archive .hero .constellationNode:hover circle,.archive .hero .constellationNode:focus-visible circle{fill:#2448ef!important;stroke:#11131b!important}
+.archive .constellationNode .nodeLabel{fill:#11131b!important;font-weight:600!important}
+.archive .constellationNode .fullNameReveal text{fill:#11131b!important}
+.archive .constellationNode .fullNameReveal rect{fill:#fff!important;stroke:#2448ef!important}
+.archive .constellationWrap{background:linear-gradient(180deg,#fff,#f6f8ff)!important}
+.archive .clusterLabel,.archive .constellationNode .nodeLabel,.archive .constellationNode .fullNameReveal text{fill:#11131b!important;font-weight:700!important}
+.archive .clusterCount,.archive .constellationNote{fill:#3f4658!important;color:#3f4658!important}
+.archive .constellationNode circle{stroke:#fff!important;stroke-width:2.5}
+.sortControl{display:flex;align-items:center;gap:10px;margin:22px 0 14px;color:#50556a;font:600 11px/1.3 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase}
+.sortControl select{min-height:42px;padding:0 34px 0 12px;border:1px solid #cbd1df;border-radius:5px;color:#171922;background:#fff;font:600 13px/1.2 var(--font-inter),Inter,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.sortControl select:focus-visible{outline:2px solid #2345e8;outline-offset:2px}
+@media(max-width:700px){.sortControl{align-items:flex-start;flex-direction:column;gap:6px}.sortControl select{width:100%}}
+.archive .mobileConstellation{border-color:rgba(17,19,27,.22)!important}
+.archive .mobileConstellation section{border-color:rgba(17,19,27,.16)!important}
+.archive .mobileConstellation h3{color:#2345e8!important}
+.archive .mobileConstellation h3 small{color:#50556a!important}
+.archive .mobileConstellation li,.archive .mobileConstellation li a{color:#11131b!important}
+.archive .mobileConstellation li span,.archive .mobileConstellation li a>small{color:#50556a!important}
+.archive .mobileConstellation li a:hover,.archive .mobileConstellation li a:focus-visible{color:#2345e8!important}
+/* The repository key inside the map is also part of the dark legacy hero. */
+.archive .hero .desktopRepositoryKey{border-color:var(--line)!important}
+.archive .hero .desktopRepositoryKey a{color:#11131b!important;border-color:rgba(17,19,27,.18)!important}
+.archive .hero .desktopRepositoryKey a>span{color:#11131b!important}
+.archive .hero .desktopRepositoryKey a small{color:#50556a!important}
+.archive .hero .desktopRepositoryKey a svg{color:#2448ef!important}
+.archive .hero .desktopRepositoryKey a:hover>span,.archive .hero .desktopRepositoryKey a:focus-visible>span{color:#2448ef!important}
+.archive .hero .desktopRepositoryKey a:focus-visible{outline-color:#2448ef!important}

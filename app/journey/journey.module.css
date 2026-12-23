@@ -1,13 +1,13 @@
 .page {
-  --journey-copper: #a65e37;
-  --journey-ink: #17191c;
-  --journey-muted: #59564f;
+  --journey-copper: #2345e8;
+  --journey-ink: #11131b;
+  --journey-muted: #5d6170;
   min-height: 100svh;
   padding: clamp(7rem, 12vw, 10rem) max(1.25rem, calc((100vw - 1240px) / 2)) 7rem;
   position: relative;
   overflow: hidden;
   color: var(--journey-ink);
-  background: linear-gradient(160deg, #e9e5dc, #f2efe8 48%, #d9d6cf);
+  background: linear-gradient(160deg, #f8f9fc, #fff 48%, #f0f2f8);
 }
 
 .page::before {
@@ -17,10 +17,29 @@
   pointer-events: none;
   background:
     linear-gradient(115deg, transparent 65%, #17191c08 65.1%),
-    radial-gradient(ellipse at 10% 40%, #ba795022, transparent 40%);
+    radial-gradient(ellipse at 10% 40%, #2345e808, transparent 40%);
 }
 
 .page > * { position: relative; }
+
+/* The chronology now sits inside the same approved landscape world as the
+   homepage. A source-matched ridge is kept to the right, leaving the headline
+   and date rail clear while connecting the route's visual story. */
+.page::after {
+  position: absolute;
+  z-index: 0;
+  top: 9rem;
+  right: 0;
+  width: min(54vw, 780px);
+  height: clamp(300px, 35vw, 520px);
+  content: "";
+  pointer-events: none;
+  background: url("/assets/portfolio/hybrid-09-10/hero-landscape.webp") right top / contain no-repeat;
+  opacity: .28;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 44%, #000 100%), linear-gradient(180deg, transparent 0%, #000 30%, #000 76%, transparent 100%);
+  mask-composite: intersect;
+}
+.page > * { z-index: 1; }
 
 .head {
   display: grid;
@@ -32,7 +51,7 @@
 }
 
 .kicker {
-  color: #786f66;
+  color: #5d6170;
   font: 10px var(--font-mono, monospace);
   letter-spacing: .15em;
   text-transform: uppercase;
@@ -47,7 +66,7 @@
 }
 
 .title i { color: var(--journey-copper); font-style: normal; }
-.dek { max-width: 38ch; color: #57534d; font-size: 1.05rem; line-height: 1.7; }
+.dek { max-width: 38ch; color: #4b5363; font-size: 1.05rem; line-height: 1.7; }
 
 .count {
   color: #17191c12;
@@ -77,29 +96,69 @@
 .rail::before {
   width: 3px;
   transform: translateX(-1px);
-  background: linear-gradient(180deg, var(--journey-copper), #ba7950 48%, #777873 100%);
-  box-shadow: 0 0 18px #ba795025;
+  background: linear-gradient(180deg, var(--journey-copper), #8f9cf0 52%, #d4d8e5 100%);
 }
 
 .rail::after {
   left: calc(var(--track-x) + 8px);
   width: 1px;
   opacity: .35;
-  background: linear-gradient(180deg, #ba7950, transparent 84%);
+  background: linear-gradient(180deg, #8f9cf0, transparent 84%);
 }
 
 .entry {
   --entry-branch: 2.25rem;
+  --entry-shift: 0px;
   display: grid;
   grid-template-columns: minmax(116px, 150px) minmax(0, 1fr) minmax(140px, 190px);
   align-items: start;
   gap: clamp(1.25rem, 3vw, 2.75rem);
   position: relative;
-  padding: 1.35rem 0 2.25rem var(--entry-branch);
+  width: calc(100% - var(--entry-shift));
+  margin-left: var(--entry-shift);
+  padding: 1rem 0 1.35rem var(--entry-branch);
   isolation: isolate;
 }
 
-.entry + .entry { margin-top: 1.4rem; }
+.entry + .entry { margin-top: .45rem; }
+
+.origin {
+  padding-top: 1.6rem;
+  padding-bottom: 2rem;
+  border: 1px solid #dfe4f2;
+  border-radius: 10px;
+  background: linear-gradient(112deg, #fff 0%, #fff 62%, #f1f3ff 100%);
+  box-shadow: 0 10px 28px #18285b0a;
+}
+
+.origin::after {
+  width: 14px;
+  height: 14px;
+  left: -6px;
+  background: #2345e8;
+  box-shadow: 0 0 0 5px #e8ecff;
+}
+
+.origin h2 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.origin p { max-width: 52ch; }
+
+.latest {
+  margin-top: 2rem !important;
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+  border-top: 1px solid #dce1eb;
+}
+
+.latest::after {
+  background: #fff;
+  box-shadow: 0 0 0 4px #e8ecff, inset 0 0 0 2px #2345e8;
+}
 
 .entry::before,
 .entry::after {
@@ -113,17 +172,17 @@
   left: 0;
   width: var(--entry-branch);
   height: 1px;
-  background: linear-gradient(90deg, #ba795080, #ba7950);
+  background: linear-gradient(90deg, #2345e840, #2345e8);
 }
 
 .entry::after {
   left: -5px;
   width: 11px;
   height: 11px;
-  border: 2px solid #f2efe8;
+  border: 2px solid #f8f9fc;
   border-radius: 50%;
   background: var(--journey-copper);
-  box-shadow: 0 0 0 4px #ba79502a, 0 0 0 1px #a65e3780;
+  box-shadow: 0 0 0 4px #2345e814;
 }
 
 .date {
@@ -150,16 +209,24 @@
 
 .meta {
   padding-top: .18rem;
-  color: #6c675f;
+  color: #4b5363;
   font: 9px/1.7 var(--font-mono, monospace);
   letter-spacing: .1em;
   text-transform: uppercase;
 }
 
-/* Alternating editorial offsets make the milestones read as a progression. */
-.entry:nth-child(even) { --entry-branch: 3.15rem; }
-.entry:nth-child(even) > div { transform: translateX(clamp(.5rem, 2.2vw, 2rem)); }
-.entry:nth-child(even) .meta { transform: translateX(clamp(.25rem, 1vw, .75rem)); }
+/* Every other milestone branches to the right; metadata stays aligned to the
+   column edge. The connector reaches back to the same chronology spine. */
+.entry:nth-child(even) {
+  --entry-branch: 2.5rem;
+  --entry-shift: clamp(2.25rem, 5vw, 4.5rem);
+}
+.entry:nth-child(even)::before {
+  left: calc(-1 * var(--entry-shift));
+  width: calc(var(--entry-branch) + var(--entry-shift));
+}
+.entry:nth-child(3n) { grid-template-columns: minmax(116px, 130px) minmax(0, 1fr) minmax(112px, 150px); }
+.entry:nth-child(3n) .meta { max-width: 18ch; }
 
 .end {
   display: flex;
@@ -168,7 +235,7 @@
   margin-top: 2.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid #17191c30;
-  color: #655e56;
+  color: #4b5363;
   font: 11px var(--font-mono, monospace);
   text-transform: uppercase;
 }
@@ -178,6 +245,17 @@
 
 @media (max-width: 760px) {
   .page { padding-top: 6.5rem; }
+  .page::after {
+    top: 21rem;
+    width: 100%;
+    height: 13rem;
+    background-image: url("/assets/portfolio/hybrid-09-10/mobile-hero-cover.webp");
+    background-position: right top;
+    background-size: auto 100%;
+    opacity: .28;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 100%), linear-gradient(180deg, transparent 0%, #000 48%, #000 78%, transparent 100%);
+    mask-composite: intersect;
+  }
   .head { grid-template-columns: 1fr; gap: 1.5rem; }
   .title { font-size: clamp(4.2rem, 18vw, 7rem); }
   .count { display: none; }
@@ -186,11 +264,22 @@
   .entry,
   .entry:nth-child(even) {
     --entry-branch: 1.05rem;
+    --entry-shift: 0px;
+    width: 100%;
+    margin-left: 0;
     grid-template-columns: minmax(0, 1fr);
     gap: .55rem;
     padding: 1rem 0 1.7rem var(--entry-branch);
   }
-  .entry + .entry { margin-top: 1.05rem; }
+  .entry + .entry { margin-top: .2rem; }
+  .origin {
+    padding: 1.15rem .8rem 1.35rem 1.05rem;
+    border-radius: 8px;
+  }
+  .origin::before { top: 1.4rem; }
+  .origin::after { top: 1.28rem; }
+  .origin h2 { font-size: clamp(1.75rem, 7.8vw, 2.15rem); }
+  .latest { margin-top: 1.1rem !important; }
   .entry::before,
   .entry::after { top: 1.35rem; }
   .entry::after { left: -5px; }

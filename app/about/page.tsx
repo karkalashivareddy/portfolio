@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { profile, socials } from "../../data/profile";
 import { timeline } from "../../data/timeline";
 import EmailCopyButton from "../../components/ui/EmailCopyButton";
@@ -49,6 +50,20 @@ export default function AboutPage() {
           <Link href="/projects">Explore selected work <span aria-hidden="true">↗</span></Link>
         </div>
       </header>
+
+      <figure className={styles.landscape}>
+        <Image
+          src="/assets/portfolio/hybrid-09-10/hero-landscape.webp"
+          alt="A cobalt tree and distant mountain ridges above a quiet valley"
+          fill
+          sizes="(max-width: 700px) 100vw, 1280px"
+          priority
+        />
+        <figcaption>
+          <span>FIELD NOTE / 02</span>
+          <span>Learn the terrain. Then build with it.</span>
+        </figcaption>
+      </figure>
 
       <section className={styles.record} aria-labelledby="record-title">
         <div className={styles.recordIntro}>

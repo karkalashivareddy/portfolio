@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <div className="portfolio-not-found">
       <section aria-labelledby="not-found-title">
-        <p className="portfolio-not-found-label">THE INVISIBLE ENGINEER / ROUTE NOT FOUND</p>
+        <p className="portfolio-not-found-label">PORTFOLIO / ROUTE NOT FOUND</p>
         <h1 id="not-found-title">404<span>.</span></h1>
         <p className="portfolio-not-found-copy">This address does not match a page in the portfolio. Choose a route below to continue.</p>
         <nav aria-label="Helpful destinations">

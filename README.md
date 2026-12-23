@@ -1,35 +1,29 @@
-﻿# Karkala Shiva Reddy — The Invisible Engineer
+# Karkala Shiva Reddy — Engineering Portfolio
 
-A Next.js portfolio built as an eight chapter engineering story. The home route pairs semantic HTML with one persistent Three.js WebGL scene: an authored procedural metal-and-ceramic core, original geometry, physical materials, camera keyframes and group transforms driven by native document scroll. The graphics are decorative; the profile, projects, chapter navigation and experiments remain usable without WebGL.
+A responsive portfolio for Karkala Shiva Reddy, a Computer Science undergraduate at KL University (B.Tech CSE, expected 2029). The experience follows the approved Hybrid 09 + 10 direction: editorial type and warm paper surfaces with the original cobalt landscape, restrained crimson project accents, and project-specific engineering exhibits.
 
-**Deployment:** local production preview only. No public deployment URL is verified or advertised. **Résumé:** no approved PDF was found; `/quick-review` provides a verified print-friendly profile.
+## Routes
 
-## Experience and routes
+- `/` — profile introduction, selected LifeLink work, project exhibition, engineering links and contact.
+- `/projects` — curated archive.
+- `/projects/[slug]` — case studies and evidence exhibits for LifeLink, LogInsight, CloudResilience, LLM Quality Monitoring, CAPS, PharmaStock, ForgeSense and supporting coursework.
+- `/coding` — dated platform records, verified achievements and coding history.
+- `/github` — searchable and inspectable repository snapshot.
+- `/about`, `/journey`, `/learning`, `/systems` — personal narrative, dated milestones, learning status and engineering relationships.
+- `/contact` — direct email and profile links in the approved sunset landscape.
+- `/quick-review` — compact recruiter profile with print support.
 
-- `/` — Awakening, Origin, Logic, Invisible World, Forge, Exhibition, Evolution and Beyond.
-- `/studio-preview` — three-moment scene prototype and normalized progress controls.
-- `/quick-review` — fast recruiter view, source links, contact and print/save-to-PDF.
-- `/projects` and `/projects/[slug]` — archive and evidence-led case studies.
-- `/coding`, `/github`, `/about`, `/journey`, `/learning`, `/systems`, `/visual-lab`, `/contact` — supporting routes.
-- Existing admin and API routes remain in place and require their configured server-side credentials.
+## Project evidence
 
-The BFS example is a deterministic traversal of its displayed graph. The stock/retry example is a conceptual simulation; it does not execute database code. CAPS means **Command Argument Passing System** and is not a sandbox. ForgeSense telemetry and model metrics are synthetic and do not establish live-plant performance. Project status, stack and attribution are in `data/projects.ts` and linked case studies.
+The project pages distinguish repository-backed implementation from explanatory artwork. Concept artwork is labeled and is not presented as a product screenshot. Project status, contribution scope, technical decisions, testing notes and limitations are drawn from the project records in `data/projects.ts` and the corresponding case-study content.
 
-## Rendering and interaction
+The seven flagship exhibits show different documented flows: LifeLink request and fulfillment, LogInsight event analysis, CloudResilience service topology, LLM evaluation and quality gates, CAPS process execution, PharmaStock inventory and FEFO, and ForgeSense synthetic telemetry analysis. Simulated or synthetic states are labeled; they do not claim live production execution.
 
-```mermaid
-flowchart LR
-  S[Native document scroll] --> P[Normalized journey progress]
-  P --> K[Typed camera and scene keyframes]
-  K --> C[Persistent Three.js renderer]
-  C --> G[Camera, core groups, shells, lights]
-  H[Semantic chapter HTML] --> I[Accessible navigation and experiments]
-  P --> H
-```
+## Motion and accessibility
 
-The scene uses custom `BufferGeometry` ribbons, cross-braces and split shell panels; Three.js physical/standard materials; a generated room environment; directional and point lighting; ACES tone mapping; adaptive pixel ratio; tab-visibility suspension; context-loss fallback; and disposal on unmount. Reduced motion and the pause control freeze the scene while document navigation continues. The visual measurements on the capture build reported 17–41 draw calls and approximately 26k–55k triangles depending on the chapter and visibility state; these are browser diagnostics, not frame-rate or device-performance claims.
+The home and Coding routes use the approved landscape artwork with a source-coordinate 2D canvas rig, source-derived foliage and a pause control. Valley atmosphere is clipped to traced regions of the source composition. These effects remain under visual refinement: the current raster artwork does not provide independent trunk, branch, foliage or mountain layers, so the full living-tree motion requirement is not yet accepted. Reduced-motion users receive a static landscape and the pause control is disabled.
 
-The model is procedural Three.js geometry, not a Blender-authored GLB. The project diagrams are explicitly labeled system visualizations, not screenshots of running products. Generated concept studies are kept separate from implementation evidence. See `docs/design/ASSET_MANIFEST.md` and the captured review frames.
+The site keeps native scrolling, direct route access, semantic headings, keyboard-accessible project controls and responsive navigation. Full manual screen-reader and physical-device verification has not been recorded.
 
 ## Local development
 
@@ -40,54 +34,46 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. For production-mode review:
+Open `http://localhost:3000`.
+
+For a production build and preview:
 
 ```powershell
 npm run build
-$env:PORT = '3211'
 npm run start
 ```
 
-Open `http://localhost:3211/` and `http://localhost:3211/quick-review`.
+The production server uses port 3000 unless `PORT` is set.
+
+## Checks
 
 ```powershell
 npm run lint
 npm run typecheck
 npm run build
 npm run test:e2e
-npm audit
 ```
 
-The Playwright suite starts its own production server on port 3210 and uses deterministic fixtures. It does not represent live Codolio/GitHub service availability. Two opt-in live upstream contract checks are skipped unless explicitly enabled. Do not set `PORTFOLIO_TEST_FIXTURES=1` in a deployment.
+`npm run test:e2e` starts an isolated production server on port 3210 and uses deterministic fixtures. Two optional upstream contract checks are skipped unless live checks are explicitly enabled. Fixture mode must not be enabled in deployment.
 
-## Data, privacy and configuration
+## Configuration and data
 
-Coding and GitHub snapshots carry source, timestamp and freshness state. Upstream data failures fall back to dated committed snapshots; the home hero does not wait for them. Metrics retain source scope and should not be interpreted as independent measures of skill.
+Coding and GitHub records retain their source and retrieval date. Project descriptions avoid combining platform totals or claiming unsupported deployment and performance results.
 
-Configuration defaults are safe in `.env.example` and `lib/config.ts`:
+Configuration defaults are in `.env.example` and `lib/config.ts`:
 
-- `GITHUB_TOKEN` raises the GitHub API rate limit when configured.
-- `ADMIN_TOKEN` enables the protected admin session. With it unset, admin functionality stays disabled.
-- `GITHUB_WEBHOOK_SECRET` enables signature-verified webhook deliveries.
-- `NEXT_PUBLIC_SITE_URL` must only be set to a verified public host; it is currently unset.
+- `GITHUB_TOKEN` optionally raises the GitHub API rate limit.
+- `ADMIN_TOKEN` enables the protected admin session; admin functionality stays disabled when unset.
+- `GITHUB_WEBHOOK_SECRET` enables signature-verified GitHub webhook deliveries.
+- `NEXT_PUBLIC_SITE_URL` should only be set to a verified public host. No public deployment URL is currently claimed.
 - `CODOLIO_TTL_MS` and `GITHUB_TTL_MS` adjust cache freshness windows.
-- `PORTFOLIO_TEST_FIXTURES` and `PORTFOLIO_FIXTURE_DIR` are test-only controls.
+- `PORTFOLIO_TEST_FIXTURES` and `PORTFOLIO_FIXTURE_DIR` are test-only settings.
 
-Never commit `.env`, real tokens, private project material or personal records. Current audit and review scope is recorded in `docs/portfolio/QA_REPORT.md`; clean npm audit results do not replace manual application-security testing.
+Never commit `.env` files, real tokens, private project material or personal records.
 
-## Design, evidence and review
+## Design and review records
 
-- [Creative constitution](docs/design/CREATIVE_CONSTITUTION.md)
-- [Visual specification](docs/design/VISUAL_SPECIFICATION.md)
-- [Storyboard](docs/design/STORYBOARD.md)
+- [Creative specification](docs/design/CREATIVE_SPECIFICATION.md)
+- [Visual contract](docs/design/VISUAL_CONTRACT.md)
+- [Acceptance matrix](docs/design/ACCEPTANCE_MATRIX.md)
 - [Motion specification](docs/design/MOTION_SPECIFICATION.md)
-- [Reference analysis](docs/design/REFERENCE_ANALYSIS.md)
-- [Asset manifest](docs/design/ASSET_MANIFEST.md)
-- [Visual review](docs/design/VISUAL_REVIEW.md)
-- [Implementation status](docs/design/IMPLEMENTATION_STATUS.md)
-- [Local review index and captures](docs/portfolio/review/index.html)
-- [QA report](docs/portfolio/QA_REPORT.md)
-- [Performance report](docs/portfolio/PERFORMANCE.md)
-- [Release checklist](docs/portfolio/RELEASE_CHECKLIST.md)
-
-The reference notes distinguish direct browser observation from pages that could not be loaded or motion that was not verified. No external site assets are included in the portfolio. See the review report for exact browser, screenshot, performance and accessibility limitations.

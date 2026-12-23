@@ -1,9 +1,9 @@
 .exhibit {
-  --ink: #17191c;
-  --paper: #f2efe8;
-  --stone: #62635e;
-  --copper: #ba7950;
-  --rule: rgba(23, 25, 28, .2);
+  --ink: #171922;
+  --paper: #f8f9fc;
+  --stone: #343b4a;
+  --copper: #17329e;
+  --rule: #dde1eb;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -17,16 +17,17 @@
 .heroTop,.eyebrow,.totalLabel,.totalMeta,.scrollCue,.profileHead,.metrics dt,.difficulty span,.badges,.plotEnds small,.milestones span,.footer p { font: 10px var(--font-mono, monospace); letter-spacing: .12em; text-transform: uppercase; }
 .heroTop { display: flex; justify-content: space-between; gap: 20px; color: var(--stone); }
 .heroBody { position: relative; flex: 1; display: flex; align-items: center; padding-block: clamp(42px, 7vh, 78px) 4vh; }
+.foliageGrowth { position: absolute; z-index: 0; top: 8%; right: -3.5%; bottom: 3%; width: min(48vw, 660px); min-height: 260px; overflow: hidden; }
 .heroCopy { position: relative; z-index: 2; max-width: min(43%, 540px); padding-block: 20px; }
-.eyebrow { margin: 0; color: #805437; }
+.eyebrow { margin: 0; color: #17329e; }
 .hero h1,.sectionHead h2 { margin: 20px 0; font-family: var(--font-display, var(--font-body, Arial, sans-serif)); font-weight: 450; letter-spacing: -.075em; line-height: .9; }
 .hero h1 { max-width: 12ch; font-size: clamp(54px, 6.4vw, 88px); }
-.hero h1 i,.sectionHead h2 i { color: #805437; font-weight: 400; }
+.hero h1 i,.sectionHead h2 i { color: #17329e; font-weight: 400; }
 .intro { max-width: 36ch; color: #454843; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.58; }
 .freshness { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; }
 .freshness>a,.profileHead a,.footer>a { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 5px; border-bottom: 1px solid currentColor; color: inherit; text-decoration: none; }
 .freshness>a { font: 10px var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; }
-.freshness>a:focus-visible,.profileHead a:focus-visible,.footer>a:focus-visible,.scrollCue:focus-visible,.milestones:focus-visible { outline: 2px solid #805437; outline-offset: 5px; }
+.freshness>a:focus-visible,.profileHead a:focus-visible,.footer>a:focus-visible,.scrollCue:focus-visible,.milestones:focus-visible { outline: 2px solid #2345e8; outline-offset: 5px; }
 .totalField { position: absolute; inset: 0 -2% -1% 34%; z-index: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; padding: clamp(56px, 8vh, 84px) 3vw 0 10%; }
 .totalField:before { content: ""; position: absolute; inset: 7% 0 4%; z-index: -2; background: radial-gradient(ellipse at 56% 42%, rgba(186,121,80,.16), transparent 58%), linear-gradient(180deg, transparent 0 76%, rgba(23,25,28,.12) 76.1%, transparent 76.4%); }
 .totalField:after { content: ""; position: absolute; inset: 15% 3% 9%; z-index: -1; border-block: 1px solid rgba(23,25,28,.18); pointer-events: none; }
@@ -97,8 +98,8 @@
 .milestones li { min-width: 100px; padding-top: 12px; border-top: 1px solid rgba(242,239,232,.4); }.milestones b { font-size: 21px; font-weight: 450; font-variant-numeric: tabular-nums; }.milestones span { display: block; margin-top: 8px; color: #d0d0ca; font-size: 8px; }
 .distribution .bars { max-width: 980px; margin: 44px 0 0; }.barRow { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 28px; padding: 13px 0; border-bottom: 1px solid var(--rule); }.barRow>div:first-child { display: flex; justify-content: space-between; gap: 12px; }.barRow span { font: 12px var(--font-mono,monospace); }.barRow b { font-weight: 500; }.barTrack { height: 5px; background: #dedbd3; }.barTrack i { display: block; height: 100%; }
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 30px 44px; }.footer p { color: #555750; }.footer>a { font-size: 14px; }
-.freshnessStatus { display: inline-flex; align-items: center; gap: 8px; color: #315b39; font: 10px var(--font-mono,monospace); }.freshnessStatus[data-record-origin="snapshot"],.freshnessStatus[data-record-status="stale"],.freshnessStatus[data-record-status="very-stale"] { color: #704710; }.freshnessStatus[data-record-status="unavailable"] { color: #842d27; }
-.freshnessStatus>:global(span:nth-child(2)) { color: #315b39 !important; }.freshnessStatus[data-status="synced"]>:global(span:nth-child(2)) { color: #365672 !important; }.freshnessStatus[data-status="stale"]>:global(span:nth-child(2)),.freshnessStatus[data-status="very-stale"]>:global(span:nth-child(2)) { color: #704710 !important; }.freshnessStatus[data-status="unavailable"]>:global(span:nth-child(2)) { color: #842d27 !important; }
+.freshnessStatus { display: inline-flex; align-items: center; gap: 8px; color: #24482b; font: 10px var(--font-mono,monospace); }.freshnessStatus[data-record-origin="snapshot"],.freshnessStatus[data-record-status="stale"],.freshnessStatus[data-record-status="very-stale"] { color: #553400; }.freshnessStatus[data-record-status="unavailable"] { color: #842d27; }
+.freshnessStatus>:global(span:nth-child(2)) { color: #24482b !important; }.freshnessStatus[data-status="synced"]>:global(span:nth-child(2)) { color: #294761 !important; }.freshnessStatus[data-status="stale"]>:global(span:nth-child(2)),.freshnessStatus[data-status="very-stale"]>:global(span:nth-child(2)) { color: #553400 !important; }.freshnessStatus[data-status="unavailable"]>:global(span:nth-child(2)) { color: #842d27 !important; }
 
 @media (max-width: 900px) {
   .heroCopy { max-width: 50%; }.totalField { left: 42%; padding-left: 8%; }
@@ -114,7 +115,7 @@
   .totalField { position: relative; inset: auto; width: 100%; height: auto; margin: 14px 0 0; padding: 10px 0 4px; border-top: 1px solid var(--rule); align-items: flex-start; }
   .totalLabel { font-size: 8px; letter-spacing: .07em; }.totalField>:global(.coding-hero-number) { font-size: clamp(54px,14vw,70px); }
   .practiceTerrain { inset: 34% 0 0; height: 62%; }.practiceTerrain text { font-size: 16px; }.terrainLegend { position: absolute; right: 22px; bottom: 10px; left: 22px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 12px; margin: 0; padding: 0; list-style: none; }
-  .terrainLegend li { display: flex; align-items: center; gap: 7px; color: #343632; font-size: 11px; line-height: 1.2; }.terrainLegend li span { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--legend-color); }
+  .terrainLegend li { display: flex; align-items: center; gap: 7px; color: #202635; font-size: 11px; line-height: 1.2; }.terrainLegend li span { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--legend-color); }
   .totalMeta { gap: 6px 10px; font-size: 8px; }.scrollCue { margin-top: 12px; }
   .section,.trajectory,.distribution { padding-block: 52px; }.sectionHead { display: block; }.sectionHead h2 { margin-top: 15px; font-size: clamp(48px,12vw,68px); }.sectionHead>p:last-child { margin-top: 16px; font-size: 14px; line-height: 1.55; }
   .profileGrid,.secondary>div { margin-top: 28px; }.profile { grid-template-columns: 26px minmax(0,1fr); gap: 10px 12px; padding-block: 18px; }
@@ -124,6 +125,22 @@
   .trajectory { margin-inline: -22px; padding-inline: 22px; }.plot { height: 220px; margin:34px 0 0 44px; }.plotEnds { font-size: 15px; }.plotEnds small { font-size:10px; }.plotGrid span { left:-42px; width:34px; font-size:10px; }.plot figcaption { bottom:-88px; max-width:28ch; font-size:11px; }.milestones { justify-content: flex-start; margin-top: 110px; }.milestones li { min-width: 106px; }
   .footer { align-items: flex-start; flex-direction: column; padding-block: 25px 34px; }
 }
+/* Hybrid editorial palette; preserve dated source data and the accessible plot. */
+.exhibit { --ink:#171922;--paper:#f8f9fc;--stone:#4b5363;--copper:#2345e8;--rule:#dde1eb; }
+.totalField { border-left-color:#2345e8;background:#f0f2f8; }
+.totalLabel,.heroTop,.scrollCue,.profileHead,.footer p { color:#202635!important; }
+.hero h1 i,.sectionHead h2 i,.eyebrow { color:#17329e; }
+.totalField p,.totalReadout span,.intro { color:#202635!important; }
+.terrainNode path,.terrainSignal path { fill:#9fb8ef;stroke:#3d5fae; }
+.terrainNode .terrainSide,.terrainSignal .terrainSide { fill:#6e8fd4; }
+.terrainNode .terrainCap,.terrainSignal .terrainCap { fill:#e0e8fc; }
+.profile,.profileHead,.history,.footer,.milestones { border-color:#dde1eb; }
+.history,.profile { background:#fff; }
+.profileHead a,.footer>a,.scrollCue { color:#2345e8; }
+.chartLine,.chartPoint,.badge,.milestone { --copper:#2345e8; }
+.metrics dt,.difficulty span,.plotEnds small,.milestones span { color:#303747!important; }
+.metrics dd.missing { color:#505a6c; }
+.totalField::before { background:radial-gradient(ellipse at 56% 42%,rgba(35,69,232,.1),transparent 58%); }
 @media (max-width: 360px) {
   .heroTop { gap: 8px; font-size: 7px; }.heroBody { padding-top: 28px; }.hero h1 { font-size: 50px; }
   .totalField { height: auto; }.barLabel { font-size: 11px; }
@@ -180,7 +197,7 @@
 .heroBody { padding-block: clamp(18px, 2.5vh, 28px) 14px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(230px, .9fr); gap: 4vw; }
 .hero h1 { margin-block: 12px; font-size: clamp(46px, 4.8vw, 66px); }
 .heroCopy { max-width: 560px; }
-.totalField { position: relative; inset: auto; z-index: 1; align-self: center; overflow: visible; padding: clamp(20px, 2.4vw, 34px); gap: 12px; border: 1px solid var(--rule); background: #e9e5dc; }
+.totalField { position: relative; inset: auto; z-index: 1; align-self: end; overflow: visible; padding: clamp(20px, 2.4vw, 34px); gap: 12px; border: 1px solid var(--rule); background: #e9e5dc; }
 .totalField:before,.totalField:after { display: none; }
 .totalField strong { font: 450 clamp(30px, 3.8vw, 52px)/.98 var(--font-display, sans-serif); letter-spacing: -.055em; }
 .totalField p { max-width: 34ch; margin: 0; color: #4f514c; font-size: 14px; line-height: 1.55; }
@@ -221,12 +238,19 @@
 .metrics dt { font-size: 12px; line-height: 1.3; }
 .metrics dd { font-size: clamp(18px,1.45vw,21px); }
 .missing {}
-.metrics dd.missing { color: #c6c4bd; font-size: 13px; font-weight: 450; letter-spacing: 0; }
+.metrics dd.missing { color: #505a6c; font-size: 13px; font-weight: 450; letter-spacing: 0; }
 .milestones li { min-width: 82px; }
+.trajectory .plotEnds small,.trajectory .milestones span { color: #d0d0ca !important; }
+
+/* Shared 09/10 paper and cobalt route palette. */
+.exhibit { --paper: #fff; --ink: #11131b; --muted: #5d6170; --rule: rgb(17 19 27 / 18%); --copper: #2448ef; color: var(--ink); background: #fff; }
+.totalField { border-left-color: #2448ef; background: #f2f4ff; }
+.totalLabel, .totalField p { color: #50556a; }
+.metrics dd.missing { color: #505a6c; }
 
 @media (max-width: 600px) {
   .exhibit { padding-top: 72px; }
-  .totalField { grid-template-columns: auto minmax(0,1fr); gap: 6px 14px; margin-top: 10px; padding: 12px 15px; }
+  .totalField { grid-template-columns: auto minmax(0,1fr); gap: 6px 14px; margin-top: 34px; padding: 12px 15px; }
   .totalReadout strong { font-size: 48px; }
   .totalReadout span { font-size: 13px; }
   .totalField p { max-width: 24ch; font-size: 12px; }
@@ -235,4 +259,100 @@
   .metrics dd { font-size: 19px; }
   .metrics dd.missing { font-size: 13px; }
   .milestones li { min-width: 106px; }
+}
+
+/* Keep the dated CodeChef series inside the portfolio's paper and cobalt
+   system. Values, milestones, axes and accessibility text stay source-backed. */
+.trajectory {
+  color: #171922;
+  background: #eef1fb;
+  border-top: 1px solid #d8deef;
+  border-bottom-color: #d8deef;
+}
+.trajectory .sectionHead > p:last-child { color: #434b5f; }
+.trajectory .sectionHead > .eyebrow { color: #17329e; }
+.trajectory .sectionHead h2 { color: #171922; }
+.trajectory .sectionHead h2 i { color: #2345e8; }
+.plot { border-bottom-color: rgba(23, 25, 34, .35); }
+.plotGrid i { border-top-color: rgba(23, 25, 34, .15); }
+.plotGrid span { color: #303747!important; }
+.plot polyline { stroke: #2448ef; }
+.plot figcaption { color: #434b5f; }
+.plotEnds { color: #171922; }
+.trajectory .plotEnds small,.trajectory .milestones span { color: #535b70 !important; }
+.milestones { scrollbar-color: #2448ef rgba(23, 25, 34, .1); }
+.milestones li { border-top-color: rgba(23, 25, 34, .35); }
+.milestones b { color: #171922; }
+@media (prefers-reduced-motion: reduce) {
+  .plot polyline { transition: none !important; stroke-dashoffset: 0 !important; }
+}
+
+/* Let the source landscape carry the right side of the introduction. The
+   snapshot readout stays compact and below the canopy's main focal area. */
+@media (min-width: 901px) {
+  .heroBody { grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); }
+  .totalField { width: min(100%, 390px); justify-self: end; padding: 13px 16px; gap: 5px 12px; }
+  .totalReadout strong { font-size: clamp(38px, 3.4vw, 48px); }
+  .totalReadout span { font-size: 12px; }
+  .totalField p { max-width: 22ch; font-size: 12px; }
+}
+@media (max-width: 600px) {
+  .foliageGrowth { top: 58px; right: -1%; bottom: auto; width: 38%; height: 126px; }
+}
+
+/* Give the source landscape its own column. The factual scope readout sits
+   below the artwork so it cannot mask the branch and trunk silhouette. */
+.heroBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+  padding-block: 18px 10px;
+}
+.heroCopy { max-width: 560px; }
+.foliageGrowth {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: clamp(245px, 25vw, 340px);
+  min-height: 0;
+  overflow: hidden;
+}
+.foliageGrowth button {
+  min-height: 34px;
+  padding: 0.45rem 0.75rem;
+  font-size: 11px;
+}
+.foliagePlate,.foliageCluster { inset: 0; }
+.foliagePlate img,.foliageCluster img { object-fit: contain; object-position: center; }
+.foliagePlate { opacity: .88; filter: saturate(.9); }
+.totalField {
+  position: relative;
+  inset: auto;
+  align-self: stretch;
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 10px auto;
+  padding: 10px 14px;
+  grid-template-columns: auto minmax(0, 1fr);
+  border: 1px solid var(--rule);
+  border-left: 3px solid #2448ef;
+  background: #f2f4ff;
+}
+@media (min-width: 901px) {
+  .totalField { width: min(100%, 390px); }
+}
+@media (max-width: 900px) {
+  .heroBody { grid-template-columns: minmax(0, 1fr) minmax(250px, .9fr); }
+  .foliageGrowth { height: clamp(220px, 31vw, 290px); }
+  .totalField { width: min(100%, 390px); }
+}
+@media (max-width: 600px) {
+  .heroBody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 18px 8px; }
+  .heroCopy { grid-column: 1; grid-row: 1; max-width: 100%; }
+  .foliageGrowth { grid-column: 1; grid-row: 2; width: 100%; height: min(62vw, 220px); margin-top: 4px; }
+  .totalField { width: 100%; margin: 8px 0 0; padding: 10px 12px; }
 }

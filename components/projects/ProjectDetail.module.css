@@ -1,11 +1,13 @@
 .dossier:global(.case-study-page) {
   --case-ink: #17191c;
-  --case-muted: #565a59;
+  --case-muted: #343b4a;
   --case-line: rgba(23, 25, 28, .2);
   min-height: 100vh;
   color: var(--case-ink);
-  background: #f2efe8 !important;
+  background: #f8f9fc !important;
 }
+.dossier:global(.case-study-command-argument-passing-system) .heroCopy :global(.case-study-truth){display:block;max-width:56rem;margin-top:1rem;padding:12px 15px;border-left:3px solid #2345e8;background:#eef1ff;color:#394252!important;font:500 13px/1.55 var(--font-inter),Inter,Arial,sans-serif!important}
+.dossier:global(.case-study-command-argument-passing-system) .heroCopy :global(.case-study-truth i){display:none}
 .dossier:global(.case-study-lifelink-blood-network) {
   --project-accent: #a43b43;
   --case-line: rgba(116, 37, 46, .22);
@@ -86,11 +88,49 @@
 .learned :global(.case-study-settle) { color:#272a2b!important; }
 .dossier :global(.case-study-stage) { border-color:var(--case-line); }
 .dossier :global(.case-study-stage-label) { color:#79533d; }
-.dossier :global(.case-study-note) { color:#666963!important; }
+.dossier :global(.case-study-note) { color:#4b5363!important; }
 .dossier :global(.case-study-next) { border-color:var(--case-line); }
 .dossier :global(.case-study-next a) { color:#17191c; }
 .dossier :global(.case-study-next a:hover) { color:#79533d; }
 .dossier :global(.flow-diagram) { --case-line:rgba(23,25,28,.2); }
+.dossier :global(.flow-chip) { opacity: 1!important; }
+.dossier :global(.flow-chip-label) { color: #202635!important; }
+.dossier :global(.flow-mini) { color: #202635!important; }
+.dossier :global(.case-study-list li) { color: #343b4a!important; }
+.dossier :global(.case-study-stage p) { color: #303747!important; }
+.dossier :global(.case-study-detail-aside > span) { color: #17329e!important; }
+.dossier :global(.case-study-next .case-study-eyebrow) { color: #303747!important; }
+.dossier :global(.case-stack-strip span) { color: #17329e!important; }
+.dossier :global(.case-stack-strip p) { color: #303747!important; }
+.dossier :global(.case-study-truth) { color: #253044!important; }
+.dossier :global(.case-study-note) { color: #253044!important; }
+.dossier :global(.case-study-stage-evidence .case-study-detail-aside > span) { color: #17329e!important; }
+.dossier :global(.case-study-meta) { color: #343b4a!important; }
+.dossier :global(.case-study-meta span:first-child) { color: #17329e!important; }
+.dossier :global(.case-study-heading span), .dossier .heading span { color: #17329e!important; }
+.sectionNav {
+  position: sticky;
+  z-index: 5;
+  top: 3.5rem;
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 42px);
+  margin: 0 calc(50% - 50vw);
+  padding: 12px 20px;
+  border-block: 1px solid #dde1eb;
+  background: rgba(248, 249, 252, .94);
+  backdrop-filter: blur(14px);
+}
+.sectionNav a {
+  color: #343b4a;
+  font: 600 11px/1.4 var(--font-jetbrains), ui-monospace, monospace;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.sectionNav a:hover, .sectionNav a:focus-visible { color: #2345e8; text-decoration: underline; text-underline-offset: 4px; }
+.dossier :global(.case-study-stage) { scroll-margin-top: 8rem; }
+.dossier :global(.case-study-stage-evidence), .dossier :global(.case-study-stage-limitations) { padding-block: clamp(2.5rem, 5vw, 5rem); }
+.dossier :global(.case-study-stage-evidence) .heading span, .dossier :global(.case-study-stage-limitations) .heading span { color: #2345e8; }
 @media(max-width:900px) {
   .heroVisual { height:62svh; min-height:430px; }
   .heroCopy { grid-template-columns:minmax(0,1fr) minmax(220px,.8fr); gap:12px 28px; }
@@ -98,6 +138,8 @@
   .systemHeading { grid-template-columns:1fr; gap:1rem; }
 }
 @media(max-width:600px) {
+  .sectionNav { justify-content: flex-start; gap: 18px; overflow-x: auto; scrollbar-width: thin; }
+  .sectionNav a { flex: none; font-size: 10px; }
   .shell { width:calc(100% - 36px); }
   .heroVisual { height:54svh; min-height:340px; }
   .heroCopy { grid-template-columns:1fr; grid-template-rows:none; gap:12px; padding:2rem 18px 0; }
@@ -274,10 +316,28 @@
   .heroVisual::after { transition: none; }
 }
 
+/* Approved paper and cobalt case-study treatment. */
+.dossier:global(.case-study-page) { --case-ink:#171922; --case-muted:#4b5363; --case-line:#dde1eb; background:#f8f9fc!important; }
+.dossier:global(.case-study-lifelink-blood-network) { --project-accent:#b91f35; --case-line:rgba(185,31,53,.22); }
+.dossier:global(.case-study-page)::before { opacity:.25; background:radial-gradient(52% 44% at 82% 3%,color-mix(in srgb,var(--project-accent,#2345e8) 10%,transparent),transparent 72%); }
+.heroVisual { background:#e7ebf8; }
+.heroVisual::after { background:linear-gradient(90deg,rgba(248,249,252,.94) 0%,rgba(248,249,252,.83) 42%,rgba(248,249,252,.24) 78%),linear-gradient(0deg,rgba(248,249,252,.93) 0%,transparent 48%,rgba(248,249,252,.3) 100%); }
+.heroCopy { color:#171922; }
+.heroCopy :global(.case-study-back) { color:#303747; }
+.heroCopy :global(.case-study-eyebrow),.heroCopy :global(.case-study-meta span:first-child),.heroCopy :global(.case-study-truth),.heroCopy :global(.case-study-contribution strong) { color:#2345e8; }
+.heroCopy h1 { color:#171922; font-family:Georgia,"Times New Roman",serif; font-weight:600; letter-spacing:-.045em; line-height:.94; }
+.heroCopy :global(.case-study-tagline) { color:#303747; }
+.heroCopy :global(.case-study-meta) { color:#4b5363; }
+.heroCopy :global(.case-study-actions a) { color:#171922!important;background:#fff;border-color:#c9cfdf;backdrop-filter:none; }
+.heroCopy :global(.case-study-actions a:hover) { color:#fff!important;background:#2345e8;border-color:#2345e8; }
+.heading span,.stack span,.detailGrid :global(.case-study-detail-aside > span),.dossier :global(.case-study-stage-label) { color:#2345e8; }
+.dossier :global(.case-study-next a:hover) { color:#2345e8; }
+.dossier :global(.flow-diagram) { --case-line:#c9cfdf; }
+
 /* A case study should read like one edited dossier, not a sequence of tall cards. */
 .dossier:global(.case-study-page) :global(.case-study-stage) {
   padding-block: clamp(3.25rem, 6.2vw, 6.25rem);
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 8rem;
 }
 .dossier:global(.case-study-page) :global(.case-study-stage-label) {
   margin-bottom: clamp(1rem, 2vw, 1.75rem);
@@ -351,6 +411,11 @@
 /* Keep the engineering sections paced evenly after the full-bleed opening. */
 .dossier:global(.case-study-page) :global(.case-study-stage-system) {
   padding-block: clamp(3.5rem, 5.5vw, 5.5rem);
+}
+.dossier:global(.case-study-lifelink-blood-network) :global(.case-study-stage-system),
+.dossier:global(.case-study-loginsight-analyzer) :global(.case-study-stage-system),
+.dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-system) {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
 }
 .dossier:global(.case-study-page) :global(.case-study-stage-system) .systemHeading {
   padding-bottom: clamp(1.75rem, 3.5vw, 3.25rem);
@@ -584,7 +649,7 @@
   align-items: flex-start;
   justify-content: center;
   min-width: 0;
-  padding: 0;
+  padding: 0 0 0 max(28px, calc((100vw - 1240px) / 2));
   color: #f2efe8;
   pointer-events: auto;
 }
@@ -593,9 +658,10 @@
 .heroCopy :global(.case-study-meta), .heroCopy :global(.case-study-actions) {
   position: static; inset: auto; width: auto; max-width: 100%; margin: 0; text-align: left;
 }
-.heroCopy :global(.case-study-back) { margin-bottom: auto; }
+.heroCopy :global(.case-study-back) { margin-bottom: clamp(20px, 3vh, 30px); }
 .heroCopy :global(.case-study-eyebrow) { margin: clamp(2rem, 7vh, 5rem) 0 1rem; color: #d7b18f; }
-.heroCopy h1 { width: auto; max-width: 9ch; margin: 0 0 1.1rem; color: #f2efe8; font-size: clamp(4rem, 7vw, 7.8rem); line-height: .82; }
+.heroCopy h1 { width: auto; max-width: 9ch; margin: 0 0 1.1rem; color: #f2efe8; font-size: clamp(4rem, 7vw, 7.8rem); line-height: .82; align-self: flex-start; }
+.heroCopy :global(.case-study-tagline), .heroCopy :global(.case-study-meta), .heroCopy :global(.case-study-actions) { align-self: flex-start; }
 .dossier:global(.case-study-lifelink-blood-network) .heroCopy h1 {
   max-width: 16ch;
   font-size: clamp(3.5rem, 5vw, 4.5rem);
@@ -608,10 +674,12 @@
 .heroCopy :global(.case-study-actions) { margin-top: 1.5rem; }
 .heroVisual :global(.project-exhibit-controls) { right: 1rem; bottom: 1rem; }
 .heroVisual :global(.project-exhibit-status) { right: 1rem; bottom: auto; top: 1rem; }
-.dossier:global(.case-study-page) :global(.case-study-stage) { scroll-margin-top: 104px; }
-.dossier:global(.case-study-page) :global(.case-study-stage-label) { position: sticky; top: 76px; z-index: 2; width: fit-content; padding: .45rem .7rem; background: #f2efe8; }
+.dossier:global(.case-study-page) :global(.case-study-stage) { scroll-margin-top: 8rem; }
+.dossier:global(.case-study-page) :global(.case-study-stage-label) { position: sticky; top: 76px; z-index: 2; width: fit-content; padding: .45rem .7rem; color: #17329e!important; background: #eef1f8; }
+.dossier:global(.case-study-page) :global(.case-study-stage-system) :global(.case-study-stage-label) { position: relative; top: auto; margin-bottom: 18px; }
 @media(max-width:900px) {
   .hero { grid-template-columns: minmax(0,1fr) minmax(270px,.85fr); padding-inline: 32px; }
+  .heroCopy { padding-left: 0; }
   .heroVisual { height: 56svh; min-height: 360px; }
   .heroCopy h1 { max-width: 9ch; font-size: clamp(3.7rem,8vw,6.2rem); }
 }
@@ -643,5 +711,589 @@
     max-width: 17ch;
     font-size: clamp(2.5rem, 9vw, 3.5rem);
     line-height: .98;
+  }
+}
+
+/* Each case-study exhibit has one visible art layer at a time. Keep its
+   accessible poster while waiting, then remove it once the first WebGL frame
+   has been rendered so old and new project artwork cannot stack while moving. */
+.heroVisual :global(.project-exhibit-3d) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+}
+.heroVisual :global(.project-exhibit-poster),
+.heroVisual :global(.project-exhibit-canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.heroVisual :global(.project-exhibit-poster) { z-index: 0; transition: opacity .2s ease; }
+.heroVisual :global(.project-exhibit-poster > .case-visual) { width: 100%; height: 100%; min-height: 100%; border: 0; box-shadow: none; clip-path: none; }
+.heroVisual :global(.project-exhibit-canvas) { z-index: 1; opacity: 0; display: block; transition: opacity .2s ease; }
+.heroVisual :global(.project-exhibit-3d.is-ready .project-exhibit-poster) { display: none; opacity: 0; }
+.heroVisual :global(.project-exhibit-3d.is-ready .project-exhibit-canvas) { opacity: 1; }
+.heroVisual :global(.project-exhibit-caption) { display: none; }
+.heroVisual :global(.project-exhibit-status) { z-index: 3; right: 1rem; top: 1rem; bottom: auto; }
+.heroVisual :global(.project-exhibit-controls) { z-index: 3; right: 1rem; bottom: 1rem; }
+@media(prefers-reduced-motion:reduce) {
+  .heroVisual :global(.project-exhibit-poster),
+  .heroVisual :global(.project-exhibit-canvas) { transition: none; }
+}
+
+/* Final 09/10 paper hero overrides follow all legacy exhibit layout rules. */
+.dossier:global(.case-study-page) .hero{background:#f8f9fc!important;color:#171922!important;border-bottom:1px solid #dde1eb!important}
+.dossier:global(.case-study-page) .heroCopy{color:#171922!important}
+.dossier:global(.case-study-page) .heroCopy h1{color:#171922!important}
+.dossier:global(.case-study-page) .heroCopy :global(.case-study-back){color:#303747!important}
+.dossier:global(.case-study-page) .heroCopy :global(.case-study-eyebrow),.dossier:global(.case-study-page) .heroCopy :global(.case-study-meta span:first-child),.dossier:global(.case-study-page) .heroCopy :global(.case-study-truth){color:#17329e!important}
+.dossier:global(.case-study-page) .heroCopy :global(.case-study-tagline){color:#303747!important}
+.dossier:global(.case-study-page) .heroCopy :global(.case-study-meta){color:#4b5363!important}
+.dossier:global(.case-study-page) .heroCopy :global(.case-study-actions a){color:#171922!important;background:#fff!important;border-color:#c9cfdf!important}
+.dossier:global(.case-study-page) .heroCopy :global(.case-study-actions a:hover){color:#fff!important;background:#2345e8!important;border-color:#2345e8!important}
+.dossier:global(.case-study-page) .heroVisual{background:#e7ebf8!important}
+.dossier:global(.case-study-page) .heroVisual::after{background:linear-gradient(90deg,rgba(248,249,252,.94) 0%,rgba(248,249,252,.83) 42%,rgba(248,249,252,.24) 78%),linear-gradient(0deg,rgba(248,249,252,.93) 0%,transparent 48%,rgba(248,249,252,.3) 100%)!important}
+@media(prefers-reduced-motion:reduce){.dossier:global(.case-study-page) .heroVisual::after{transition:none}}
+/* Preserve the exhibit artwork and put controls on a readable dark panel. */
+.dossier:global(.case-study-page) .heroVisual::after{display:none!important;background:none!important}
+.dossier:global(.case-study-page) .heroVisual :global(.project-exhibit-controls){padding:.45rem .6rem!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:8px;background:rgba(17,25,45,.88)!important}
+.dossier:global(.case-study-page) .heroVisual :global(.project-exhibit-controls button){color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+.dossier:global(.case-study-page) .heroVisual :global(.project-exhibit-controls button:hover),.dossier:global(.case-study-page) .heroVisual :global(.project-exhibit-controls button:focus-visible){color:#fff!important;border-color:#fff!important}
+.dossier:global(.case-study-page) .heroVisual :global(.project-exhibit-status){background:rgba(17,25,45,.9)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+
+/* Give case-study stage titles their own editorial track. The previous wide
+   copy block left almost no breathing room between PROBLEM and its paragraph. */
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  align-items: start;
+  column-gap: clamp(28px, 6vw, 88px);
+  row-gap: 18px;
+  max-width: 100%;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-heading) {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(44px, 5.2vw, 72px);
+  line-height: .96;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > p:not(.case-study-truth) {
+  min-width: 0;
+  max-width: 64ch;
+  margin: 4px 0 0;
+  color: #343b4a;
+  font: 400 clamp(17px, 1.5vw, 21px)/1.58 var(--font-inter), Inter, Arial, sans-serif !important;
+  overflow-wrap: anywhere;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-meta),
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-truth) {
+  grid-column: 2;
+  min-width: 0;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-meta) {
+  margin: 4px 0 0;
+  color: #4b5363;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-truth) {
+  margin: 0;
+  padding: 12px 15px;
+  border-left: 2px solid var(--project-accent, #2345e8);
+  background: rgba(35, 69, 232, .045);
+  color: #202635 !important;
+  font: 500 13px/1.55 var(--font-inter), Inter, Arial, sans-serif !important;
+}
+.dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-truth i) { display: none; }
+@media(max-width:900px) {
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy {
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    column-gap: clamp(22px, 4vw, 38px);
+  }
+}
+@media(max-width:760px) {
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-heading),
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > p,
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-meta),
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-truth) { grid-column: 1; }
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-heading) {
+    font-size: clamp(42px, 10vw, 64px);
+  }
+  .dossier:global(.case-study-page) :global(.case-study-stage-problem) .wideCopy > p:not(.case-study-truth) {
+    font-size: clamp(16px, 4.4vw, 19px) !important;
+  }
+}
+
+/* Route-specific outer reading compositions. These rules keep the shared
+   content and navigation contract while giving each engineering subject a
+   different editorial rhythm beyond its hero and system exhibit. */
+
+/* CloudResilience reads as a topology brief: a compact problem statement
+   opens into a broad technical decision field with a clear service boundary. */
+.dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-problem) .wideCopy {
+  grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr);
+  align-items: center;
+  padding: clamp(24px,4vw,52px) clamp(20px,3vw,40px);
+  border-left: 3px solid var(--project-accent);
+  background: linear-gradient(90deg,#edf2ff 0%,rgba(255,255,255,.35) 70%);
+}
+.dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-decisions) .detailGrid {
+  grid-template-columns: minmax(0,1.1fr) minmax(280px,.9fr);
+  align-items: stretch;
+}
+.dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-decisions) .detailGrid > div:first-child {
+  padding: clamp(24px,4vw,48px);
+  background: #edf2ff;
+}
+.dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-decisions) .detailGrid > div:last-child {
+  align-self: center;
+  padding-left: clamp(20px,3vw,42px);
+  border-left: 1px solid var(--case-line);
+}
+
+/* LLM Quality Monitoring uses a centered evaluation thesis and a deliberately
+   wide quality-gate ledger, distinct from the side-by-side service topology. */
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) :global(.case-study-stage-problem) .wideCopy {
+  width: min(100%,1040px);
+  margin-inline: auto;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+  padding-block: clamp(18px,3vw,36px);
+}
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) :global(.case-study-stage-problem) .wideCopy > p:not(.case-study-truth) {
+  max-width: 58ch;
+}
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) :global(.case-study-stage-decisions) .detailGrid {
+  grid-template-columns: minmax(0,1fr);
+  max-width: 1120px;
+  margin-inline: auto;
+  gap: 0;
+}
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) :global(.case-study-stage-decisions) .detailGrid > div:first-child {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) :global(.case-study-stage-decisions) .detailGrid > div:last-child {
+  margin-top: clamp(22px,4vw,48px);
+  padding: clamp(20px,3vw,34px);
+  border-block: 1px solid var(--case-line);
+  background: rgba(105,90,181,.055);
+}
+
+/* CAPS treats execution as a trace: the technical decision column is marked
+   as a narrow spine, while the explanation remains a compact text panel. */
+.dossier:global(.case-study-command-argument-passing-system) :global(.case-study-stage-problem) .wideCopy {
+  grid-template-columns: minmax(210px,.42fr) minmax(0,1fr);
+  align-items: start;
+  padding-left: clamp(18px,3vw,38px);
+  border-left: 2px solid var(--project-accent);
+}
+.dossier:global(.case-study-command-argument-passing-system) :global(.case-study-stage-detail) .detailGrid {
+  grid-template-columns: minmax(0,1.2fr) minmax(260px,.8fr);
+  align-items: start;
+}
+.dossier:global(.case-study-command-argument-passing-system) :global(.case-study-stage-detail) .detailGrid > div:last-child {
+  padding: clamp(18px,2.4vw,28px);
+  border-top: 2px solid var(--project-accent);
+  background: #edf0f5;
+}
+
+/* PharmaStock uses a ledger spread, with the scope statement crossing the
+   page and implementation notes aligned as a quieter register. */
+.dossier:global(.case-study-pharmastock-medicine-stock-management) :global(.case-study-stage-problem) .wideCopy {
+  grid-template-columns: minmax(0,1fr);
+  max-width: 1120px;
+  margin-inline: auto;
+  border-top: 1px solid var(--case-line);
+  padding-top: clamp(22px,3vw,38px);
+}
+.dossier:global(.case-study-pharmastock-medicine-stock-management) :global(.case-study-stage-problem) .wideCopy > p:not(.case-study-truth) {
+  max-width: 74ch;
+}
+.dossier:global(.case-study-pharmastock-medicine-stock-management) :global(.case-study-stage-decisions) .detailGrid {
+  grid-template-columns: minmax(0,1fr) minmax(300px,.72fr);
+  align-items: start;
+}
+.dossier:global(.case-study-pharmastock-medicine-stock-management) :global(.case-study-stage-decisions) .detailGrid > div:last-child {
+  border-top: 2px solid var(--project-accent);
+  background: #edf6f2;
+}
+
+/* ForgeSense gives interpretation more room than the signal notes, so the
+   analytical narrative reads like an industrial field report. */
+.dossier:global(.case-study-forgesense-industrial-intelligence) :global(.case-study-stage-problem) .wideCopy {
+  grid-template-columns: minmax(0,1.16fr) minmax(250px,.84fr);
+  align-items: center;
+}
+.dossier:global(.case-study-forgesense-industrial-intelligence) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-heading) {
+  font-size: clamp(38px,4.6vw,64px);
+}
+.dossier:global(.case-study-forgesense-industrial-intelligence) :global(.case-study-stage-detail) .detailGrid {
+  grid-template-columns: minmax(0,1.25fr) minmax(280px,.75fr);
+}
+.dossier:global(.case-study-forgesense-industrial-intelligence) :global(.case-study-stage-detail) .detailGrid > div:last-child {
+  padding: clamp(18px,2.5vw,30px);
+  border-left: 2px solid var(--project-accent);
+  background: #f5efe8;
+}
+
+@media(max-width:760px) {
+  .dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-problem) .wideCopy,
+  .dossier:global(.case-study-command-argument-passing-system) :global(.case-study-stage-problem) .wideCopy,
+  .dossier:global(.case-study-forgesense-industrial-intelligence) :global(.case-study-stage-problem) .wideCopy,
+  .dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-decisions) .detailGrid,
+  .dossier:global(.case-study-command-argument-passing-system) :global(.case-study-stage-detail) .detailGrid,
+  .dossier:global(.case-study-pharmastock-medicine-stock-management) :global(.case-study-stage-decisions) .detailGrid,
+  .dossier:global(.case-study-forgesense-industrial-intelligence) :global(.case-study-stage-detail) .detailGrid {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-decisions) .detailGrid > div:last-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .dossier:global(.case-study-command-argument-passing-system) :global(.case-study-stage-problem) .wideCopy { padding-left: 14px; }
+  .dossier:global(.case-study-forgesense-industrial-intelligence) :global(.case-study-stage-problem) .wideCopy > :global(.case-study-heading) { font-size: clamp(40px,10vw,58px); }
+}
+
+/* Flagship compositions share the dossier's reading contract, but let each
+   project's engineering subject determine its opening rhythm and accent. */
+.dossier:global(.case-study-lifelink-blood-network) {
+  --project-accent: #b91f35;
+  --case-line: rgba(185,31,53,.2);
+}
+.dossier:global(.case-study-loginsight-analyzer) {
+  --project-accent: #6655b8;
+  --case-line: rgba(102,85,184,.22);
+}
+.dossier:global(.case-study-cloudresilience-commerce) {
+  --project-accent: #3158c9;
+  --case-line: rgba(49,88,201,.22);
+}
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) {
+  --project-accent: #695ab5;
+  --case-line: rgba(105,90,181,.22);
+}
+.dossier:global(.case-study-command-argument-passing-system) {
+  --project-accent: #4c607e;
+  --case-line: rgba(76,96,126,.24);
+}
+.dossier:global(.case-study-pharmastock-medicine-stock-management) {
+  --project-accent: #477b72;
+  --case-line: rgba(71,123,114,.22);
+}
+.dossier:global(.case-study-forgesense-industrial-intelligence) {
+  --project-accent: #a86b32;
+  --case-line: rgba(168,107,50,.24);
+}
+
+/* LogInsight reads from evidence into interpretation, so its artwork leads. */
+.dossier:global(.case-study-loginsight-analyzer) .hero {
+  grid-template-columns: minmax(360px,.92fr) minmax(0,1.08fr);
+  grid-template-areas: "art copy";
+}
+.dossier:global(.case-study-loginsight-analyzer) .heroCopy { padding-left: clamp(8px,2vw,28px); }
+.dossier:global(.case-study-loginsight-analyzer) :global(.case-study-stage-system) {
+  padding-inline: clamp(18px,3vw,44px);
+  background: linear-gradient(112deg,rgba(102,85,184,.06),transparent 60%);
+}
+
+/* CloudResilience gives its service map a wider track than its prose. */
+.dossier:global(.case-study-cloudresilience-commerce) .hero {
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+}
+.dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-system) .systemHeading {
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  gap: clamp(28px,4.5vw,64px);
+}
+.dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-system) .systemHeading :global(.case-study-heading) {
+  min-width: 0;
+  font-size: clamp(3.1rem,4.8vw,4.8rem);
+  line-height: .96;
+  letter-spacing: -.065em;
+}
+.dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-system) > :global([aria-labelledby="cloudresilience-architecture-title"]) {
+  margin-top: clamp(28px,5vw,64px);
+}
+
+/* The evaluation case opens as an editorial title followed by a broad,
+   clearly labelled pipeline surface. */
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) .hero {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(38px,7vw,104px);
+}
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) .heroVisual {
+  min-height: min(56vw,590px);
+}
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) :global(.case-study-stage-system) {
+  padding-block: clamp(52px,9vw,116px);
+}
+
+/* CAPS keeps the command visual and its exact argument boundary together. */
+.dossier:global(.case-study-command-argument-passing-system) .hero {
+  grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
+}
+.dossier:global(.case-study-command-argument-passing-system) .heroVisual {
+  min-height: min(53vw,560px);
+}
+.dossier:global(.case-study-command-argument-passing-system) :global(.case-study-stage-decisions) {
+  padding-left: clamp(18px,4vw,52px);
+  border-left: 2px solid var(--project-accent);
+}
+
+/* PharmaStock uses a ledger rhythm for stock decisions and trade-offs. */
+.dossier:global(.case-study-pharmastock-medicine-stock-management) :global(.case-study-stage-detail),
+.dossier:global(.case-study-pharmastock-medicine-stock-management) :global(.case-study-stage-decisions) {
+  background: linear-gradient(90deg,rgba(71,123,114,.055),transparent 72%);
+}
+.dossier:global(.case-study-pharmastock-medicine-stock-management) .detailGrid :global(.case-study-detail-aside) {
+  padding: clamp(16px,2.2vw,28px);
+  border: 1px solid var(--case-line);
+  background: rgba(255,255,255,.48);
+}
+.dossier:global(.case-study-pharmastock-medicine-stock-management) :global(.case-study-stage-problem) .wideCopy > .projectTruth {
+  padding: 7px 0 0 11px;
+  border-left: 2px solid var(--project-accent);
+  background: transparent;
+  color: #4f5e5b !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+/* ForgeSense leaves a calm surround for the synthetic-signal exhibit. */
+.dossier:global(.case-study-forgesense-industrial-intelligence) .heroVisual {
+  min-height: min(54vw,570px);
+}
+.dossier:global(.case-study-forgesense-industrial-intelligence) :global(.case-study-stage-system) {
+  padding-inline: clamp(18px,4vw,58px);
+  background: linear-gradient(135deg,rgba(168,107,50,.055),transparent 66%);
+}
+.dossier:global(.case-study-forgesense-industrial-intelligence) :global(.case-study-stage-evidence) {
+  padding-block: clamp(52px,8vw,104px);
+}
+
+/* Composition families: the same honest project facts are arranged around
+   the real engineering shape of each system rather than a universal dossier. */
+.systemComposition {
+  min-width: 0;
+}
+
+/* Flagship chapters use domain labels and route-specific entry order instead
+   of repeating a numbered dossier progression. */
+:is(
+  .dossier:global(.case-study-lifelink-blood-network),
+  .dossier:global(.case-study-loginsight-analyzer),
+  .dossier:global(.case-study-cloudresilience-commerce),
+  .dossier:global(.case-study-llm-quality-monitoring-silent-regression),
+  .dossier:global(.case-study-command-argument-passing-system),
+  .dossier:global(.case-study-pharmastock-medicine-stock-management),
+  .dossier:global(.case-study-forgesense-industrial-intelligence)
+) :global(.case-study-heading) > span {
+  display: none;
+}
+
+/* LifeLink opens its case with the request-to-fulfilment choreography. */
+.dossier:global(.case-study-lifelink-blood-network) :global(.case-study-stage-system) .systemComposition {
+  box-sizing: border-box;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(28px,4.5vw,62px) max(24px,calc((100vw - 1320px)/2));
+  border-block: 1px solid var(--case-line);
+  background: linear-gradient(105deg,rgba(185,31,53,.075),rgba(255,255,255,.26) 52%,rgba(185,31,53,.045));
+}
+.dossier:global(.case-study-lifelink-blood-network) :global(.case-study-stage-system) .systemHeading {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding-bottom: clamp(18px,2.5vw,32px);
+}
+.dossier:global(.case-study-lifelink-blood-network) :global(.case-study-stage-system) .systemComposition > :global([aria-labelledby="lifelink-flow-exhibit-title"]) {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* LogInsight leads with an event journey rail beside the processing exhibit. */
+.dossier:global(.case-study-loginsight-analyzer) :global(.case-study-stage-system) .systemComposition {
+  display: grid;
+  grid-template-columns: minmax(210px,.38fr) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(24px,4vw,56px);
+  padding: clamp(24px,4vw,52px) clamp(20px,3vw,42px);
+  border-block: 1px solid var(--case-line);
+  border-left: 3px solid var(--project-accent);
+  background: linear-gradient(100deg,rgba(102,85,184,.09),rgba(255,255,255,.16) 58%,transparent);
+}
+.dossier:global(.case-study-loginsight-analyzer) :global(.case-study-stage-system) .systemHeading {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+}
+.dossier:global(.case-study-loginsight-analyzer) :global(.case-study-stage-system) .systemHeading :global(.case-study-heading) {
+  max-width: 100%;
+  font-size: clamp(2.35rem, 4vw, 3.55rem);
+  line-height: .94;
+  letter-spacing: -.055em;
+}
+.dossier:global(.case-study-loginsight-analyzer) :global(.case-study-stage-system) .systemComposition > :global([aria-labelledby="loginsight-evidence-title"]) {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Commerce architecture becomes a full-bleed service landscape. */
+.dossier:global(.case-study-cloudresilience-commerce) .systemComposition {
+  box-sizing: border-box;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(34px,5.5vw,78px) max(24px,calc((100vw - 1320px)/2));
+  border-block: 1px solid var(--case-line);
+  background: linear-gradient(116deg,#edf2ff 0%,#f8f9fc 54%,#e9efff 100%);
+}
+.dossier:global(.case-study-cloudresilience-commerce) .systemComposition :global(.case-study-stage-heading) {
+  max-width: 1220px;
+  margin-inline: auto;
+  padding-bottom: clamp(22px,2.5vw,34px);
+}
+.dossier:global(.case-study-cloudresilience-commerce) .systemComposition :global([aria-labelledby="cloudresilience-architecture-title"]) {
+  max-width: 1320px;
+  margin: clamp(16px,2vw,28px) auto 0;
+}
+
+/* LLM quality reads as one vertical evaluation runway, with a centered
+   editorial lead and a wide inspectable pipeline below it. */
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) .systemComposition {
+  display: grid;
+  justify-items: center;
+  gap: clamp(30px,5vw,64px);
+  text-align: center;
+  padding: clamp(34px,5vw,70px) clamp(18px,4vw,58px);
+  border-block: 1px solid var(--case-line);
+  background: linear-gradient(180deg,rgba(105,90,181,.075),rgba(255,255,255,.2) 46%,transparent);
+}
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) .systemComposition .systemHeading {
+  width: min(100%,860px);
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+}
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) .systemComposition :global(.case-study-heading) { justify-content: center; }
+.dossier:global(.case-study-llm-quality-monitoring-silent-regression) .systemComposition > :global([aria-labelledby="llmq-evidence-title"]) {
+  width: min(100%,1220px);
+}
+
+/* PharmaStock uses a stock ledger spread: system rule on the left, operation
+   inspection on the right. Source order remains heading then interaction. */
+.dossier:global(.case-study-pharmastock-medicine-stock-management) .systemComposition {
+  display: grid;
+  grid-template-columns: minmax(220px,.38fr) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(22px,5vw,72px);
+  padding: clamp(24px,4vw,54px);
+  border-block: 1px solid var(--case-line);
+  background: linear-gradient(90deg,#eef6f3 0%,rgba(255,255,255,.45) 44%,transparent 100%);
+}
+.dossier:global(.case-study-pharmastock-medicine-stock-management) .systemComposition .systemHeading {
+  position: sticky;
+  top: 96px;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+}
+.dossier:global(.case-study-pharmastock-medicine-stock-management) .systemComposition > :global([aria-labelledby="pharmastock-evidence-title"]) {
+  min-width: 0;
+}
+
+/* CAPS makes the process map the right-hand partner to its command boundary. */
+.dossier:global(.case-study-command-argument-passing-system) .systemComposition {
+  display: grid;
+  grid-template-columns: minmax(230px,.42fr) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(22px,4vw,58px);
+  padding: 0 0 clamp(26px,4vw,56px);
+  border-block: 1px solid var(--case-line);
+}
+.dossier:global(.case-study-command-argument-passing-system) .systemComposition .systemHeading {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+}
+.dossier:global(.case-study-command-argument-passing-system) .systemComposition > :global([aria-labelledby="caps-evidence-title"]) {
+  min-width: 0;
+  padding: clamp(16px,2vw,28px);
+  border: 1px solid var(--case-line);
+  background: #f1f4f9;
+}
+
+/* ForgeSense gets a long telemetry band, distinct from the commerce map. */
+.dossier:global(.case-study-forgesense-industrial-intelligence) .systemComposition {
+  box-sizing: border-box;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(40px,6vw,84px) max(24px,calc((100vw - 1320px)/2));
+  border-block: 1px solid var(--case-line);
+  background: linear-gradient(112deg,#f5efe8 0%,#fbfaf8 45%,#f3ece3 100%);
+}
+.dossier:global(.case-study-forgesense-industrial-intelligence) .systemComposition :global(.case-study-stage-heading) { max-width: 1220px; margin-inline: auto; }
+.dossier:global(.case-study-forgesense-industrial-intelligence) .systemComposition > :global([aria-labelledby="forgesense-evidence-title"]) { max-width: 1220px; margin: clamp(26px,4vw,56px) auto 0; }
+
+@media(max-width:760px) {
+  .dossier:global(.case-study-loginsight-analyzer) .hero {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "copy" "art";
+  }
+  .dossier:global(.case-study-loginsight-analyzer) .heroCopy { padding-left: 0; }
+  .dossier:global(.case-study-cloudresilience-commerce) .hero,
+  .dossier:global(.case-study-llm-quality-monitoring-silent-regression) .hero,
+  .dossier:global(.case-study-command-argument-passing-system) .hero { grid-template-columns: minmax(0,1fr); }
+  .dossier:global(.case-study-llm-quality-monitoring-silent-regression) .heroVisual,
+  .dossier:global(.case-study-command-argument-passing-system) .heroVisual,
+  .dossier:global(.case-study-forgesense-industrial-intelligence) .heroVisual { min-height: 0; }
+  .dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-system) .systemHeading { grid-template-columns: minmax(0,1fr); }
+  .dossier:global(.case-study-command-argument-passing-system) :global(.case-study-stage-decisions) { padding-left: 0; border-left: 0; }
+  .dossier:global(.case-study-cloudresilience-commerce) .systemComposition,
+  .dossier:global(.case-study-forgesense-industrial-intelligence) .systemComposition { width: 100%; margin-inline: 0; padding-inline: 0; }
+  .dossier:global(.case-study-llm-quality-monitoring-silent-regression) .systemComposition { padding-inline: 0; }
+  .dossier:global(.case-study-pharmastock-medicine-stock-management) .systemComposition,
+  .dossier:global(.case-study-command-argument-passing-system) .systemComposition { grid-template-columns: minmax(0,1fr); padding-inline: 0; }
+  .dossier:global(.case-study-pharmastock-medicine-stock-management) .systemComposition .systemHeading { position: static; }
+  .dossier:global(.case-study-loginsight-analyzer) :global(.case-study-stage-system) .systemComposition { grid-template-columns: minmax(0,1fr); padding-inline: 0; border-left: 0; }
+  .dossier:global(.case-study-lifelink-blood-network) :global(.case-study-stage-system) .systemComposition { width: 100%; margin-inline: 0; padding-inline: 0; }
+}
+
+/* The LifeLink workflow is the opening evidence chapter; the other two
+   systems introduce their problem before the inspectable architecture. */
+.dossier:global(.case-study-lifelink-blood-network) :global(.case-study-stage-system)::before {
+  content: "01 / REQUEST AND FULFILMENT";
+  color: #a61e34;
+}
+.dossier:global(.case-study-loginsight-analyzer) :global(.case-study-stage-system)::before {
+  content: "02 / OBSERVABILITY JOURNEY";
+  color: #6655b8;
+}
+.dossier:global(.case-study-cloudresilience-commerce) :global(.case-study-stage-system)::before {
+  content: "02 / SERVICE TOPOLOGY";
+  color: #3158c9;
+}
+
+/* The shared shell sets the mobile hero's vertical rhythm; keep route copy on
+   the same 18px paper gutter while letting the project artwork stay full bleed. */
+@media(max-width:600px) {
+  .dossier:global(.case-study-page) .heroCopy {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 18px !important;
   }
 }

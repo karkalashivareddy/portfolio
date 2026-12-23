@@ -68,4 +68,17 @@ test.describe("coding freshness and evidence", () => {
     await expect(page.getByText(/No combined unique total/)).toBeVisible();
     expect(errors, `unexpected browser errors:\n${errors.join("\n")}`).toEqual([]);
   });
+
+  test("platform selector isolates a verified record and restores the full view", async ({ page }) => {
+    await useCodolioState({ ageMs: 5 * 60 * 1000 });
+    await page.goto("/coding");
+    const records = page.getByRole("region", { name: "Practice, recorded." });
+    const leetcode = records.getByRole("button", { name: "LeetCode" });
+    await leetcode.click();
+    await expect(leetcode).toHaveAttribute("aria-pressed", "true");
+    await expect(records.getByRole("heading", { level: 3, name: "LeetCode" })).toBeVisible();
+    await expect(records.getByRole("heading", { level: 3, name: "CodeChef" })).toHaveCount(0);
+    await records.getByRole("button", { name: "All profiles" }).click();
+    await expect(records.getByRole("heading", { level: 3, name: "CodeChef" })).toBeVisible();
+  });
 });

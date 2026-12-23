@@ -7,6 +7,7 @@ import type { CodingSnapshot } from "../../lib/types";
 import { codingPlatformsUrl, CODECHEF_HISTORY_LAST, codechefRatingHistory } from "../../data/coding";
 import styles from "./CodingRoute.module.css";
 import CodingTerrain from "./CodingTerrain";
+import LivingTreeRig from "../hybrid/living/tree/LivingTreeRig";
 
 export default function CodingRouteLive({ snapshot }: { snapshot: CodingSnapshot }) {
   const plotRef = useRef<HTMLDivElement>(null);
@@ -31,23 +32,50 @@ export default function CodingRouteLive({ snapshot }: { snapshot: CodingSnapshot
 
   useEffect(() => {
     const plot = plotRef.current;
-    if (!plot) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches || !("IntersectionObserver" in window)) return;
-    plot.dataset.motionReady = "true";
-    plot.dataset.motionActive = "false";
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
-      plot.dataset.motionActive = "true";
-      observer.disconnect();
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    observer.observe(plot);
-    return () => observer.disconnect();
+    const observers: IntersectionObserver[] = [];
+    const stopObservers = () => {
+      observers.forEach((observer) => observer.disconnect());
+      observers.length = 0;
+    };
+    const observeOnce = (element: HTMLElement | null, attr: string) => {
+      if (!element || reduced.matches || !("IntersectionObserver" in window)) return;
+      element.dataset[attr] = "false";
+      const observer = new IntersectionObserver(([entry]) => {
+        element.dataset[attr] = String(Boolean(entry?.isIntersecting));
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      observer.observe(element);
+      observers.push(observer);
+    };
+    observeOnce(plot, "motionActive");
+    if (plot) plot.dataset.motionReady = String(!reduced.matches && "IntersectionObserver" in window);
+    const onMotionPreference = () => {
+      if (reduced.matches) {
+        stopObservers();
+        if (plot) {
+          delete plot.dataset.motionReady;
+          delete plot.dataset.motionActive;
+        }
+      } else {
+        stopObservers();
+        observeOnce(plot, "motionActive");
+        if (plot) plot.dataset.motionReady = String("IntersectionObserver" in window);
+      }
+    };
+    reduced.addEventListener("change", onMotionPreference);
+    return () => {
+      stopObservers();
+      reduced.removeEventListener("change", onMotionPreference);
+      if (plot) {
+        delete plot.dataset.motionReady;
+        delete plot.dataset.motionActive;
+      }
+    };
   }, []);
 
   return <div className={styles.exhibit}>
     <header className={styles.hero}>
-      <div className={styles.heroTop}><span>THE INVISIBLE ENGINEER / CODING</span><span>CODOLIO RESPONSE · RETRIEVED {fetchedAt ? `${fetchedDate} UTC` : "DATE UNAVAILABLE"}</span></div>
+      <div className={styles.heroTop}><span>CODING RECORD / PRACTICE</span><span>CODOLIO RESPONSE · RETRIEVED {fetchedAt ? `${fetchedDate} UTC` : "DATE UNAVAILABLE"}</span></div>
       <div className={styles.heroBody}>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>COMPETITIVE PROGRAMMING</p>
@@ -58,11 +86,12 @@ export default function CodingRouteLive({ snapshot }: { snapshot: CodingSnapshot
             <a href={codingPlatformsUrl} target="_blank" rel="noopener noreferrer">All coding profiles <ArrowUpRight size={14}/></a>
           </div>
         </div>
-        <div className={styles.totalField}>
-          <span className={styles.totalLabel}>SNAPSHOT SCOPE</span>
-          <div className={styles.totalReadout}><strong>{String(snapshot.platforms.length).padStart(2, "0")}</strong><span>platform<br/>profiles</span></div>
-          <p>Counts can overlap. Ratings use platform-specific scales.</p>
-        </div>
+        <LivingTreeRig className={styles.foliageGrowth} label="Cobalt mountain tree with source-attached foliage formation and reversible canopy growth" fit="contain" objectPosition={[0.5, 0.5]} mobileFit="cover" mobileObjectPosition={[0.5, 0.08]} canvasBackground="#f8f9fc" />
+      </div>
+      <div className={styles.totalField}>
+        <span className={styles.totalLabel}>SNAPSHOT SCOPE</span>
+        <div className={styles.totalReadout}><strong>{String(snapshot.platforms.length).padStart(2, "0")}</strong><span>platform<br/>profiles</span></div>
+        <p>Counts can overlap. Ratings use platform-specific scales.</p>
       </div>
       <a className={styles.scrollCue} href="#coding-platform-records">READ THE RECORD <ArrowDownRight size={15}/></a>
     </header>

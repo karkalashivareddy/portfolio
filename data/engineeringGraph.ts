@@ -32,7 +32,7 @@ export const engineeringGraph = {
     {
       id: "me",
       label: "Karkala Shiva Reddy",
-      sub: "Computer Science Engineer",
+      sub: "Computer Science undergraduate",
       x: 0.5,
       y: 0.5,
       color: "#7aa2ff",

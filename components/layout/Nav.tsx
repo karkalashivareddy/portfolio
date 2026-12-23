@@ -1,39 +1,28 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Search as SearchIcon, X } from "lucide-react";
+import { ArrowUpRight, Menu, Search as SearchIcon, X } from "lucide-react";
 
 const LINKS = [
-  { href: "/projects", label: "Projects" },
+  { href: "/projects", label: "Work" },
   { href: "/coding", label: "Coding" },
   { href: "/github", label: "GitHub" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/quick-review", label: "Quick review" },
 ];
 const PRIMARY_LINKS = LINKS;
 
-const CHAPTER_LABELS: Record<string,string> = {
-  awakening:"00 / AWAKENING",origin:"01 / ORIGIN",logic:"02 / LOGIC",
-  "invisible-world":"03 / INVISIBLE WORLD",forge:"04 / THE FORGE",
-  exhibition:"05 / EXHIBITION",evolution:"06 / EVOLUTION",beyond:"07 / BEYOND",
-};
-
 export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
   const pathname = usePathname();
+  const hybridTheme = !pathname.startsWith("/admin");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [chapter, setChapter] = useState<string | null>(pathname === "/" ? CHAPTER_LABELS.awakening : null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // The world runtime is the single source of truth for chapter activation.
-  // Navigation only reflects its event, avoiding a second scroll spy with a
-  // different threshold that could disagree with the camera and chapter index.
   useEffect(() => {
     let raf = 0;
-    const onHome = pathname === "/";
     const update = () => setScrolled(window.scrollY > 24);
     const onScroll = () => {
       if (raf) return;
@@ -42,16 +31,10 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
         update();
       });
     };
-    const onChapter = (event:Event) => {
-      const id=(event as CustomEvent<{chapter?:string}>).detail?.chapter;
-      setChapter(id?CHAPTER_LABELS[id]??null:null);
-    };
     update();
-    if(onHome)window.addEventListener("worldchapterchange",onChapter);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("worldchapterchange",onChapter);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [pathname]);
@@ -88,7 +71,7 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
     <div className="fixed top-0 inset-x-0 z-50 flex justify-center px-0 pointer-events-none">
       <header
         aria-label="Primary"
-        className={`world-nav pointer-events-auto relative w-full flex items-center justify-between px-5 sm:px-8 transition-all duration-300 ${
+        className={`world-nav pointer-events-auto relative w-full flex items-center justify-between px-5 sm:px-8 transition-all duration-300 ${hybridTheme ? "hybrid-nav" : ""} ${
           scrolled
             ? "h-14 backdrop-blur-md bg-[rgba(10,11,12,.72)]"
             : "h-16 bg-[rgba(10,11,12,.28)] backdrop-blur-sm"
@@ -101,9 +84,9 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
         <Link
           href="/"
           className="world-brand flex items-center gap-3 font-display font-semibold tracking-tight text-fg-0"
-          aria-label="Shiva Reddy B.TECH CS home"
         >
-          <span className="world-brand-mark relative flex items-center justify-center w-7 h-7 text-[11px] font-mono text-cyan border border-cyan/50">SR</span>
+          <span aria-hidden="true" className="world-brand-mark relative flex items-center justify-center w-7 h-7 text-[11px] font-mono text-cyan border border-cyan/50">SR</span>
+          <span className="sr-only">Shiva Reddy B.Tech CS home</span>
           <span className="hidden sm:inline text-[15px]">
             Shiva Reddy
             <span className="ml-2 text-[10px] font-mono text-fg-2 tracking-[0.14em] uppercase">
@@ -113,11 +96,6 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
         </Link>
 
         <nav className="world-nav-links flex items-center gap-1" aria-label="Primary">
-          {pathname === "/" && chapter && (
-            <span className="mr-2 hidden xl:inline-block text-[10px] font-mono text-accent-soft tracking-[0.14em]" aria-hidden>
-              {chapter}
-            </span>
-          )}
           {PRIMARY_LINKS.map((l) => (
             <Link
               key={l.href}
@@ -148,6 +126,10 @@ export default function Nav({ onOpenPalette }: { onOpenPalette: () => void }) {
             </kbd>
           </button>
         </nav>
+
+        {hybridTheme && (
+          <Link href="/quick-review" className="hybrid-quick-review">Quick review <ArrowUpRight size={14} aria-hidden="true" /></Link>
+        )}
 
         <button
           ref={menuButtonRef}

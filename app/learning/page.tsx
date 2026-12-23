@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { profile } from "../../data/profile";
+import { codingPlatformsFallback, SNAPSHOT_DATE } from "../../data/coding";
 import styles from "./learning.module.css";
+
+const hackerRank = codingPlatformsFallback.find((platform) => platform.platform === "HackerRank");
 
 const notes: Record<string, string> = {
   "Spring Boot": "Service boundaries, REST APIs and persistence.",
@@ -19,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function LearningPage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.head}>
         <p className={styles.kicker}>08 / Learning · current horizon</p>
         <div className={styles.intro}>
@@ -44,6 +47,26 @@ export default function LearningPage() {
         </div>
       </header>
 
+      {hackerRank?.certificates?.length ? (
+        <section className={styles.credentials} aria-labelledby="credentials-title">
+          <div className={styles.credentialsHead}>
+            <div>
+              <p className={styles.credentialsKicker}>Completed · platform record</p>
+              <h2 id="credentials-title">Verified certificates</h2>
+            </div>
+            <a href={hackerRank.url} target="_blank" rel="noopener noreferrer">
+              HackerRank profile <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <ul>
+            {hackerRank.certificates.map((certificate) => (
+              <li key={certificate}>{certificate}</li>
+            ))}
+          </ul>
+          <p className={styles.credentialsSource}>Profile snapshot · {SNAPSHOT_DATE}</p>
+        </section>
+      ) : null}
+
       <ol className={styles.ledger} aria-label="Current learning goals">
         {profile.goals.map((goal, index) => (
           <li className={styles.entry} key={goal}>
@@ -63,6 +86,6 @@ export default function LearningPage() {
         <p>Goals stay distinct from verified skills.</p>
         <Link href="/systems">Explore the engineering map <span aria-hidden="true">↗</span></Link>
       </footer>
-    </main>
+    </div>
   );
 }

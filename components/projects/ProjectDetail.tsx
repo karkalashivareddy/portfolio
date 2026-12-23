@@ -9,9 +9,15 @@ import Button from "../ui/Button";
 import { GithubIcon } from "../ui/BrandIcons";
 import FlowDiagram from "./FlowDiagram";
 import CaseStudyStage from "./CaseStudyStage";
-import CaseStudyVisual from "./CaseStudyVisual";
+import ProjectArtwork, { hasProjectArtworkImage } from "./ProjectArtwork";
 import ProjectExhibit3D from "./ProjectExhibit3D";
 import LifeLinkFlowExhibit from "./lifelink/LifelinkFlowExhibit";
+import LogInsightEvidenceExhibit from "./LogInsightEvidenceExhibit";
+import CloudResilienceArchitecture from "./CloudResilienceArchitecture";
+import LLMQualityEvidenceExhibit from "./LLMQualityEvidenceExhibit";
+import CAPSEvidenceExhibit from "./CAPSEvidenceExhibit";
+import PharmaStockEvidenceExhibit from "./PharmaStockEvidenceExhibit";
+import ForgeSenseEvidenceExhibit from "./ForgeSenseEvidenceExhibit";
 import styles from "./ProjectDetail.module.css";
 
 const STATUS_LABEL: Record<string, string> = {
@@ -65,7 +71,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
   const relatedProjects = relatedSlugs.map((slug) => projects.find((item) => item.slug === slug)).filter(Boolean) as Project[];
   const projectIndex = projects.findIndex((item) => item.slug === project.slug) + 1;
   const isFlagship = project.class === "flagship";
-  const detailHeading = project.slug === "lifelink-blood-network" ? "WORKFLOW"
+  const detailHeading = project.slug === "lifelink-blood-network" ? "ORGANIZATION MODEL"
     : project.slug === "cloudresilience-commerce" ? "COMMERCE"
       : project.slug === "llm-quality-monitoring-silent-regression" ? "EVALUATION"
         : project.slug === "pharmastock-medicine-stock-management" ? "INVENTORY"
@@ -104,6 +110,48 @@ export default function ProjectDetail({ project }: { project: Project }) {
     url: `${SITE_URL}/projects/${project.slug}`,
   };
 
+  const systemFirst = ["lifelink-blood-network", "command-argument-passing-system", "forgesense-industrial-intelligence"].includes(project.slug);
+  const systemLabel = project.slug === "lifelink-blood-network" ? "The request and fulfillment path"
+    : project.slug === "loginsight-analyzer" ? "The event journey"
+      : project.slug === "cloudresilience-commerce" ? "Service topology and delivery boundaries"
+        : project.slug === "llm-quality-monitoring-silent-regression" ? "The evaluation and quality gate"
+          : project.slug === "command-argument-passing-system" ? "The command process trace"
+            : project.slug === "pharmastock-medicine-stock-management" ? "The stock and FEFO ledger"
+              : project.slug === "forgesense-industrial-intelligence" ? "Telemetry through anomaly analysis" : "The system, made inspectable";
+  const systemHeading = project.slug === "lifelink-blood-network" ? "WORKFLOW"
+    : project.slug === "loginsight-analyzer" ? "EVENT JOURNEY"
+      : project.slug === "cloudresilience-commerce" ? "TOPOLOGY"
+        : project.slug === "llm-quality-monitoring-silent-regression" ? "QUALITY GATES"
+          : project.slug === "command-argument-passing-system" ? "PROCESS TRACE"
+            : project.slug === "pharmastock-medicine-stock-management" ? "STOCK LEDGER"
+              : project.slug === "forgesense-industrial-intelligence" ? "TELEMETRY PATH" : "SYSTEM";
+  const systemStage = (
+    <CaseStudyStage id="case-system" label={systemLabel} className="case-study-stage-system">
+      <div className={styles.systemComposition}>
+        <div className={`case-study-stage-heading ${styles.systemHeading}`}><StageHeading number={project.slug === "lifelink-blood-network" ? "01" : "02"}>{systemHeading}</StageHeading><p>{copy?.system ?? project.solution}</p></div>
+        {project.slug === "lifelink-blood-network" ? (
+          <LifeLinkFlowExhibit
+            githubUrl={project.github ?? "https://github.com/karkalashivareddy/Advanced-Object-Oriented-Programming-Project"}
+            projectStatus="Academic local demonstration · allocation advisory"
+          />
+        ) : project.slug === "loginsight-analyzer" ? (
+          <LogInsightEvidenceExhibit />
+        ) : project.slug === "cloudresilience-commerce" ? (
+          <CloudResilienceArchitecture />
+        ) : project.slug === "llm-quality-monitoring-silent-regression" ? (
+          <LLMQualityEvidenceExhibit sourceHref={project.github ?? undefined} />
+        ) : project.slug === "command-argument-passing-system" ? (
+          <CAPSEvidenceExhibit sourceHref={project.github ?? undefined} />
+        ) : project.slug === "pharmastock-medicine-stock-management" ? (
+          <PharmaStockEvidenceExhibit sourceHref={project.github ?? undefined} />
+        ) : project.slug === "forgesense-industrial-intelligence" ? (
+          <ForgeSenseEvidenceExhibit sourceHref={project.github ?? undefined} />
+        ) : flow ? <FlowDiagram stages={flow} /> : null}
+      </div>
+      <StackStrip study={study} project={project} />
+    </CaseStudyStage>
+  );
+
   return (
     <article className={`case-study-page case-study-${project.slug} ${styles.dossier}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -119,23 +167,20 @@ export default function ProjectDetail({ project }: { project: Project }) {
               {project.demo ? <Button href={project.demo} external><ExternalLink className="w-4 h-4" aria-hidden /> Live demo</Button> : null}
             </div>
           </div>
-          <div className={`case-study-hero-visual ${styles.heroVisual}`}>{isFlagship ? <ProjectExhibit3D slug={project.slug} title={project.title.split(" — ")[0].split(" – ")[0]} poster={<CaseStudyVisual project={project} />} /> : <CaseStudyVisual project={project} />}</div>
+          <div className={`case-study-hero-visual ${styles.heroVisual}`}>{isFlagship ? <ProjectExhibit3D slug={project.slug} title={project.title.split(" — ")[0].split(" – ")[0]} poster={<ProjectArtwork project={project} mobileCrop />} artBackdrop={hasProjectArtworkImage(project.slug)} /> : <ProjectArtwork project={project} mobileCrop />}</div>
         </header>
 
-        <CaseStudyStage label="The reason this system exists" className="case-study-stage-problem">
+        <nav className={styles.sectionNav} aria-label="Case study sections">
+          <a href="#case-overview">Overview</a><a href="#case-system">System</a><a href="#case-decisions">Decisions</a><a href="#case-evidence">Evidence</a><a href="#case-limitations">Limitations</a>
+        </nav>
+
+        {systemFirst ? systemStage : null}
+
+        <CaseStudyStage id="case-overview" label="The reason this system exists" className="case-study-stage-problem">
           <div className={`case-study-wide-copy ${styles.wideCopy}`}><StageHeading number="01">PROBLEM</StageHeading><p>{copy?.problem ?? project.problem}</p><div className={`case-study-meta ${styles.projectMeta}`}><span>{STATUS_LABEL[project.status] ?? project.status}</span><span>{project.tags.join(" · ")}</span></div>{project.statusNote ? <p className={`case-study-truth ${styles.projectTruth}`}><i aria-hidden />{project.statusNote}</p> : null}</div>
         </CaseStudyStage>
 
-        <CaseStudyStage label="The system, made inspectable" className="case-study-stage-system">
-            <div className={`case-study-stage-heading ${styles.systemHeading}`}><StageHeading number="02">SYSTEM</StageHeading><p>{copy?.system ?? project.solution}</p></div>
-          {project.slug === "lifelink-blood-network" ? (
-            <LifeLinkFlowExhibit
-              githubUrl={project.github ?? "https://github.com/karkalashivareddy/Advanced-Object-Oriented-Programming-Project"}
-              projectStatus="Academic local demonstration · allocation advisory"
-            />
-          ) : flow ? <FlowDiagram stages={flow} /> : null}
-          <StackStrip study={study} project={project} />
-        </CaseStudyStage>
+        {!systemFirst ? systemStage : null}
 
         {study ? <>
           <CaseStudyStage label={isFlagship ? "The documented system in motion" : "The execution path"} className="case-study-stage-detail">
@@ -145,7 +190,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
             </div>
           </CaseStudyStage>
 
-          <CaseStudyStage label={isFlagship ? "Signals from the domain" : "Decisions that keep the process correct"} className="case-study-stage-decisions">
+          <CaseStudyStage id="case-decisions" label={isFlagship ? "Signals from the domain" : "Decisions that keep the process correct"} className="case-study-stage-decisions">
             <div className={`case-study-detail-grid ${styles.detailGrid}`}>
               <div><StageHeading number="04">{decisionHeading}</StageHeading><p>{study.overview[1] ?? project.solution}</p>{project.slug === "pharmastock-medicine-stock-management" ? <p className="case-study-note">No numerical results are invented here. The supported analytics are derived from stock, expiry and sales data in the project model.</p> : null}</div>
               <div className="case-study-detail-aside"><span>IMPLEMENTATION NOTES</span><ListBlock items={study.engineeringDecisions} /></div>
@@ -158,6 +203,20 @@ export default function ProjectDetail({ project }: { project: Project }) {
         </> : <CaseStudyStage label="Scope, honestly framed" className="case-study-stage-detail">
           <div className={`case-study-detail-grid ${styles.detailGrid}`}><div><StageHeading number="03">BUILD NOTES</StageHeading><p>{project.summary}</p>{project.contribution ? <p className={`case-study-contribution ${styles.contribution}`}><strong>CONTRIBUTION / SCOPE</strong>{project.contribution}</p> : null}<p className="case-study-note">This is a generated system visualization, not a product screenshot.</p></div><div className="case-study-detail-aside"><span>TECHNOLOGIES</span><ListBlock items={project.stack} /></div></div>
         </CaseStudyStage>}
+
+        <CaseStudyStage id="case-evidence" label="What can be inspected" className="case-study-stage-evidence">
+          <div className={`case-study-detail-grid ${styles.detailGrid}`}>
+            <div><StageHeading number={study ? "06" : "04"}>EVIDENCE</StageHeading><p>{project.github ? "The repository is the primary source for implementation scope and structure." : "The published project record and its linked materials define the scope shown here."}</p><p className="case-study-note">{project.statusNote ?? `Project status: ${STATUS_LABEL[project.status] ?? project.status}.`}</p></div>
+            <div className="case-study-detail-aside"><span>INSPECT THE PROJECT</span><ListBlock items={[project.github ? "Source repository linked above" : "Project record shown in this portfolio", "Artwork is an explanatory system study, not a product screenshot"]} /></div>
+          </div>
+        </CaseStudyStage>
+
+        <CaseStudyStage id="case-limitations" label="Limits of the current evidence" className="case-study-stage-limitations">
+          <div className={`case-study-detail-grid ${styles.detailGrid}`}>
+            <div><StageHeading number={study ? "07" : "05"}>LIMITATIONS</StageHeading><p>{project.statusNote ?? (study?.tradeoffs?.[0] ?? "The available project materials set the boundary for claims made on this page.")}</p></div>
+            <div className="case-study-detail-aside"><span>KNOWN TRADEOFFS</span><ListBlock items={study?.tradeoffs?.slice(0, 4) ?? ["No independent performance claim is made on this page.", "Review the repository for current implementation details."]} /></div>
+          </div>
+        </CaseStudyStage>
 
         {relatedProjects.length > 0 ? <section className="case-study-next"><p className="case-study-eyebrow">NEXT SYSTEM</p>{relatedProjects.slice(0, 1).map((related) => <Link key={related.slug} href={`/projects/${related.slug}`}><span>{titleBySlug.get(related.slug) ?? related.title}</span><ArrowUpRight size={22} aria-hidden /></Link>)}</section> : <section className="case-study-next"><p className="case-study-eyebrow">RETURN TO THE INDEX</p><Link href="/projects"><span>Explore the other builds</span><ArrowUpRight size={22} aria-hidden /></Link></section>}
       </div>

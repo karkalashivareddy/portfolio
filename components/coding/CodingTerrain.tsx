@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { CodingPlatform } from "../../lib/types";
 import styles from "./CodingTerrain.module.css";
 
@@ -13,13 +16,24 @@ const platformNames: Record<string, string> = {
 
 export default function CodingTerrain({ platforms, asOf }: Props) {
   const records = platforms;
+  const [activePlatform, setActivePlatform] = useState("all");
+  const visibleRecords = activePlatform === "all"
+    ? records
+    : records.filter((platform) => platform.platform.toLowerCase() === activePlatform);
   return <section className={styles.records} aria-labelledby="coding-platform-records">
     <div className={styles.heading}>
       <div><p>CODOLIO RESPONSE · RETRIEVED {asOf}</p><h2 id="coding-platform-records">Practice, recorded.</h2></div>
       <span>Counts may overlap across platforms. Rating scales are platform-specific. No combined unique total is inferred.</span>
     </div>
-    <div className={styles.grid}>
+    <div className={styles.selector} role="group" aria-label="Filter coding platform records">
+      <button type="button" aria-pressed={activePlatform === "all"} onClick={() => setActivePlatform("all")}>All profiles</button>
       {records.map((platform) => {
+        const key = platform.platform.toLowerCase();
+        return <button key={key} type="button" aria-pressed={activePlatform === key} onClick={() => setActivePlatform(key)}>{platformNames[key] ?? platform.platform}</button>;
+      })}
+    </div>
+    <div className={styles.grid}>
+      {visibleRecords.map((platform) => {
         const hasDifficulty = platform.easy !== undefined || platform.medium !== undefined || platform.hard !== undefined;
         const displayName = platformNames[platform.platform.toLowerCase()] ?? platform.platform;
         return <article className={styles.record} key={platform.platform}>

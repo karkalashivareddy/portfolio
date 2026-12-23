@@ -1,16 +1,16 @@
 .page {
-  --ink: #17191c;
-  --muted: #686b65;
-  --rule: rgb(23 25 28 / 18%);
-  --accent: #477a68;
+  --ink: #11131b;
+  --muted: #5d6170;
+  --rule: rgb(17 19 27 / 18%);
+  --accent: #2448ef;
   position: relative;
   min-height: 100svh;
   overflow: hidden;
   padding: clamp(7.25rem, 11vw, 10rem) max(1.25rem, calc((100vw - 1240px) / 2)) 5rem;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 86% 13%, rgb(216 213 206 / 72%), transparent 36rem),
-    #f2efe8;
+    radial-gradient(ellipse at 86% 13%, rgb(36 72 239 / 8%), transparent 36rem),
+    #fff;
 }
 
 .page::before {
@@ -116,6 +116,70 @@
   list-style: none;
 }
 
+.credentials {
+  max-width: 1240px;
+  margin: 0 auto clamp(2.25rem, 5vw, 4rem);
+  padding: clamp(1.2rem, 2.5vw, 2rem);
+  border: 1px solid var(--rule);
+  background: linear-gradient(110deg, rgb(36 72 239 / 5%), transparent 72%), #fff;
+}
+
+.credentialsHead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.credentialsKicker,
+.credentialsSource {
+  margin: 0;
+  color: var(--muted);
+  font: 0.62rem/1.5 var(--font-mono, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.credentialsHead h2 {
+  margin-top: 0.55rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+.credentialsHead a {
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+}
+
+.credentialsHead a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.credentials ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.credentials li {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgb(36 72 239 / 20%);
+  color: #192b78;
+  background: #f6f7ff;
+  font-size: 0.9rem;
+}
+
+.credentialsSource {
+  font-size: 0.56rem;
+}
+
 .entry {
   display: grid;
   grid-template-columns: minmax(3.5rem, 0.16fr) minmax(15rem, 1fr) minmax(12rem, 0.62fr) minmax(8rem, 0.42fr);
@@ -208,6 +272,12 @@
 
   .summary {
     max-width: 43rem;
+  }
+
+  .credentialsHead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.85rem;
   }
 
   .entry {

@@ -106,7 +106,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/karkalashivareddy/Command-Argument-Passing-System",
     statusNote:
-      "Sampling follows one tracked child by design; descendants are not discovered. It is not a sandbox and not a production security boundary. Verified by 260 C assertions across 16 shell suites under gcc and again under ASan/UBSan, 450 gateway tests, 247 frontend tests, and a browser smoke suite against the production build.",
+      "Scope limit: follows one reported child only; it is not a process-tree monitor, sandbox, or production security boundary. Repository-reported verification: 260 C assertions, 16 shell suites, 450 gateway tests, 247 frontend tests, and browser smoke.",
     exhibitNote: "Academic build · observes one tracked child · not a sandbox.",
     accent: "#34d399",
     tags: ["C", "POSIX", "Systems", "Observability", "Security"],

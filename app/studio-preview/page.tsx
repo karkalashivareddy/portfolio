@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import StudioPrototype from "../../components/studio/StudioPrototype";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Studio Preview — The Invisible Engineer",
-  description: "An interactive 3D prototype of The Architect moving from origin into a software system.",
-  robots: { index: false, follow: false },
-};
-
-export default function StudioPreviewPage() {
-  return <StudioPrototype />;
+/** The rejected interactive studio is retired from the public experience. */
+export default function StudioPreviewPage(): never {
+  notFound();
 }

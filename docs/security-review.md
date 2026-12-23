@@ -19,28 +19,29 @@ Scope: the codebase as of the production-hardening pass (2026-09-06). This docum
 - Verification: requires exactly 3 dot-parts, `exp` in the future, `iat` not in the future (+60s skew tolerance), and the signature compared with `timingSafeEqual` on equal-length strings.
 - Cookie: `admin_session`, `HttpOnly`, `SameSite=Strict`, `Path=/`, `Max-Age=12h` (matching the expiry claim), `Secure` set in production (override with `ADMIN_COOKIE_SECURE=false` only for local/proxy testing).
 - `verifySecret` uses constant-time compare; the guard short-circuits with `503` when `ADMIN_TOKEN` is empty (admin fully disabled).
-- Login brute-force protection: fixed 15-min window, 5 attempts/IP (`lib/rate-limit.ts`, keyed on `x-forwarded-for` first hop / `x-real-ip`, truncated, **memory-only — IPs are never persisted**). Counter resets on a successful login; `429` carries `Retry-After`.
+- Login brute-force protection: fixed 15-minute window, five attempts per validated client IP (`lib/rate-limit.ts`). Forwarded IPs are ignored unless `TRUSTED_CLIENT_IP_HEADER` names a header the deployment proxy strips and overwrites. Production login fails closed if trusted-IP configuration or its single-address value is missing/invalid. Local development uses a process-local development bucket. IPs are not persisted. A full per-process bucket returns temporary unavailability rather than bypassing throttling.
 - CSRF / origin guard: mutating routes additionally require the request to be same-origin (`Origin`/`Host` matching) and not `Sec-Fetch-Site: cross-site` via `isSameOrigin`.
 
 ## Verified during production smoke test (2026-09-06, `npm run start`)
 
-- Pages `/`, `/projects`, `/projects/pharmastock-medicine-stock-management`, `/coding`, `/github`, `/contact`, `/admin` → `200`; all carry CSP/X-Frame-Options/XCTO/Referrer-Policy headers ✓
-- `GET /api/admin/analytics`, `/api/admin/settings`, `/api/readme` without session → `401` ✓
-- `POST /api/sync/now`, `/api/readme/publish`, `/api/admin/analytics`, `/api/webhooks/github` (no sig) without auth → `401` ✓
-- Login: wrong token → `401`; 5×`401` then `429` with `Retry-After`; valid login clears the counter; valid token during block → `429` ✓
-- Session: real login → `authed=true` on `/api/admin/gate` + working admin endpoints; expired-claims session → rejected; signature minted with the wrong key → rejected; cross-origin `Origin: https://evil.example` + valid cookie → `401` ✓
-- Webhook: valid HMAC push event → `{ok:true, invalidated:"github"}`, pull_request → `ok`; missing/bad signature → `401` ✓
-- Analytics: valid ingest → totals; immediate second event from same IP → `{ok:true, throttled:true}` (2s IP cooldown); unknown type → `400`; oversized body → `400`; `javascript:` referrer → `400`; control-char / >200-char path cleaned to `/`; public GET exposes only `views, viewsToday, uniqueVisitors, lastEventAt`; summary requires a session → `401` without ✓
-- No secret appears in `start.log`; `data-store/` and logs are gitignored; only `.env.example` is committed ✓
+- Pages `/`, `/projects`, `/projects/pharmastock-medicine-stock-management`, `/coding`, `/github`, `/contact`, `/admin` â†’ `200`; all carry CSP/X-Frame-Options/XCTO/Referrer-Policy headers âœ“
+- `GET /api/admin/analytics`, `/api/admin/settings`, `/api/readme` without session â†’ `401` âœ“
+- `POST /api/sync/now`, `/api/readme/publish`, `/api/admin/analytics`, `/api/webhooks/github` (no sig) without auth â†’ `401` âœ“
+- Login: wrong token â†’ `401`; 5Ã—`401` then `429` with `Retry-After`; valid login clears the counter; valid token during block â†’ `429` âœ“
+- Session: real login â†’ `authed=true` on `/api/admin/gate` + working admin endpoints; expired-claims session â†’ rejected; signature minted with the wrong key â†’ rejected; cross-origin `Origin: https://evil.example` + valid cookie â†’ `401` âœ“
+- Webhook: valid HMAC push event â†’ `{ok:true, invalidated:"github"}`, pull_request â†’ `ok`; missing/bad signature â†’ `401` âœ“
+- Analytics: valid ingest â†’ totals; immediate second event from same IP â†’ `{ok:true, throttled:true}` (2s IP cooldown); unknown type â†’ `400`; oversized body â†’ `400`; `javascript:` referrer â†’ `400`; control-char / >200-char path cleaned to `/`; public GET exposes only `views, viewsToday, uniqueVisitors, lastEventAt`; summary requires a session â†’ `401` without âœ“
+- No secret appears in `start.log`; `data-store/` and logs are gitignored; only `.env.example` is committed âœ“
 
 ## Attack surface & mitigations (current)
 
-- **Injection** — all JSON parsed via try/catch; analytics bound by type allowlist (`pageview`/`outbound`) + 4KB body cap + per-visitor/IP throttles (2s IP cooldown, 1s visitor cooldown, 500/visitor/day, 240/IP/hour, in-memory maps capped at 20k) (`lib/analytics.ts`).
-- **Cross-site / CSRF** — admin mutations require a same-origin request in addition to the strict/secure cookie.
-- **Secret leak via git** — `.env*` ignored except `.env.example`; `/data-store`, `*.log`, `/start.log` ignored; no secret is printed by any route or startup log.
-- **Replay / CSRF on webhook** — HMAC is bound to the exact payload; replays are idempotent (they only invalidate the GitHub cache).
-- **Brute force** — `verifySecret` is constant-time and the login route is rate-limited per IP.
-- **Transport** — `ADMIN_TOKEN` travels over the wire during login; **HTTPS is required in production** (cookie is `Secure` there by default).
+- **Injection** — Analytics accepts only `pageview` and `outbound`; POST bodies are read incrementally and rejected with `400` as soon as streamed bytes exceed 4 KiB, before buffering the complete body. Per-visitor/IP throttles remain process-local (2s IP cooldown, 1s visitor cooldown, 500/visitor/day, 240/IP/hour; maps capped at 20k) (`app/api/analytics/route.ts`, `lib/analytics.ts`).
+- **Content Security Policy** — production `script-src` permits same-origin and inline scripts but omits `unsafe-eval`; development retains it for framework debugging. Installed Next.js CSP guidance says eval is not required by Next.js/React in production by default. No nonce architecture was introduced; `style-src` still permits inline styles.
+- **Cross-site / CSRF** â€” admin mutations require a same-origin request in addition to the strict/secure cookie.
+- **Secret leak via git** â€” `.env*` ignored except `.env.example`; `/data-store`, `*.log`, `/start.log` ignored; no secret is printed by any route or startup log.
+- **Replay / CSRF on webhook** â€” HMAC is bound to the exact payload; replays are idempotent (they only invalidate the GitHub cache).
+- **Brute force** â€” `verifySecret` is constant-time and the login route is rate-limited per IP.
+- **Transport** â€” `ADMIN_TOKEN` travels over the wire during login; **HTTPS is required in production** (cookie is `Secure` there by default).
 
 ## Deployment-time items (unchanged requirements)
 
@@ -50,6 +51,13 @@ Scope: the codebase as of the production-hardening pass (2026-09-06). This docum
 
 ## Known non-issues (accepted)
 
-- Public `/api/analytics` exposes aggregate counters (by design — cookieless, no IPs stored, no raw events exposed publicly).
+- Public `/api/analytics` exposes aggregate counters (by design â€” cookieless, no IPs stored, no raw events exposed publicly).
 - GitHub repo names/languages exposed publicly (intended; public repos).
 - Login/session limiter is per-instance memory on serverless (documented, not a security hole).
+# Security hardening follow-up — 2026-12-19
+
+Implemented bounded GitHub webhook streaming (256 KiB), JSON content-type checks, strict `sha256=<64 hex>` signature parsing, and an allowlist for cache-invalidating event types. Analytics visitor IDs are normalized to at most 64 safe characters; throttle maps expire stale entries and evict oldest entries at capacity. Analytics POST bodies are streamed with a hard 4 KiB byte limit before JSON parsing. Login throttling ignores untrusted forwarding headers; configure `TRUSTED_CLIENT_IP_HEADER` only when the proxy overwrites it. Production login fails closed when trusted client IP configuration is absent or invalid. Admin logout applies same-origin checks. Sync and README publishing return generic errors and log only operation/source and exception class. Production CSP omits `unsafe-eval`; development retains it for framework debugging, consistent with installed Next.js CSP guidance.
+
+Focused tests: `e2e/security-hardening.spec.ts` covers visitor normalization, forwarding-header spoof resistance, webhook signature format, cross-origin logout, trusted IP validation, and limiter capacity. Analytics byte-bound and production CSP changes require focused runtime checks against a rebuilt production server; no full build was run for this follow-up.
+
+Threat-model limits remain: rate limits are process-local and reset across restarts/instances; trusted proxy header correctness is deployment-dependent; no infrastructure body-size limit was verified, so configure the edge/platform to match the 256 KiB application limit. This is not a security approval or a deployment configuration audit.

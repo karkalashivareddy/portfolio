@@ -1,4 +1,4 @@
-﻿import { expect, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { useCodolioState, useGithubState, watchForErrors } from "./fixtures";
 
 /**
@@ -20,97 +20,45 @@ test.beforeEach(async () => {
 });
 
 test.describe("home", () => {
-  test("renders the identity, eight chapters and source-linked flagship work", async ({ page }) => {
+  test("renders the editorial identity, LifeLink folio and project chapters", async ({ page }) => {
     const errors = watchForErrors(page);
     await page.goto("/");
-
     await expect(page.getByRole("main")).toHaveCount(1);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1, name: /Karkala\s+Shiva Reddy/ })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
-    await expect(page.locator("#exhibition")).toBeVisible();
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-    await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
-
-    // The chapter index reserves 00 for the immediate, ungated awakening.
-    for (const id of ["awakening", "origin", "logic", "invisible-world", "forge", "exhibition", "evolution", "beyond"]) {
-      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    for (const name of ["LifeLink", "More projects", "Code. Build. Iterate.", "About me", "Let’s connect."]) {
+      await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
-
+    await expect(page.locator('.hybrid-home canvas[role="img"]')).toHaveCount(1);
     expect(errors, `unexpected browser errors:\n${errors.join("\n")}`).toEqual([]);
   });
 
-  test("the evolution chapter shows the source snapshot and freshness", async ({ page }) => {
+  test("LifeLink links to its case study and repository with scope visible", async ({ page }) => {
     await page.goto("/");
-    const evolution = page.locator("#evolution");
-    await expect(evolution).toBeVisible();
-    await expect(evolution.locator(".ie-coding-proof strong")).toContainText("Oct 6, 2026");
-    await expect(evolution.locator(".ie-coding-proof")).toContainText("Codolio snapshot");
-    await expect(evolution.locator(".ie-coding-proof small")).toContainText("stale");
-    await expect(evolution.locator(".ie-coding-proof")).not.toContainText("2,745");
+    const work = page.locator("#selected-work");
+    await expect(work).toContainText("Academic demo · advisory allocation · not clinically validated.");
+    await expect(work.getByRole("link", { name: "Case study", exact: true })).toHaveAttribute("href", "/projects/lifelink-blood-network");
+    await expect(work.getByRole("link", { name: "Source", exact: true })).toHaveAttribute("href", "https://github.com/karkalashivareddy/Advanced-Object-Oriented-Programming-Project");
   });
 
-  test("the exhibition links the flagship to its canonical case study and repository", async ({ page }) => {
+  test("featured projects have source and case-study links without a homepage renderer", async ({ page }) => {
     await page.goto("/");
-    const work = page.locator("#exhibition");
-    const first = work.locator("article").first();
-    await expect(first.getByRole("heading", { name: /LifeLink/i })).toBeVisible();
-    await expect(first.getByRole("link", { name: /Case study/i })).toHaveAttribute("href", "/projects/lifelink-blood-network");
-    await expect(first.getByRole("link", { name: /Source code/i })).toHaveAttribute("href", "https://github.com/karkalashivareddy/Advanced-Object-Oriented-Programming-Project");
-  });
-
-  test("the BFS and forge interactions produce readable, resettable states", async ({ page }) => {
-    await page.goto("/");
-    const next = page.getByRole("button", { name: /visit next node/i });
-    const arrow = String.fromCodePoint(0x2192);
-    for (const expected of ["A", `A  ${arrow}  B`, `A  ${arrow}  B  ${arrow}  C`, `A  ${arrow}  B  ${arrow}  C  ${arrow}  D`, `A  ${arrow}  B  ${arrow}  C  ${arrow}  D  ${arrow}  E`, `A  ${arrow}  B  ${arrow}  C  ${arrow}  D  ${arrow}  E  ${arrow}  F`]) {
-      await next.click();
-      await expect(page.locator(".ie-trace b")).toHaveText(expected);
+    for (const name of ["LogInsight", "CloudResilience", "LLMQ", "CAPS", "PharmaStock", "ForgeSense"]) {
+      const heading = page.getByRole("heading", { name: new RegExp(name) });
+      await expect(heading).toBeVisible();
+      const card = heading.locator("xpath=ancestor::article[1]");
+      await expect(card.getByRole("link", { name: "Case study", exact: true })).toBeVisible();
+      await expect(card.getByRole("link", { name: "Source" })).toHaveAttribute("target", "_blank");
     }
-    await page.getByRole("button", { name: "Reset graph traversal" }).click();
-    await expect(page.locator(".ie-trace b")).toHaveText("Ready at A");
-    await page.getByRole("button", { name: "Run concurrent requests" }).click();
-    await expect(page.locator(".ie-stock-state")).toContainText(`rejected ${String.fromCodePoint(0x00b7)} no stock`);
-    await page.getByRole("button", { name: "Retry request A" }).click();
-    await expect(page.getByText(/Same request key returns the stored response/)).toBeVisible();
-    await page.getByRole("button", { name: "Reset stock simulation" }).click();
-    await expect(page.locator(".ie-stock-state")).toContainText("waiting");
-  });
-  test("chapter links support direct hashes, history and reduced motion", async ({ page }) => {
-    await page.goto("/");
-    const index = page.getByRole("navigation", { name: "Chapter index" });
-    await index.getByRole("link", { name: "02 Logic" }).click();
-    await expect(page).toHaveURL(/#logic$/);
-    await expect(page.locator("#logic")).toBeInViewport();
-    await page.goBack();
-    await expect(page).toHaveURL(/\/$/);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(page.locator(".ie-hero-image")).toHaveCSS("transform", "none");
-    await page.locator("#forge").scrollIntoViewIfNeeded();
-    await expect(page.locator(".invisible-engineer")).toHaveAttribute("data-active-chapter", "forge");
-    const chapterIndex = page.getByRole("navigation", { name: "Chapter index" });
-    await page.evaluate(() => window.scrollBy({ top: 320, behavior: "instant" }));
-    await expect(chapterIndex).toHaveAttribute("data-visible", "false");
-    const reopenIndex = page.getByRole("button", { name: "CHAPTERS" });
-    await expect(reopenIndex).toBeVisible();
-    await reopenIndex.click();
-    await expect(chapterIndex).toHaveAttribute("data-visible", "true");
-
-    await page.setViewportSize({ width: 390, height: 844 });
-    const mobileIndex = page.getByRole("navigation", { name: "Chapter index" });
-    await page.getByRole("button", { name: "CHAPTERS" }).click();
-    await expect(mobileIndex.getByRole("link", { name: "02 Logic" })).toBeVisible();
-    await mobileIndex.getByRole("link", { name: "02 Logic" }).click();
-    await expect(page).toHaveURL(/#logic$/);
   });
 });
-
 test.describe("navigation", () => {
   test("primary nav reaches every top-level route", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Primary" });
 
     for (const [label, path] of [
-      ["Projects", "/projects"],
+      ["Work", "/projects"],
       ["Coding", "/coding"],
       ["GitHub", "/github"],
       ["About", "/about"],
@@ -127,12 +75,9 @@ test.describe("navigation", () => {
     }
   });
 
-  test("the command palette opens, filters and closes on Escape", async ({ page }) => {
+  test("the command palette opens from its keyboard shortcut and closes on Escape", async ({ page }) => {
     await page.goto("/");
-    const trigger = page.getByRole("button", { name: /search/i }).first();
-    await expect(trigger).toBeVisible();
-
-    await trigger.click();
+    await page.keyboard.press("Control+k");
     const dialog = page.getByRole("dialog").first();
     await expect(dialog).toBeVisible();
 
@@ -145,8 +90,8 @@ test.describe("navigation", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open site menu" }).click();
     const menu = page.getByRole("navigation", { name: "Site destinations" });
-    await expect(menu.getByRole("link", { name: "Projects", exact: true })).toBeVisible();
-    await menu.getByRole("link", { name: "Projects", exact: true }).click();
+    await expect(menu.getByRole("link", { name: "Work", exact: true })).toBeVisible();
+    await menu.getByRole("link", { name: "Work", exact: true }).click();
     await expect(page).toHaveURL(/\/projects$/);
   });
 });
@@ -167,9 +112,9 @@ test.describe("projects", () => {
 
     // The archive opening, exhibit artwork, case study and source must all
     // identify the same verified flagship project.
-    await expect(page.getByRole("heading", { level: 1, name: /LifeLink/i })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: /LifeLink/i })).toBeVisible();
     await expect(page.getByRole("link", { name: /Open case study/i })).toHaveAttribute("href", "/projects/lifelink-blood-network");
-    await expect(page.getByRole("link", { name: /Source repository/i }).first()).toHaveAttribute("href", "https://github.com/karkalashivareddy/Advanced-Object-Oriented-Programming-Project");
+    await expect(page.getByRole("link", { name: "Source", exact: true }).first()).toHaveAttribute("href", "https://github.com/karkalashivareddy/Advanced-Object-Oriented-Programming-Project");
 
     for (const project of FLAGSHIPS) {
       await expect(page.getByRole("link", { name: project.name }).first()).toBeVisible();
@@ -206,7 +151,7 @@ test.describe("content routes", () => {
   test("coding page shows dated individual platform records without a combined headline", async ({ page }) => {
     await page.goto("/coding");
     await expect(page.getByRole("heading", { name: "Practice, recorded." })).toBeVisible();
-    await expect(page.locator("[data-record-status]")).toHaveAttribute("data-retrieved-day", /2026-12-20/);
+    await expect(page.locator("[data-record-status]")).toHaveAttribute("data-retrieved-day", /^\d{4}-\d{2}-\d{2}$/);
     await expect(page.locator("[data-record-status]")).toHaveAttribute("data-source-as-of", "2026-10-06");
     await expect(page.locator(".coding-hero-number")).toHaveCount(0);
     await expect(page.getByText(/Counts may overlap across platforms/)).toBeVisible();
@@ -218,10 +163,15 @@ test.describe("content routes", () => {
 
     await expect(page.getByRole("heading", { name: /Systems\s+in public/i })).toBeVisible();
     await expect(page.locator("[data-sync-status]").first()).toBeVisible();
-    // The visual map is data-derived and links directly to each source repository.
+    // The desktop map selects a truthful repository record; its inspector
+    // carries the actual source and case-study actions.
     const constellation = page.getByRole("group", { name: /Public repositories grouped by GitHub primary language/i });
     await expect(constellation).toBeVisible();
-    await expect(constellation.getByRole("link", { name: /Command-Argument-Passing-System/ })).toBeVisible();
+    const capsNode = constellation.getByRole("button", { name: /Inspect Command-Argument-Passing-System/ });
+    await capsNode.focus();
+    await page.keyboard.press("Enter");
+    const inspector = page.getByRole("complementary").filter({ has: page.getByRole("heading", { name: "Command-Argument-Passing-System" }) });
+    await expect(inspector.getByRole("link", { name: /Open source/ })).toHaveAttribute("href", /Command-Argument-Passing-System/);
     const caps = page.getByRole("list", { name: "Public GitHub repositories" })
       .getByRole("listitem")
       .filter({ has: page.getByRole("link", { name: /Command-Argument-Passing-System/ }) });
@@ -232,14 +182,14 @@ test.describe("content routes", () => {
     expect(errors, `unexpected browser errors:\n${errors.join("\n")}`).toEqual([]);
   });
 
-  test("mobile keeps the repository map and exposes the readable source list", async ({ page }) => {
+  test("mobile exposes grouped repositories and the readable source list", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/github");
 
     // Narrow screens expose a dedicated, readable source list.
     const list = page.locator("[data-mobile-repository-list]");
     await expect(list).toBeVisible();
-    await expect(page.getByRole("group", { name: /Public repositories grouped by GitHub primary language/i })).toBeVisible();
+    await expect(page.locator('[aria-label="Repository groups by primary language"]')).toBeVisible();
     await expect(list.getByRole("link", { name: /Command-Argument-Passing-System/ })).toBeVisible();
     const heroBody = page.locator('[class*="heroBody"]');
     const layout = await heroBody.evaluate((element) => ({
@@ -267,6 +217,20 @@ test.describe("content routes", () => {
     await page.goto("/about");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("main")).toHaveCount(1);
+  });
+
+  test("learning separates dated certificates from current directions", async ({ page }) => {
+    await page.goto("/learning");
+    await expect(page.getByRole("heading", { name: "Verified certificates" })).toBeVisible();
+    await expect(page.getByText("Java (Basic)", { exact: true })).toBeVisible();
+    await expect(page.getByText("CSS (Basic)", { exact: true })).toBeVisible();
+    await expect(page.getByText("Profile snapshot · 2026-10-06")).toBeVisible();
+    await expect(page.getByRole("list", { name: "Current learning goals" })).toBeVisible();
+  });
+
+  test("systems map describes the profile as an undergraduate", async ({ page }) => {
+    await page.goto("/systems");
+    await expect(page.locator('[data-node-id="me"]')).toContainText("Computer Science undergraduate");
   });
 
   test("quick review exposes the profile, source links and honest print state", async ({ page }) => {
@@ -301,11 +265,17 @@ test.describe("content routes", () => {
   });
 
   test("every remaining route returns 200 with one h1", async ({ page }) => {
-    for (const path of ["/systems", "/journey", "/learning", "/visual-lab"]) {
+    for (const path of ["/systems", "/journey", "/learning"]) {
       const response = await page.goto(path);
       expect(response?.status(), `${path} should exist`).toBe(200);
       await expect(page.getByRole("heading", { level: 1 }), `${path} needs an h1`).toHaveCount(1);
     }
+  });
+
+  test("retired visual lab is not served as a public portfolio chapter", async ({ page }) => {
+    const response = await page.goto("/visual-lab");
+    expect(response?.status()).toBe(404);
+    await expect(page.locator("canvas")).toHaveCount(0);
   });
 });
 
@@ -401,12 +371,11 @@ test.describe("accessibility basics", () => {
     expect(missing, "images without an alt attribute").toEqual([]);
   });
 
-  test("mobile Forge copy contrasts with its light panel and the brand name matches its visible text", async ({ page }) => {
+  test("mobile home keeps visible brand, actions and no old scene", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    const note = page.locator("#forge .ie-forge-note");
-    await expect(note).toHaveCSS("background-color", "rgb(237, 232, 222)");
-    await expect(note.locator("p").first()).toHaveCSS("color", "rgb(52, 51, 47)");
+    await expect(page.getByRole("link", { name: "Selected work" }).first()).toBeVisible();
+    await expect(page.locator('.hybrid-home canvas[role="img"]')).toHaveCount(1);
     await expect(page.getByRole("link", { name: "Shiva Reddy B.TECH CS home" })).toHaveCount(1);
   });
 

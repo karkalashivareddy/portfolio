@@ -43,6 +43,8 @@ function LanguageIndex({ languages, counts, total }: { languages: string[]; coun
 }
 
 function RepositoryConstellation({ repos, languages }: { repos: GithubRepo[]; languages: string[] }) {
+  const [selectedName, setSelectedName] = useState(repos[0]?.name ?? "");
+  const selected = repos.find((repo) => repo.name === selectedName) ?? repos[0];
   // Keep repositories without a GitHub language label visible in the archive.
   // This is a metadata grouping only; it does not imply a technical relationship.
   const mapLanguages = [...languages, ...(repos.some((repo) => !repo.language) ? ["Unlabeled"] : [])];
@@ -74,7 +76,7 @@ function RepositoryConstellation({ repos, languages }: { repos: GithubRepo[]; la
             // Keep the map legible: short names label nodes directly; longer
             // names remain available on hover/focus and in the full index below.
             const showMapLabel = repo.name.length <= 16;
-            return <a key={repo.name} className={styles.constellationNode} href={repo.html_url} target="_blank" rel="noopener noreferrer" aria-label={`${repo.name}, ${language}, ${repo.stars} stars, open GitHub repository`}>
+            return <g key={repo.name} className={styles.constellationNode} role="button" tabIndex={0} aria-pressed={selectedName === repo.name} aria-label={`Inspect ${repo.name}, labelled ${language}`} onClick={() => setSelectedName(repo.name)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedName(repo.name); } }}>
               <title>{`${repo.name} · ${language ?? "Unlabeled"} · ${repo.stars} stars · ${friendlyDate(repo.updated_at)}`}</title>
               <circle cx={x} cy={y} r={radius} />
               {showMapLabel ? <text className={styles.nodeLabel} x={x} y={y + 21} textAnchor="middle">{repo.name}</text> : null}
@@ -82,34 +84,46 @@ function RepositoryConstellation({ repos, languages }: { repos: GithubRepo[]; la
                 <rect x={revealX} y={y - 15} width={revealWidth} height="28" rx="2" />
                 <text x={revealX + 9} y={y + 4} textAnchor="start">{repo.name}</text>
               </g>
-            </a>;
+            </g>;
           })}
         </g>;
       })}
     </svg>
-    <div className={styles.desktopRepositoryKey} aria-label="Full repository names represented in the map">
-      {columns.flatMap(({ language, repos: group }) => group.map((repo) => <a key={repo.name} href={repo.html_url} target="_blank" rel="noopener noreferrer">
-        <span>{repo.name}</span><small>{language} · {repo.stars} {repo.stars === 1 ? "star" : "stars"}</small><ArrowUpRight size={13}/>
-      </a>))}
+    {selected ? <aside className={styles.selectedRepository} aria-live="polite" aria-atomic="true">
+      <div className={styles.selectedRepositoryCopy}>
+        <span>SELECTED REPOSITORY <b>{selected.language ?? "Unlabeled"}</b></span>
+        <h2>{selected.name}</h2>
+        <p>{selected.description ?? "No repository description published."}</p>
+        <small>Updated {friendlyDate(selected.updated_at)} · {selected.stars} {selected.stars === 1 ? "star" : "stars"} · {selected.forks} {selected.forks === 1 ? "fork" : "forks"}</small>
+      </div>
+      <div className={styles.selectedRepositoryActions}>
+        <a href={selected.html_url} target="_blank" rel="noopener noreferrer">Open source <ArrowUpRight size={14}/></a>
+        {caseStudies[selected.name] ? <a href={caseStudies[selected.name]}>View case study <ArrowUpRight size={14}/></a> : null}
+      </div>
+    </aside> : null}
+    <div className={styles.mobileConstellation} aria-label="Repository groups by primary language">
+      {columns.map(({ language, repos: group }, index) => <details key={language}>
+        <summary><i style={{ backgroundColor: tones[index % tones.length] }}/>{language}<small>{group.length} {group.length === 1 ? "repository" : "repositories"}</small></summary>
+        <ul>{group.map((repo) => <li key={repo.name}><button type="button" aria-pressed={selectedName === repo.name} onClick={() => setSelectedName(repo.name)}><span>{repo.name}</span><small>Updated {friendlyDate(repo.updated_at)} · {repo.stars} {repo.stars === 1 ? "star" : "stars"}</small></button></li>)}</ul>
+      </details>)}
     </div>
-    <div className={styles.mobileConstellation} role="group" aria-label="Public repositories grouped by GitHub primary language">
-      {columns.map(({ language, repos: group }, index) => <section key={language}>
-        <h3><i style={{ backgroundColor: tones[index % tones.length] }}/>{language}<small>{group.length} {group.length === 1 ? "repository" : "repositories"}</small></h3>
-        <ul>{group.map((repo) => <li key={repo.name}><a href={repo.html_url} target="_blank" rel="noopener noreferrer" title={repo.name}><span>{repo.name}</span><small>{repo.stars} {repo.stars === 1 ? "star" : "stars"}</small><ArrowUpRight size={14}/></a></li>)}</ul>
-      </section>)}
-    </div>
-    <p className={styles.constellationNote}>SHORT NAMES LABEL THE MAP / FOCUS A NODE FOR ITS FULL NAME / FULL REPOSITORY INDEX FOLLOWS</p>
+    <p className={styles.constellationNote}>SELECT A NODE OR OPEN A LANGUAGE GROUP / FULL REPOSITORY INDEX FOLLOWS</p>
   </div>;
 }
 
 export default function GitHubArchive({ snapshot }: { snapshot: GithubSnapshot }) {
   const [language, setLanguage] = useState("All languages");
+  const [sortBy, setSortBy] = useState<"updated" | "stars" | "name">("updated");
   const { profile, repos, meta } = snapshot;
   const counts = githubCounts(repos);
   const languages = Object.keys(counts.languages).sort((a, b) => counts.languages[b] - counts.languages[a] || a.localeCompare(b));
   const visible = useMemo(() => [...repos]
     .filter((repo) => language === "All languages" || repo.language === language)
-    .sort((a, b) => b.updated_at.localeCompare(a.updated_at)), [repos, language]);
+    .sort((a, b) => sortBy === "stars"
+      ? b.stars - a.stars || a.name.localeCompare(b.name)
+      : sortBy === "name"
+        ? a.name.localeCompare(b.name)
+        : b.updated_at.localeCompare(a.updated_at) || a.name.localeCompare(b.name)), [repos, language, sortBy]);
   const featured = repos.filter((repo) => Boolean(caseStudies[repo.name]));
   const freshness = freshnessName[meta.status] ?? "Unavailable";
 
@@ -144,6 +158,13 @@ export default function GitHubArchive({ snapshot }: { snapshot: GithubSnapshot }
         <div className={styles.snapshotMark}><span>SNAPSHOT</span><strong className="github-archive-count">{repos.length}</strong><span>PUBLIC REPOSITORIES</span><div><b>{counts.stars}</b> stars <b>{counts.forks}</b> forks</div></div>
       </div>
       <div className={styles.filterBar} role="group" aria-label="Filter repositories by GitHub language label"><span>FILTER INDEX</span><button type="button" aria-pressed={language === "All languages"} onClick={() => setLanguage("All languages")}>All <i>{repos.length}</i></button>{languages.map((name) => <button type="button" key={name} aria-pressed={language === name} onClick={() => setLanguage(name)}>{name}<i>{counts.languages[name]}</i></button>)}</div>
+      <label className={styles.sortControl}>Sort repositories
+        <select value={sortBy} onChange={(event) => setSortBy(event.target.value as typeof sortBy)}>
+          <option value="updated">Recently updated</option>
+          <option value="stars">Stars</option>
+          <option value="name">Name A to Z</option>
+        </select>
+      </label>
       <div className={styles.tableLabel}><span>NO.</span><span>REPOSITORY / DESCRIPTION</span><span>LANGUAGE</span><span>UPDATED</span><span>STARS · FORKS</span></div>
       <ol className={styles.repoList} aria-label="Public GitHub repositories">{visible.map((repo, index) => <li key={repo.name}>
         <span className={styles.rowIndex}>{String(index + 1).padStart(2, "0")}</span><div className={styles.repoIdentity}><a href={repo.html_url} target="_blank" rel="noopener noreferrer">{repo.name}<ArrowUpRight size={14}/></a><p>{repo.description ?? "No repository description published."}</p></div><span className={styles.language}>{repo.language ?? "Unlabeled"}</span><time className={styles.updated} dateTime={repo.updated_at}>{friendlyDate(repo.updated_at)}</time><span className={styles.repoStats}><span><Star size={13}/>{repo.stars}</span><span><GitFork size={13}/>{repo.forks}</span></span>
