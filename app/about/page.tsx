@@ -24,7 +24,7 @@ export default function AboutPage() {
   return (
     <div className={styles.page}>
       <header className={styles.hero}>
-        <div className={styles.heroCopy}>
+        <div className={styles.heroCopy} data-align>
           <p className={styles.kicker}>About me</p>
           <h1 className={styles.title}>Learning by<br /><em>building.</em></h1>
           <p className={styles.intro}>I’m {profile.name}, a Computer Science student at {profile.university} who likes understanding what happens beneath an interface.</p>

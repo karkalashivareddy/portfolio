@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Database, Layers3, Leaf, Mail } from "lucide-react";
 import { projects } from "../../data/projects";
 import { profile, socials } from "../../data/profile";
-import { codingAggregate, codingPlatformsFallback, SNAPSHOT_DATE, codingPlatformsUrl } from "../../data/coding";
+import { codingPlatformsUrl } from "../../data/coding";
+import type { CodingSnapshot } from "../../lib/types";
 import { GithubIcon } from "../ui/BrandIcons";
 import ProjectArtwork from "../projects/ProjectArtwork";
 import LifelinkFlowExhibit from "../projects/lifelink/LifelinkFlowExhibit";
@@ -60,12 +61,16 @@ function FeaturePainting({ slug }: { slug: "loginsight-analyzer" | "cloudresilie
 
 function bySlug(slug: string) { return projects.find((project) => project.slug === slug); }
 
-const proofItems = [
-  { label: "Cross-platform solved total", value: codingAggregate.totalSolved, detail: "Not unique problems", source: "Codolio snapshot", href: codingPlatformsUrl, date: SNAPSHOT_DATE },
-  { label: "CodeChef rating", value: codingPlatformsFallback.find((item) => item.platform === "CodeChef")?.rating ?? 0, detail: "Verified profile snapshot", source: "CodeChef profile", href: codingPlatformsFallback.find((item) => item.platform === "CodeChef")?.url ?? codingPlatformsUrl, date: SNAPSHOT_DATE },
+function makeProofItems(snapshot: CodingSnapshot) {
+  const codechef = snapshot.platforms.find((item) => item.platform.toLowerCase() === "codechef");
+  const source = snapshot.meta.origin === "snapshot" ? "Codolio fallback" : "Codolio";
+  return [
+  { label: "Cross-platform solved total", value: snapshot.aggregate.totalSolved, metric: "solved-total", detail: "Recorded counts; not unique", source, href: codingPlatformsUrl, date: snapshot.aggregate.asOf },
+  { label: "CodeChef rating", value: codechef?.rating, metric: "codechef-rating", detail: "Current profile rating", source, href: codechef?.url ?? codingPlatformsUrl, date: snapshot.aggregate.asOf },
   { label: "Projects documented", value: projects.length, detail: "Across the project archive", source: "Project archive", href: "/projects", date: "Repository data" },
-  { label: "Coding platforms linked", value: codingAggregate.platforms, detail: "Profiles in the snapshot", source: "Codolio profile", href: codingPlatformsUrl, date: SNAPSHOT_DATE },
-];
+  { label: "Coding platforms linked", value: snapshot.aggregate.platforms, detail: "Profiles in the snapshot", source, href: codingPlatformsUrl, date: snapshot.aggregate.asOf },
+  ] as const;
+}
 
 function Cairn({ index }: { index: number }) {
   return (
@@ -77,7 +82,8 @@ function Cairn({ index }: { index: number }) {
   );
 }
 
-function ProofStrip() {
+function ProofStrip({ snapshot }: { snapshot: CodingSnapshot }) {
+  const proofItems = makeProofItems(snapshot);
   return (
     <Scene className={styles.proofStripScene}>
       <section className={styles.proofStrip} aria-label="Project and coding snapshot">
@@ -85,11 +91,11 @@ function ProofStrip() {
         {proofItems.map((item, index) => (
           <article className={styles.proofItem} key={item.label} style={{ "--proof-index": index } as React.CSSProperties}>
             <Cairn index={index} />
-            <p className={styles.proofValue}><CountUp value={item.value} /></p>
+            <p className={styles.proofValue}>{typeof item.value === "number" ? <CountUp value={item.value} metric={"metric" in item ? item.metric : undefined} /> : <span data-metric={"metric" in item ? item.metric : undefined}>Not reported</span>}</p>
             <h2>{item.label}</h2>
             <p className={styles.proofDetail}>{item.detail}</p>
             <a className={styles.proofSource} href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noreferrer" : undefined}>
-              {item.source} <span aria-hidden="true">Â·</span> {item.date}
+              {item.source} <span aria-hidden="true">·</span> {item.date}
             </a>
           </article>
         ))}
@@ -98,7 +104,7 @@ function ProofStrip() {
   );
 }
 
-export default function HybridHome() {
+export default function HybridHome({ codingSnapshot }: { codingSnapshot: CodingSnapshot }) {
   const life = bySlug(showcase[0][0]);
   return <div className={`${styles.site} hybrid-home`}>
     <PortfolioMotion />
@@ -106,7 +112,7 @@ export default function HybridHome() {
       <Scene className={styles.heroScene}>
         <LivingTree />
       </Scene>
-      <div className={styles.heroInner}>
+        <div className={styles.heroInner} data-align>
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Computer Science · KL University</p>
           <h1 id="home-title"><span>Karkala</span><span>Shiva Reddy</span></h1>
@@ -122,9 +128,9 @@ export default function HybridHome() {
       </div>
     </section>
 
-    <ProofStrip />
+    <ProofStrip snapshot={codingSnapshot} />
 
-    <div className={styles.content}>
+    <div className={styles.content} data-align>
       <section id="selected-work" className={styles.featured} aria-labelledby="featured-title">
         <svg className={styles.trailBridge} viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">
           <path d="M2 38 C23 38 22 10 48 13 S73 34 98 6" pathLength="1" />

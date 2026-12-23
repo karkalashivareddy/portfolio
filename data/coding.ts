@@ -107,10 +107,10 @@ export const codingPlatformsFallback: CodingPlatform[] = [
  * not unique solved problems or a comparable rating/contest unit.
  */
 export const codingAggregate: CodingAggregate = {
-  totalSolved: 2745,
-  platforms: 5,
-  contests: 61,
-  maxStreak: 119,
+  totalSolved: codingPlatformsFallback.reduce((total, platform) => total + (platform.solvedTotal ?? 0), 0),
+  platforms: codingPlatformsFallback.length,
+  contests: codingPlatformsFallback.reduce((total, platform) => total + (platform.contests ?? 0), 0),
+  maxStreak: codingPlatformsFallback.reduce((best, platform) => Math.max(best, platform.maxStreak ?? 0), 0),
   source: "Codolio",
   asOf: SNAPSHOT_DATE,
 };

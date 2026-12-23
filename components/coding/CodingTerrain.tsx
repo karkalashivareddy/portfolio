@@ -46,7 +46,7 @@ export default function CodingTerrain({ platforms, asOf }: Props) {
           <div className={styles.identity}><Cairn /><div><h3>{displayName}</h3><span>@{platform.handle}</span><small>Response retrieved · {asOf}</small></div></div>
           <dl className={styles.metrics}>
             <div><dt>Problems recorded</dt><dd>{format(platform.solvedTotal)}</dd></div>
-            <div><dt>Current rating</dt><dd className={platform.rating === undefined ? styles.missing : undefined}>{format(platform.rating)}</dd></div>
+            <div><dt>Current rating</dt><dd data-metric={platform.platform.toLowerCase() === "codechef" ? "codechef-rating" : undefined} className={platform.rating === undefined ? styles.missing : undefined}>{platform.rating === undefined ? "Not reported" : platform.rating.toLocaleString("en-IN")}</dd></div>
             <div><dt>Peak rating</dt><dd className={platform.maxRating === undefined ? styles.missing : undefined}>{format(platform.maxRating)}</dd></div>
             <div><dt>Contests recorded</dt><dd className={platform.contests === undefined ? styles.missing : undefined}>{format(platform.contests)}</dd></div>
             {platform.dsaRating !== undefined && <div><dt>DSA rating</dt><dd>{format(platform.dsaRating)}</dd></div>}

@@ -1,4 +1,4 @@
-.exhibit { --ink: #171922; --paper: #f8f9fc; --muted: #4b5363; --blue: #2345e8; --rule: #dce1ec; overflow: clip; color: var(--ink); background: var(--paper); font-family: var(--font-body, Arial, sans-serif); }
+.exhibit { --ink: #17181d; --paper: #f9f9fc; --muted: #4a4d5a; --blue: var(--cobalt, #2740d9); --rule: #dce1ec; overflow: clip; color: var(--ink); background: var(--paper); font-family: var(--font-sans, Arial, sans-serif); }
 .hero { min-height: min(790px, calc(100svh - 64px)); display: flex; flex-direction: column; padding: 42px clamp(22px, 6.2vw, 96px) 21px; }
 .heroInner { flex: 1; display: grid; grid-template-columns: minmax(0, .83fr) minmax(420px, 1.17fr); align-items: center; gap: clamp(35px, 6vw, 86px); }
 .heroCopy { position: relative; z-index: 2; }
@@ -17,7 +17,7 @@
 .climber { position: absolute; z-index: 2; left: 51%; top: 80%; display: block; width: 5.3cqw; aspect-ratio: 0.49; max-height: 15%; background: url("/assets/scenes/coding/climber-ascent.webp") center bottom / contain no-repeat; transform: translate(-50%, -100%); translate: 0 0; filter: drop-shadow(0 1px 1px #27304124); }
 .scrollCue { width: max-content; min-height: 44px; display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .scrollCue svg { color: var(--blue); }
-.main { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+.main { width: min(1200px, calc(100% - 2 * clamp(20px,5vw,64px))); margin: 0 auto; }
 .platformSection { padding-block: clamp(64px, 7.5vw, 104px); }
 .sectionHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 390px); gap: 8vw; align-items: end; }
 .sectionHead .eyebrow { grid-column: 1 / -1; }
@@ -27,27 +27,16 @@
 .chartIntro { display: flex; justify-content: space-between; align-items: end; gap: 36px; }
 .chartIntro h2 { margin-bottom: 0; font-size: clamp(44px, 5.5vw, 72px); }
 .chartIntro>p { max-width: 44ch; margin: 0 0 3px; color: var(--muted); font-size: 15px; line-height: 1.6; }
-.plot { position: relative; display: block; height: clamp(250px, 29vw, 390px); margin: 64px 0 0 64px; border-bottom: 1px solid #8992a7; }
-.plotGrid { position: absolute; inset: 0; pointer-events: none; }
-.plotGrid i { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid #cbd1df; font-style: normal; }
-.plotGrid span { position: absolute; top: -10px; left: -56px; width: 44px; color: var(--muted); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
-.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.plot polyline { fill: none; stroke: var(--blue); stroke-width: 2.6; vector-effect: non-scaling-stroke; }
-.pointButtons { position: absolute; inset: 0; }
-.pointButtons button { position: absolute; z-index: 2; width: 18px; height: 18px; padding: 0; border: 2px solid var(--paper); border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 1px var(--blue); transform: translate(-50%, -50%); cursor: pointer; }
-.pointButtons button span { position: absolute; left: 50%; bottom: calc(100% + 7px); display: none; padding: 4px 7px; border: 1px solid #c6cde0; color: var(--ink); background: white; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateX(-50%); }
-.pointButtons button:hover span, .pointButtons button:focus-visible span, .pointButtons button[aria-pressed="true"] span { display: block; }
-.chartTooltip { position: absolute; right: 0; top: -38px; color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
-.plotEnds { position: absolute; right: 0; bottom: -42px; left: 0; display: flex; justify-content: space-between; color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; }
-.plotEnds small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
-.plot figcaption { position: absolute; right: 0; bottom: -74px; color: var(--muted); font-size: 12px; }
-.tableWrap { max-height: 240px; overflow: auto; margin-top: 98px; border: 1px solid var(--rule); background: white; }
+.tableWrap { max-height: 240px; overflow: auto; margin-top: 32px; border: 1px solid var(--rule); background: white; }
 .tableWrap:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .tableWrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tableWrap caption { padding: 13px 15px; color: var(--muted); text-align: left; font-size: 13px; }
 .tableWrap th, .tableWrap td { padding: 10px 15px; border-top: 1px solid var(--rule); text-align: left; }
 .tableWrap thead { position: sticky; top: 0; color: var(--muted); background: #f8f9fc; font-size: 12px; }
 .tableWrap tbody th { font-weight: 600; }
+.totalRecorded { margin: 32px 0 0; padding: 14px 18px; border-left: 2px solid var(--blue); color: var(--muted); background: #fff; font-size: 14px; line-height: 1.5; }
+.totalRecorded strong { margin-inline: 5px; color: var(--ink); font-size: 1.25em; font-variant-numeric: tabular-nums; }
+.totalRecorded span { display: block; margin-top: 3px; font-size: 12px; }
 .practiceNote { display: flex; justify-content: space-between; align-items: end; gap: 36px; padding-block: clamp(58px, 7vw, 98px); }
 .practiceNote h2 { margin: 13px 0 16px; font-size: clamp(40px, 5vw, 66px); line-height: .95; }
 .practiceNote>div>p:last-child { max-width: 56ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
@@ -55,17 +44,6 @@
 .practiceNote>a:hover { color: white; background: var(--blue); }
 .exhibit a:focus-visible, .exhibit button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .plot polyline { stroke-dasharray: 1; stroke-dashoffset: 0; animation: trace-line 1ms linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
-  }
-}
-@keyframes trace-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-html[data-motion="paused"] .plot polyline,
-html[data-page-visible="false"] .plot polyline { animation: none !important; stroke-dashoffset: 0 !important; }
-@media (prefers-reduced-motion: reduce) {
-  .plot polyline { animation: none !important; stroke-dashoffset: 0 !important; }
-}
 @media (max-width: 760px) {
   .hero { min-height: 0; padding: 30px 20px 17px; }
   .heroInner { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
@@ -85,14 +63,8 @@ html[data-page-visible="false"] .plot polyline { animation: none !important; str
   .chartIntro { display: block; }
   .chartIntro h2 { margin-top: 13px; font-size: clamp(42px, 12vw, 62px); }
   .chartIntro>p { margin-top: 14px; font-size: 14px; }
-  .plot { height: 240px; margin: 55px 0 0 47px; }
-  .plotGrid span { left: -43px; width: 34px; font-size: 11px; }
-  .pointButtons button { width: 20px; height: 20px; }
-  .plotEnds { bottom: -40px; font-size: 13px; }
-  .plotEnds small { font-size: 11px; }
-  .plot figcaption { right: auto; left: 0; bottom: -73px; max-width: 36ch; font-size: 11px; }
   .tableWrap { margin-top: 99px; }
-  .practiceNote { align-items: flex-start; flex-direction: column; gap: 20px; padding-block: 54px; }
+.practiceNote { align-items: flex-start; flex-direction: column; gap: 20px; padding-block: 54px; }
   .practiceNote h2 { font-size: clamp(40px, 11vw, 58px); }
 }
 @media (prefers-reduced-motion: no-preference) {

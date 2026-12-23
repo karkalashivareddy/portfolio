@@ -95,7 +95,7 @@ export default function GitHubArchive({ snapshot }: { snapshot: GithubSnapshot }
       <div className={styles.heroFoot}><span>{repos.length} repositories in this snapshot</span><span>{friendlyDate(profile.created_at)} · GitHub account created</span></div>
     </header>
 
-    <div className={styles.content}>
+    <div className={styles.content} data-align>
       <section className={styles.featuredSection} aria-labelledby="featured-title">
         <div className={styles.sectionIntro}><p className={styles.kicker}>Source and case studies</p><h2 id="featured-title">A few paths<br />into the work.</h2><p>Case-study links appear only for exact repository-name matches. A pairing is a navigation aid, not a claim about authorship or project status.</p></div>
         <div className={styles.featuredList}>{featured.length ? featured.map((repo) => <article key={repo.name} className={styles.featuredRow}>

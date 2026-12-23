@@ -17,7 +17,7 @@ export default function JourneyPage() {
   return (
     <div className={styles.page}>
       <header className={styles.head}>
-        <div className={styles.headCopy}>
+        <div className={styles.headCopy} data-align>
           <p className={styles.kicker}>A dated record of learning and building</p>
           <h1 className={styles.title}>The work<br /><em>so far.</em></h1>
           <p className={styles.dek}>Coursework and personal projects, with dates and sources. These milestones describe public artifacts, not professional employment.</p>

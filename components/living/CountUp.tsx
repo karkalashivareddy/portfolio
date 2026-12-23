@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useMotion } from "./MotionProvider";
 
 /** The real value is server-rendered; animation is only decoration. */
-export default function CountUp({ value, duration = 900 }: { value: number; duration?: number }) {
+export default function CountUp({ value, duration = 900, metric }: { value: number; duration?: number; metric?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const { paused } = useMotion();
   const done = useRef(false);
@@ -27,5 +27,5 @@ export default function CountUp({ value, duration = 900 }: { value: number; dura
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf); el.textContent = value.toLocaleString("en-IN"); };
   }, [value, duration, paused]);
-  return <span ref={ref} style={{ fontVariantNumeric: "tabular-nums" }}>{value.toLocaleString("en-IN")}</span>;
+  return <span ref={ref} data-metric={metric} style={{ fontVariantNumeric: "tabular-nums" }}>{value.toLocaleString("en-IN")}</span>;
 }

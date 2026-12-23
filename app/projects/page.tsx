@@ -131,7 +131,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
 
   return (
     <div className={styles.page}>
-      <div className={styles.shell}>
+      <div className={styles.shell} data-align>
         <header className={styles.intro}>
           <Scene className={styles.bridgeScene}>
             <picture className="layer amb drift" style={{ "--depth": "5px" } as CSSProperties}>

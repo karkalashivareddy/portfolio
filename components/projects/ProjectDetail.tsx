@@ -148,7 +148,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
   return (
     <article className={`case-study-page case-study-${project.slug} ${styles.dossier}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className={`case-study-shell ${styles.shell}`}>
+      <div className={`case-study-shell ${styles.shell}`} data-align>
         <header className={`case-study-hero ${styles.hero}`}>
           <div className={`case-study-hero-copy ${styles.heroCopy}`}>
             <Link href="/projects" className="case-study-back"><ArrowLeft size={15} aria-hidden /> All projects</Link>

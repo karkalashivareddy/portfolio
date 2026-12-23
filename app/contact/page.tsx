@@ -28,7 +28,7 @@ export default function ContactPage() {
           <div className={`${styles.mist} layer amb drift`} aria-hidden="true" />
         </div>
 
-        <div className={styles.copy}>
+        <div className={styles.copy} data-align>
           <p className={styles.eyebrow}>Open to software engineering internships</p>
           <h1 id="contact-title" className={styles.title}>Let&apos;s build together.</h1>
           <p className={styles.intro}>I&apos;m Karkala Shiva Reddy, a Computer Science undergraduate at {profile.university}. I&apos;m glad to talk about backend engineering, a project, or an internship opportunity.</p>

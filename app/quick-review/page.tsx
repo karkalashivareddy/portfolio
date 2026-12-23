@@ -5,6 +5,7 @@ import PrintButton from "./print-button";
 import styles from "./quick-review.module.css";
 import { profile, socials } from "../../data/profile";
 import { projects } from "../../data/projects";
+import { getCodolioSnapshot } from "../../lib/codolio";
 
 export const metadata: Metadata = {
   title: "Quick Review | Karkala Shiva Reddy",
@@ -29,7 +30,12 @@ const reviewLimits: Record<string, string> = {
   "llm-quality-monitoring-silent-regression": "v0.1.0; benchmark figures are repository-reported and not reproduced here.",
 };
 
-export default function QuickReviewPage() {
+export const dynamic = "force-dynamic";
+
+export default async function QuickReviewPage() {
+  const codingSnapshot = await getCodolioSnapshot();
+  const codechef = codingSnapshot.platforms.find((platform) => platform.platform.toLowerCase() === "codechef");
+  const sourceLabel = codingSnapshot.meta.origin === "snapshot" ? "Codolio fallback" : "Codolio";
   return (
     <div className={`${styles.page} quick-review`}>
       <div className={styles.sheet}>
@@ -39,6 +45,11 @@ export default function QuickReviewPage() {
           <div className={styles.introDetails}>
             <p className={styles.role}>{profile.role} <span aria-hidden="true">/</span> {profile.university} <span aria-hidden="true">/</span> Class of {profile.graduationYear}</p>
             <p className={styles.summary}>{profile.headline} Seeking software engineering internship opportunities.</p>
+            <p className={styles.codingSnapshot} aria-label="Dated coding profile snapshot">
+              <span><strong data-metric="solved-total">{codingSnapshot.aggregate.totalSolved.toLocaleString("en-IN")}</strong> recorded problems</span>
+              <span><strong data-metric="codechef-rating">{codechef?.rating === undefined ? "Not reported" : codechef.rating.toLocaleString("en-IN")}</strong> CodeChef rating</span>
+              <small>{sourceLabel} · {codingSnapshot.aggregate.asOf}</small>
+            </p>
           </div>
           <div className={styles.contactBar} aria-label="Contact and professional profiles">
             <a href={`mailto:${socials.email}`}>Email <ArrowUpRight aria-hidden="true" size={14} /></a>

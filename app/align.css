@@ -1,0 +1,6 @@
+:root { --content-max: 1200px; --gutter: clamp(20px, 5vw, 64px); --section-space: clamp(72px, 9vw, 128px); }
+.u-container { width: min(var(--content-max), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.u-section { padding-block: var(--section-space); }
+.u-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.u-split > :first-child { text-align: left; }
+@media (max-width: 800px) { .u-split { grid-template-columns: minmax(0, 1fr); } }

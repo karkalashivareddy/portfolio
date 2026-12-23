@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "../components/living/scene.css";
 @import "../components/living/motion.css";
+@import "./align.css";
 
 @theme inline {
   /* ---------- Surfaces (cinematic neutral base) ---------- */
@@ -22,7 +23,7 @@
   --color-fg-2: #8b93a2;
 
   /* ---------- Accent ramp (controlled, contextual) ---------- */
-  --color-accent: #7aa2ff;          /* electric blue â€” the hero/primary signal */
+  --color-accent: #7aa2ff;          /* electric blue — the hero/primary signal */
   --color-accent-soft: #b8c8ff;
   --color-electric: #5b8def;
   --color-cyan: #22d3ee;
@@ -72,14 +73,25 @@
 }
 
 :root {
+  --paper: #f9f9fc;
+  --paper-soft: #f1f3fa;
+  --ink: #17181d;
+  --ink-muted: #4a4d5a;
+  --cobalt: #2740d9;
+  --lavender: #ece9fb;
+  --coral: #c8364c;
+  --amber: #8a5a00;
+  --pine: #1f6f5c;
+  --plum: #5b3d9e;
+  --apricot: #a94a1c;
   /* ---------- Fonts ---------- */
   /* Fallbacks so --font-space/-inter/-jetbrains resolve at :root for the
      @theme-emitted --font-display/-sans/-mono. next/font redefines
      --font-space/-inter/-jetbrains on <body> via its scoped variable class,
      and body redefines --font-display/-sans/-mono there too, so the whole
      chain resolves against the loaded fonts on <body>. */
-  --font-space: ui-sans-serif, system-ui, sans-serif;
-  --font-inter: ui-sans-serif, system-ui, sans-serif;
+  --font-space: Georgia, serif;
+  --font-inter: Arial, sans-serif;
   --font-jetbrains: ui-monospace, "SFMono-Regular", monospace;
 
   /* ---------- Motion vocabulary ---------- */
@@ -180,6 +192,9 @@ body {
   background-attachment: fixed;
 }
 
+/* Public portfolio typography uses the self-hosted Instrument Serif and Manrope faces. */
+body { --font-display: var(--font-space), Georgia, serif; --font-sans: var(--font-inter), Arial, sans-serif; }
+
 ::selection {
   background: rgba(91, 141, 239, 0.32);
   color: #f4f5f7;
@@ -204,35 +219,35 @@ body {
   mask-image: linear-gradient(180deg, black 30%, transparent 100%);
 }
 
-/* ---------- ENGINEERING FIELD â€” fixed background environment ---------- */
+/* ---------- ENGINEERING FIELD — fixed background environment ---------- */
 
-/* L1 ATMOSPHERE â€” pre-baked light planes; the scroll camera crossfades their
+/* L1 ATMOSPHERE — pre-baked light planes; the scroll camera crossfades their
    opacity between chapters (hue + intensity shift reads as moving light).
    The base is near-black neutral; each plane stays well under 12% alpha. */
 
-/* L2 DEPTH FIELD â€” sparse dots drifting back at the camera */
-/* L3 TECHNICAL GRID â€” dimmer now so it reads as substrate, not chrome */
-/* L4 TOPOLOGY â€” sparse constellation; the signal trace loops a slow path */
+/* L2 DEPTH FIELD — sparse dots drifting back at the camera */
+/* L3 TECHNICAL GRID — dimmer now so it reads as substrate, not chrome */
+/* L4 TOPOLOGY — sparse constellation; the signal trace loops a slow path */
 @keyframes fx-trajectory-drift { to { stroke-dashoffset: -32; } }
 @keyframes fx-signal-drift {
   to { stroke-dashoffset: -24; }
 }
 /* L5 grain overlay */
-/* L6 cursor-reveal spotlight (driven by JS transform) â€” softer, fine pointer only */
+/* L6 cursor-reveal spotlight (driven by JS transform) — softer, fine pointer only */
 
 /* ---------- Scroll-driven primitives (progressive enhancement) ----------
    Unsupported browsers keep the graceful static state: content is authored
    readable first, the scroll timeline only *decorates* movement on top. */
 @supports (animation-timeline: view()) {
-  /* Scroll progress hairline â€” off-main-thread, scrub-reversible */
+  /* Scroll progress hairline — off-main-thread, scrub-reversible */
   @keyframes progress-grow {
     to { transform: scaleX(1); }
   }
-  /* Chapter rail fill â€” scrub-reversible */
+  /* Chapter rail fill — scrub-reversible */
   @keyframes rail-fill-up {
     to { transform: scaleY(1); }
   }
-  /* Generic content reveal â€” the JS Reveal handles the fallback; under
+  /* Generic content reveal — the JS Reveal handles the fallback; under
      support this is smoother and reversible. Authored visible by default. */
   .reveal {
     opacity: 1;
@@ -245,7 +260,7 @@ body {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: none; }
   }
-  /* Rating curve self-draw â€” scrub-reversible data cinema */
+  /* Rating curve self-draw — scrub-reversible data cinema */
   @keyframes chart-draw {
     from { stroke-dashoffset: 1; }
     to { stroke-dashoffset: 0; }
@@ -254,7 +269,7 @@ body {
     from { opacity: 0; }
     to { opacity: 1; }
   }
-  /* Contact convergence â€” the field draws shut around the focal dot */
+  /* Contact convergence — the field draws shut around the focal dot */
   @keyframes contact-rule-grow {
     0%   { transform: scaleX(0.02); opacity: 0; }
     45%  { transform: scaleX(1); opacity: 0.7; }
@@ -597,11 +612,11 @@ body {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Portfolio XÃ‚Â² â€” one connected engineering world                            */
+/* Portfolio X² — one connected engineering world                            */
 /* -------------------------------------------------------------------------- */
 
 /* ========================================================================== */
-/* PHASE 22 â€” THE ENGINEERING WORLD                                           */
+/* PHASE 22 — THE ENGINEERING WORLD                                           */
 /* A new visual language for the public surface: scenes, objects and story.  */
 /* ========================================================================== */
 
@@ -646,7 +661,7 @@ body {
   .world-nav-links { display: none; }
 }
 
-/* THE INVISIBLE ENGINEER â€” an editorial exhibition built around one open-loop form. */
+/* THE INVISIBLE ENGINEER — an editorial exhibition built around one open-loop form. */
 
 .quick-review { min-height:100vh; padding:6.5rem 0 4rem; background:#f1ede4; color:#171714; }
 .qr-header { width:min(1120px,calc(100% - 48px)); margin:0 auto 5rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; font:10px var(--font-mono,monospace); letter-spacing:.1em; }
@@ -677,7 +692,7 @@ body {
 /* ---------- Mobile: tail field density so small screens breathe ---------- */
 
 /* -------------------------------------------------------------------------- */
-/* PHASE 21 â€” spatial art direction                                          */
+/* PHASE 21 — spatial art direction                                          */
 /*                                                                            */
 /* The site is still dark by intent, but the darkness is now a stage rather  */
 /* than a UI surface. Chapters own broad light fields, content sits in open  */
@@ -743,7 +758,7 @@ body {
   .core-orbit, .core-flow, .core-visual, .site-nav .nav-active::after { animation: none; transition: none; }
 }
 
-/* XÃ‚Â².2 project layer: case studies are open editorial stages, not dashboard cards. */
+/* X².2 project layer: case studies are open editorial stages, not dashboard cards. */
 .case-study-page,
 .case-index-page {
   --case-ink: #f4f0e8;

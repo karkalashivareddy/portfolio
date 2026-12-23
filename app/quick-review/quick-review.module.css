@@ -112,6 +112,9 @@
   color: var(--accent);
 }
 
+.codingSnapshot { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.codingSnapshot strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.codingSnapshot small { width: 100%; color: var(--muted); }
 .summary {
   max-width: 55ch;
   margin: 0;
@@ -461,7 +464,10 @@
   .eyebrow { font-size: 10px; }
   .intro h1 { margin: 24px 0 17px; font-size: clamp(46px, 11.5vw, 70px); }
   .introDetails { grid-template-columns: 1fr; gap: 11px; }
-  .summary { max-width: 58ch; }
+  .codingSnapshot { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.codingSnapshot strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.codingSnapshot small { width: 100%; color: var(--muted); }
+.summary { max-width: 58ch; }
   .contactBar { gap: 7px; margin-top: 19px; }
   .contactBar a, .contactBar button { min-height: 44px; padding-inline: 12px; }
   .bodyGrid { grid-template-columns: 1fr; gap: 30px; padding: 29px 0 32px; }
@@ -520,7 +526,10 @@
   .intro h1 { margin: 12pt 0 9pt; font-size: 36pt; line-height: .96; }
   .eyebrow, .sectionIndex, .projectType, .detailBlock h2, .footer p span { font-size: 8pt; }
   .role { font-size: 9pt; }
-  .summary { font-size: 11pt; }
+  .codingSnapshot { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.codingSnapshot strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.codingSnapshot small { width: 100%; color: var(--muted); }
+.summary { font-size: 11pt; }
   .contactBar { gap: 12pt; margin-top: 12pt; }
   .contactBar a { min-height: 0; padding: 0; border: 0; background: transparent; font-size: 9pt; }
   .contactBar button, .printNote { display: none !important; }
